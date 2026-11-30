@@ -1,0 +1,525 @@
+# Goosebumps: spec
+
+The skill set is called **Goosebumps**; its repo is `goosebumps-design-skills`. A **goosebump** is the one signature
+moment each product gets, and `goosebump` is the skill that invents it.
+
+Status: **spec, not built yet.** Written 2026-11-30 from private research reports (see §11). Nothing in
+`skills/` exists yet; each skill gets built and tested one at a time (see [Build plan](#9-build-plan)).
+
+## 1. What this is
+
+A set of Claude skills that work as a UX/UI designer, design reviewer and constant design critic for anything with a
+UI: marketing sites, SaaS apps, dashboards, tools, mobile and desktop apps, slides and video frames. It encodes Tom's
+design methodology, not one product's design.
+
+Most public designer skills aim for a professional product and stop there. Several actively discourage motion
+("NEVER add animation unless explicitly requested"), and the ones that guarantee a wow moment pick it from a fixed
+catalogue, so the wow ends up templated too. This set keeps the professional floor and adds one thing the others
+don't do: **for every product it invents a signature moment that comes from that product's own world**. That's the
+kind of idea that today usually comes from a human designer. It also checks that the moment is smooth, fast,
+accessible and honest.
+
+### Goals
+
+1. Every UI the agent designs or reviews clears a professional floor: hierarchy, clarity, accessibility, performance,
+   mobile, RTL.
+2. Every product gets one bespoke signature moment, plus a written spec for it, placed where the product does its job
+   or where the visitor decides.
+3. The critic runs on the rendered UI (screenshots at several widths, motion captured), not just code, and treats
+   "safe but forgettable" as a defect.
+4. Tom's taste is written down, and every agent starts from it. His corrections get recorded so they aren't
+   repeated.
+5. The set follows the rules of [claude-skills](https://github.com/TomCohenDev/claude-skills): known sources, pinned,
+   read in full, one job per skill, no hooks or binaries.
+
+### Non-goals
+
+- Copywriting, conversion, signup, onboarding flows, charts, formal WCAG audits, design-system documentation and
+  dev handoff. Installed skills already do these (see [§7](#7-neighbours-delegate-dont-duplicate)); this set hands
+  off to them.
+- Generating images, video or music. The social-media-skills tools do that; this set only directs the design.
+- A theme library or catalogue of ready-made effects. The wow catalogue in [§5.3](#53-wow-catalogue-mechanisms-not-presets) is for studying how
+  moments work, never for picking one off the shelf.
+
+## 2. Principles
+
+These are the rules every skill in the set follows. Each one cites its evidence in `research/`.
+
+1. **Professional and impressive at the same time.** Tom's most frequent pairing: "super grabbing but still
+   professional looking", "professional yet very dynamic". Flashy without credibility gets rejected, and so does
+   polished but flat. (05 §1.1)
+2. **One signature per product, drawn from its own world.** Tom's sites already work this way: barbell plates load,
+   a pilates carriage glides, nail polish paints from cuticle to tip, a ghost cursor demos the product, ink writes the
+   answer back on the student's canvas. Find the product's physical metaphor or core verb, then make the motion
+   explain it. (03 recurring move 1, 04 "wow moments in functional UI")
+3. **The wow lives in the hero and at the moment of value; the furniture around it stays quiet.** Tom keeps cutting
+   orchestrated moments on secondary pages and removing containers, badges and nags, while the signature itself
+   survives. (03 "Things he walked back", 04 walk-back table)
+4. **Motion is smooth, explains something, and never lags.** Pop-in and pop-out with no transition is his most common
+   complaint. Lag on a mid-range laptop kills the wow. Decoration is not animation. (05 §2.2, §2.8, §2.10)
+5. **Ambient beats gimmicky interaction.** "I hate the interactive element … I prefer it being something that moves
+   automatically." A self-playing demo that the visitor can take over is the house pattern. (05 §2.3, 03 move 4)
+6. **Show the real product.** Rebuild the product's own UI as a live, moving element instead of a screenshot or an
+   invented example UI. Ads may enhance it but must stay recognisable and true. (05 §1.3)
+7. **Clear words.** No catchphrases, informative over salesy, direct, fewer labels and eyebrows. Copy itself is
+   handed to the copy skills, but the critic flags chrome and slogans. (05 §6)
+8. **Honest delight.** A wow moment never fakes progress, invents proof, manufactures urgency, blocks the user or
+   delays a task. Demo content is labelled fictional in a way that fits the design. This follows Tom's global
+   rules. (02 gap 10, 05 §11.4)
+9. **Options first.** For any new direction, show several genuinely different options (Tom asks for 3 to 6), let
+   him pick and combine, then build. Plan or storyboard motion before coding it. (05 §8.1, §8.2)
+10. **Write down what he says.** Every like, dislike and correction goes into the project's design log, so the next
+    session starts from it. (05 §8.7)
+11. **16.6% of the UI is left to chance.** Great design has a little randomness in it. Building a UI is played as
+    a game: the goal is the best design, and one sixth of all its decisions are drawn by a script from a real random
+    source, never by the AI. See [§5.5](#55-the-game-166-of-the-ui-is-random).
+
+### Precedence when rules conflict
+
+The sources disagree (custom easing yes or no, hover lift on every card or never). The set resolves conflicts in
+this order:
+
+1. **Floor:** accessibility, performance, legibility, honesty. Never traded away.
+2. **Tom's words in the current brief or project log.**
+3. **The game** (§5.5): a decision the script drew at random is not the AI's to change.
+4. **Surface mode** (§3): what kind of screen this is.
+5. **Signature budget:** one signature, placed by §5.
+6. **House taste** (§4): Tom's defaults.
+7. **Public-skill advice.**
+
+## 3. Surface modes
+
+Ambition depends on the surface, not on the project. Adapted from Impeccable's modes and checked against what Tom
+does. (01 §3 A1, 04 "tools vs marketing pages", 05 §1.5)
+
+| Mode | Surfaces | Motion budget | Where the signature goes |
+|---|---|---|---|
+| **Show** | landing pages, portfolios, launch pages, ads, video | Full. Things move; a still screen reads as unclear. Never idle in ads, every 2-4 s something changes. | Hero, scroll story, conversion moment |
+| **Explain** | docs, course pages, slides, onboarding, enterprise pages | Calm. Motion only where it teaches (diagrams that draw, simulations). Enterprise readers get static cards. | The one concept that's hard to explain |
+| **Operate** | SaaS apps, dashboards, editors, internal tools | Fast and functional. 70-250 ms transitions, no motion on anything used 100+ times a day or triggered by keyboard. | The moment the product delivers value (answer appears, job finishes, item ships), expressive on first use and milestones and instant afterwards |
+| **Native** | iOS, Android, Flutter, desktop shells | Platform physics: springs, gestures, haptics, shared-element transitions. | The gesture users touch most, done at 120% |
+
+A product usually has more than one mode: a marketing site in Show, an app in Operate. Each surface is judged by its
+own mode.
+
+## 4. House taste (Tom's defaults)
+
+The full evidence lives in `research/03`, `04` and `05`. This section is the condensed version that every skill
+reads. It goes into the repo as `guidelines/tom.md`.
+
+**Visual**
+- One saturated accent on calm neutrals. Colour means something (state, category, the correcting pen), never
+  decoration. Each product keeps the colour from its own logo.
+- His own brand: dark warm `#1D201F`, cream `#E0D0C1`, lilac `#BF95F9` as shapes and type, never a screen flooded
+  with colour. No yellow or gold, no purple buttons.
+- Client and product sites often use light paper grounds (`#fbfbf9`, `#F4EFE6`) and dot grids (18-28 px) instead
+  of grain.
+- Tinted shadows, never grey-black. Hard offset shadows in neo-brutalist work.
+- Fonts by role: display, body, mono with tabular numbers for data, and optionally a hand-drawn layer for the
+  "human" touch. Handwriting is never used for text that has to be read.
+- A named physical metaphor per tool (film lab, ink on paper, instrument panel with cables), written into token
+  names.
+- Dashed outlines mean "not yet".
+- Bigger base text than the default. No faded or low-contrast text, no text over text.
+- Hero and key sections centred. The main action is visible without scrolling on desktop. Cards are consistent
+  and hard to miss. Flat structure beats accordions and tabs for short content.
+- Balanced density: no cramped clusters and no empty bands.
+
+**Motion**
+- One house easing: `cubic-bezier(.22,1,.36,1)` for reveals, `(.34,1.56,.64,1)` for overshoot pops,
+  `(.5,0,.3,1)` for writing. Springs at roughly 170-340 stiffness and 12-20 damping, bouncy only for stickers and
+  pops.
+- Hover and press at 160 ms, entrances at 300-450 ms with small rises (8-30 px). Things arrive slow and leave quick:
+  exits take 40-50% of the entrance time.
+- Physical press feedback: squash, lean while dragging, shadow drops on press. A drag that lags behind the pointer
+  feels broken, so only the lean eases.
+- Animate only opacity, transform, filter and clip-path. Pause loops off-screen.
+- The resting state is the finished state, so reduced motion, no-JS and thumbnails all show the end frame.
+- Write every choreography as a timeline comment (`0-0.7s sketch · 2.3s thump · 2.45s badge`).
+- Hand-drawn and alive as his own brand language: rough.js strokes, line boil, pen-draw reveals, ±1-2° tilts.
+
+**Interaction and states**
+- Undo instead of confirm dialogs. Toasts that come in and leave on their own.
+- Status in words, not spinners ("found 12 passages, writing an answer…").
+- Every screen has designed empty, loading and error states. That's a known weak spot in his own apps, so the critic
+  checks it.
+- Hebrew and RTL are first-class: logical properties, mirrored motion and transform origins, paths drawn right to
+  left, correct mixed-direction text.
+- Mobile has to work, including tables (horizontal scroll), media grids and dashboards.
+
+**Sound** (video and in-product)
+- No cheap effects: no beeps, swipes, bells, ticking or pen sounds. Quiet neon-retro synthwave under the voice,
+  never sentimental.
+
+**Walked back: do not propose by default**
+- Ambient decoration (blur blobs, grain, scroll snakes, parallax blobs), orchestrated moments on secondary pages,
+  embedding the live product as a demo, generic SaaS furniture (logo strips, trust checklists, arrows between steps,
+  floating WhatsApp buttons), self-writing handwriting as body text, hero cycles too fast to read.
+
+**Known tensions** (05 §11)
+- Static vs moving: decided by the surface mode and audience.
+- Real UI vs reimagined UI: real on sites, may be enhanced in ads if it stays recognisable.
+- Horizontal space: he asks for more and less, so the rule is balance.
+- Demo labels: keep fictional content marked as fictional in a way that fits the design, instead of removing the
+  label.
+
+## 5. The signature moment
+
+This is the part no public skill covers (01 gap 1, 02 gap 1).
+
+### 5.1 How to invent one
+
+1. **Find the product's core verb and physical metaphor.** What does it do (build, solve, teach, ship, swipe)? What
+   real-world object or craft does that resemble (a carriage gliding, ink on paper, a stamp, a cable carrying
+   packets)?
+2. **Pitch five concepts, from five different sources:** the core verb, the domain object, the product's real UI
+   playing itself, the moment of value, and one wild card. Each pitch is one sentence plus a rough timeline.
+3. **Mirror test.** Would a neighbouring product get the same idea? If so, change one decision and say which one.
+   A moment that "a neighbouring product could use unchanged" fails. (Hallmark, Impeccable)
+4. **Ledger check.** Compare against `ledger.md` (§6.6), the list of signatures Tom already shipped. Reusing a
+   mechanism is fine; reusing a look is not, so his signature doesn't become his template.
+5. **Show Tom 2-3 finalists** with trade-offs (performance cost, browser support, build effort, how it looks with
+   reduced motion). He picks.
+6. **Storyboard before code.** Keyframes or a timed comment timeline, then a cheap prototype, then the real build.
+
+### 5.2 Rules for the chosen moment
+
+- **One per surface.** A short page gets one; a long page may get a second only if it's the conversion moment. The
+  two never compete.
+- **Placement:** the first screen, the moment of value, or the end of a flow. Never in the path of a repeated task.
+- **Frequency:** a signature on an Operate surface is expressive on first use and milestones and instant after that.
+- **It explains.** Someone who doesn't know the product should understand what it does from the moment alone.
+- **Four tests before it ships** (Impeccable overdrive): does a fresh viewer react, would anyone miss it if it were
+  removed, does it run smoothly on a mid-range phone, does it fit this brand?
+- **Kill criteria:** it slows the task, it fails the 5-second clarity test, it lags, or Tom says it reads as a
+  gimmick.
+
+### 5.3 Wow catalogue: mechanisms, not presets
+
+`guidelines/wow-mechanisms.md` collects how Tom's past moments work, so new ones can borrow a mechanism (never a
+look): self-writing word traced from a real font, boiling sketch line, domain-object hero, ghost-cursor demo,
+grey-to-colour as state, packets on wires, conversion-moment storyboard, sticky device story, scroll-docking title,
+letters flying into the input, a wall of real work in depth, physical neo-brutal controls, shine sweep,
+hover-straightening cards, interruptible marquee, agent theatre with an APPROVED stamp, the answer written back by
+hand, drag-to-spin 3D object, a spring swipe stack, controls drawn a little differently each time, a card flip that
+branches the story. From the live review (06): the page as an instance of the product's medium (a scrubbable video
+timeline), the headline that becomes the first input, the brand lit up the way the real object lights up (a neon
+tube powering on), the name that docks into the nav as the logo, a sheet over a pinned scene, confirmation as the
+brand moment, the product's live output as the hero, the native interaction rebuilt with the app's own constants.
+
+What all eight live sites share, and what the method should keep: the signature acts out the product's core gesture
+in live HTML (not video), at human pace with holds, yields to the visitor's first input, runs off one clock, ends on
+a visible state change, and rests on a designed frame under reduced motion. Each entry records the mechanism, timings, performance notes, reduced-motion version and where it
+was used. (03 "Signature wow catalogue", 04 "Wow moments in functional UI")
+
+### 5.4 The signature spec
+
+Every chosen moment is written into the project's `DESIGN.md` so the next session doesn't reinvent or drop it:
+
+```
+Signature: <one sentence: what the user sees and why it belongs to this product>
+Surface / placement:   <page, section, trigger>
+Frequency tier:        <first use / every visit / milestone / always>
+Timeline:              <0-0.7s … · 2.3s … · settle>
+Tokens:                <easing, durations, spring>
+Reduced motion:        <the end frame, plus which state changes stay>
+Low-power / mobile:    <what's dropped below what device class>
+Perf budget:           <properties animated, off-screen pause, target fps>
+Cross-surface reach:   <how it echoes in app, ads, email, native>
+Rejected alternatives: <the other finalists and why they lost>
+Random:                <which of its tuning values the game drew, see §5.5>
+```
+
+### 5.5 The game: 16.6% of the UI is random
+
+Think of building a UI as a game. The goal is the best possible design. The one rule that makes it a game: **16.6%
+of the whole UI has to be decided by chance**, not by the AI. Take everything that goes into the UI as 100% of the
+decisions; one sixth of them are drawn at random, and the AI's job is to make the result the best design it can
+with those pieces on the board. Making a random choice look intentional is the craft.
+
+This is a share of the whole UI, not a coin flip per decision. A die per decision would sometimes leave a page with
+no randomness and sometimes with a third of it random. The game fixes the share: every UI ends up at 16.6%.
+
+**Where the randomness comes from.** An AI can't supply it: when a model "picks something at random" it is still
+choosing, and it drifts toward the same few favourites every time. So `tools/roll.mjs`, a dependency-free Node
+script, does all of it with `crypto.randomInt`, which reads the operating system's cryptographic random source. No
+seeds, no network, no model involved, and nothing the AI writes can change a result.
+
+**How a round works.**
+
+1. **The board.** The script builds the inventory of the UI's decisions from a fixed template in
+   `dice/decisions.json`: the global decisions (accent colour, display and body type, type scale, radius, border,
+   shadow, ground or texture, motion tokens, icon style) plus a fixed set per section and component (layout,
+   background, image treatment, entrance motion, hover and press behaviour, which element is off-grid and its tilt,
+   copy length within the copy skill's limits). The AI's only input is the list of sections and components the page
+   has, which is a fact about the page, not a choice of what to expose. Each decision counts once.
+2. **The draw.** The script picks, at random, which decisions are random: exactly 16.6% of the board, rounded to the
+   nearest whole decision. A page with 60 decisions gets 10 random ones.
+3. **The values.** For each picked decision, the script draws the value:
+   - from a whole space wherever one exists, so nobody curates it: any hue on the wheel (lightness and chroma solved
+     by the script to pass contrast), any family in the Google Fonts catalogue that has the scripts and weights
+     needed, numeric ranges for radius, ratio, duration, easing and tilt;
+   - from a pool in `dice/pools/` only where no space exists (layouts, grounds, image treatments). Pools are written
+     once in advance, Tom reviews them, and the AI never edits them during a session.
+4. **The play.** The AI designs everything else around the drawn pieces and must use them as drawn: no re-draw, no
+   swap, no quiet softening.
+5. **Later rounds.** When the UI grows (a new section, a new screen), the new decisions join the board and the
+   script tops the random share back up to 16.6% by drawing from the new decisions only, so earlier work isn't
+   reshuffled.
+
+**Not on the board.** The signature concept (the goosebump itself) is invented by the AI and chosen by Tom (§5.1).
+Its tuning values (easing, duration, which element carries it) are ordinary decisions and can be drawn like any
+other.
+
+**Limits.**
+- **The floor still wins.** The script rejects a value that fails an objective check (contrast, a font missing
+  required glyphs, a duration outside the accessible range, a touch target under the minimum) and draws again,
+  logging the reason. "The AI doesn't like it" is not a check.
+- **Only Tom can veto** a random decision. The vetoed decision goes back to the AI, and the script draws a
+  replacement from the decisions not yet random, so the share stays at 16.6%.
+- **The critic** judges random decisions on the floor only, never on taste (§6.4 item 8).
+
+**The log.** Every round goes to the project's `.design/rolls.md`: time, board size, which decisions were drawn,
+their values, floor redraws and vetoes, and the running share. The table is shown to Tom at the start of each
+design pass, so the randomness is visible, not hidden in the result.
+
+```
+node tools/roll.mjs --pass direction --mode show --rtl --sections hero,how-it-works,pricing,footer
+board: 58 decisions · random: 10 (17.2%, nearest to 16.6%)
+accent                RANDOM  hue 212° → #2F6FD8 on #F6F4EF (contrast 4.9:1)
+display-font          RANDOM  "Rubik Mono One" (first draw lacked Hebrew → redrawn)
+type-scale            AI
+hero.layout           RANDOM  pools/layouts: "split, media bleeds off the right edge"
+hero.ground           AI
+how-it-works.entrance RANDOM  rise 18px, 420ms, cubic-bezier(.2,.9,.3,1)
+pricing.off-grid      RANDOM  element: plan card 2, tilt −1.4°
+…
+→ appended to .design/rolls.md (running share 16.6%)
+```
+
+**Two kinds of randomness, kept apart.** The game decides *design decisions*. Separately, randomness *inside the
+product* (hand-drawn wobble, line boil, ambient loops with per-element durations, as on tomcohen.dev and
+nightwing-ph.com) is a house move from §4, generated at build or run time with a seeded random per element so
+server and client match.
+
+**Feedback loop.** If Tom vetoes draws from the same pool entry repeatedly, `taste-log` proposes removing that entry.
+Tom makes the edit, not the AI.
+
+## 6. The skills
+
+Seven skills plus shared guidelines. Names are working titles. Each description names its neighbours and hands off to
+them, the way marketingskills does ("For signup flows, see signup").
+
+### 6.1 `design-method`: the process for any new UI or redesign
+
+**Triggers:** designing a new site, app, screen, dashboard or flow; redesigning one; "make this look good / more
+professional / more impressive".
+**Job:** run the process from §2:
+1. Ask the four brief questions once: material, audience, use, tone. "Clean and modern" is not a tone.
+2. Set the surface mode.
+3. Read the project's `DESIGN.md`, `notes.md` and `guidelines/tom.md`.
+4. Produce 3-6 directions from different sources: the best designer for this subject, a real current reference
+   (Tom likes starting from popular formats such as Docker's or Figma's), and one wild option. Borrow the mechanism,
+   not the clothes.
+5. After Tom picks, hand visual identity to `frontend-design` and the wow to `goosebump`.
+6. Build section by section on a local preview, with `design-critic` after each section.
+
+**Delegates:** `frontend-design` (visual identity), `goosebump`, `motion-system`, `app-surfaces` /
+`native-surfaces` by mode, copy skills for words.
+
+### 6.2 `goosebump`: invents, specs and tunes the wow element
+
+**Triggers:** a new product or page needs its wow; "make it pop"; "it's too static"; "it looks generic"; "add a
+signature animation".
+**Job:** §5 in full: the five pitches, the mirror and ledger tests, the finalists, the storyboard, the four tests,
+the signature spec, and the ledger entry. Also covers sound and haptic signatures under Tom's sound rules.
+**Delegates:** implementation details to `motion-system`; placement in onboarding flows to `onboarding`.
+
+### 6.3 `motion-system`: motion language and implementation
+
+**Triggers:** adding or changing animation, transitions, scroll effects, page transitions, springs, 3D or canvas
+scenes; motion feels janky, abrupt or laggy.
+**Job:**
+- **Tokens and rules:** Tom's motion tokens and the frequency gate (Emil Kowalski's: no motion at 100+ uses a day
+  or on keyboard actions).
+- **Purpose:** every animation has a nameable purpose: feedback, spatial, state, explain, or delight in the rare
+  tier only.
+- **Choreography:** written as a timeline that includes what doesn't move. Exits are faster than entrances.
+- **Interruptibility:** transitions rather than keyframes for UI, springs for gestures.
+- **Reduced motion as a designed alternative:** keep opacity and colour state changes, drop spatial movement, rest
+  on the end frame.
+- **Performance budget:** cheap properties only, off-screen pause, no layout thrash, test on a mid-range device, and
+  slow the motion to 10% in DevTools to find what's subtly wrong.
+- **Library choice:** CSS and WAAPI first; Motion or GSAP when there's a timeline or scroll scrub; three.js or canvas
+  for scenes; Rive or Lottie for illustrated loops. Read GSAP's and Motion's official AI docs for API details only.
+- **RTL motion:** mirrored transforms and transform origins, paths drawn right to left.
+
+**Delegates:** code-level motion hygiene to `web-design-guidelines`.
+
+### 6.4 `design-critic`: the constant critic
+
+**Triggers:** "review / critique this design / page / screen"; before telling Tom a UI change is done; after each
+section built under `design-method`; a screenshot shared for feedback.
+**Job:**
+1. **Look at the real render.** Screenshots at 375, 768 and 1440 widths, light and dark if both exist, hover and
+   focus states, reduced motion, and the signature moment captured as frames or a recording (T3 preview tools,
+   Playwright or the browser skill).
+2. **Two passes**, so a checklist doesn't anchor taste: a taste pass first, then a rules pass.
+3. **Score on seven axes:** clarity in 5 seconds, hierarchy, Tom fit, specificity ("authored for this product, or
+   interchangeable?"), signature (present, placed right, smooth), states and edges, accessibility and performance.
+   "Safe but forgettable" is a real finding with a severity.
+4. **Report** at most the three worst problems per round in a Before / After / Why table, each with evidence (a
+   screenshot region, file:line, or a measured number). No finding without evidence.
+5. **Fix, re-shoot, repeat**, at least two rounds before showing Tom.
+6. **Small visual misalignments count.** Tom asked for a reviewer that catches them. (05 §8.6)
+7. **Checks that the live sites showed are needed** (06): the signature and its payoff appear in the first screen
+   at phone width; media stays within budget (poster frames, compressed video, a per-image byte cap, heavy libraries
+   only where used); every never-ending loop has a pause or stops; the page ends with an action and has no dead
+   links or empty-state landings; no text loses contrast to an effect; honesty labels are visible to everyone.
+
+8. **Random decisions are judged on the floor only.** A decision logged in `.design/rolls.md` can be flagged for a
+   floor failure, never for taste. The critic may suggest how to make a random choice work better, not how to undo it.
+
+**Delegates:** code lint to `web-design-guidelines`, formal WCAG 2.2 audit to `design:accessibility-review`,
+conversion to `cro`, copy to `copy-editing` / `humanizer`.
+**Neighbour conflict:** `design:design-critique` triggers on the same phrases. See open question 1.
+
+### 6.5 `app-surfaces`: SaaS, dashboards and tools (Operate mode)
+
+**Triggers:** designing or reviewing an app screen, dashboard, admin panel, editor, table, settings page, command
+palette or nav shell.
+**Job:**
+- **Structure:** navigation shells; density modes; data tables (sticky headers, sort and filter, column control, bulk
+  actions, horizontal scroll on mobile); command palettes and keyboard-first flows.
+- **States and safety nets:** every screen state (empty, loading, error, partial, permission); status words instead
+  of spinners; optimistic updates with undo; toasts that leave on their own.
+- **Editors:** direct manipulation with snapping, deselect on outside click, and history and undo (05 §5.10).
+- **Clarity for non-technical users:** apply 05 §1.2.
+- **Functional wow:** the value moment becomes the signature, for example a dialog that grows from its trigger, an
+  answer written back in place, or animated data-state transitions.
+
+**Delegates:** charts and KPI tiles to `dataviz`, signup to `signup`, first run to `onboarding`.
+
+### 6.6 `native-surfaces`: mobile and desktop apps
+
+**Triggers:** designing or reviewing an iOS, Android, Flutter, React Native, Capacitor, Tauri or Electron UI.
+**Job:**
+- **Platform conventions:** HIG and Material 3 (tab bars, stacks, sheets, navigation patterns), thumb zones and
+  one-handed reach.
+- **Touch and physics:** gestures that can be discovered, haptics paired with press physics (missing in all of
+  Tom's native shells, see 04), Dynamic Type and font scaling, platform springs and shared-element transitions.
+- **Device realities:** permission-prompt timing, offline and slow states, safe areas, store screenshots.
+- **Native signature:** the gesture touched most, done at 120%. Tom's gomlin swipe stack and the tick3d tower are
+  the reference examples.
+
+### 6.7 Shared files (not skills)
+
+| File | Contents |
+|---|---|
+| `guidelines/tom.md` | §4 house taste, kept current by `taste-log` entries |
+| `guidelines/floor.md` | the professional floor: hierarchy, contrast, type scale, spacing, states, a11y, perf, RTL, mobile. Short, points to `web-design-guidelines` for code rules |
+| `guidelines/wow-mechanisms.md` | §5.3 |
+| `guidelines/ai-tells.md` | the default looks to avoid (cream/serif/terracotta, black and acid accent, SaaS card kit, eyebrow and middot chrome, purple gradients, glassmorphism by default) |
+| `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
+| `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
+| `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
+| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, and the few hand-written pools |
+| `templates/rolls.md` | per-project log of every round: board, draws, redraws, vetoes, running share |
+
+### 6.8 `taste-log`: record what Tom says
+
+**Triggers:** Tom gives design feedback, praises something, rejects something, or reverts a change.
+**Job:**
+- **Log it:** append to the project's `notes.md` in his words, with the date.
+- **Promote it:** when the same note shows up in two projects, propose an edit to `guidelines/tom.md` and turn it
+  into a checkable rule where possible, so a lint check carries it instead of a sentence (from Emil Kowalski's
+  learn-taste).
+- **Ledger:** after a signature ships, add it to `ledger.md`.
+- **Ask when unclear:** when he says "this" without saying which element, ask instead of guessing.
+
+## 7. Neighbours: delegate, don't duplicate
+
+| Need | Installed skill | How this set uses it |
+|---|---|---|
+| Visual identity, anti-template direction | `frontend-design` | `design-method` hands it the identity; `goosebump` adds the wow on top |
+| Code-level UI rules incl. motion hygiene | `web-design-guidelines` | last gate after every build; never restated |
+| Charts, KPI tiles | `dataviz` | `app-surfaces` delegates entirely |
+| WCAG audit | `design:accessibility-review` | delegated; this set adds WCAG 2.2 motion criteria (2.2.2 pause/stop, 2.3.3) |
+| Tokens and component docs | `design:design-system` | codifies the chosen motion and signature tokens |
+| Dev handoff | `design:design-handoff` | this set fills its animation table from the signature spec |
+| Microcopy, page copy | `design:ux-copy`, `copywriting`, `copy-editing`, `humanizer` | delegated; the critic only flags catchphrases and chrome |
+| Conversion, signup, onboarding | `cro`, `signup`, `onboarding` | delegated; `onboarding` decides *where* the peak goes, `goosebump` decides *what* it is |
+| Research | `design:user-research`, `design:research-synthesis` | delegated; this set adds a short "test the wow" recipe (5-second test, annoyance after 10 uses) |
+| Structured critique | `design:design-critique` | overlaps `design-critic`, see open question 1 |
+
+## 8. Packaging
+
+- **Layout:** `skills/<name>/SKILL.md` (plus `references/` only when a file passes 100 lines), `guidelines/`,
+  `templates/`, `tools/roll.mjs`, `dice/` (decision template and pools), `install.mjs`, `sources.json`,
+  `README.md`.
+- **Public repo, private research.** The repo is public. `research/` (Tom's quoted messages, client project notes)
+  is in `.gitignore` and stays on Tom's machines only. The spec's references like "(05 §2.2)" point into it.
+- **Install:** `node install.mjs` copies `skills/` to `~/.claude/skills` and `guidelines/`, `templates/`, `tools/`
+  and `dice/` next to them, the same way `claude-skills` does it. No hooks, no binaries, no network. The random
+  draw is the only script, and running it is the point of it.
+- **Retires `design:design-critique`.** When `design-critic` is installed, `install.mjs` blocks the plugin's
+  `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
+  session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
+  stays in use. If the deny rule doesn't hold, the fallback is disabling the plugin and moving its other skills'
+  jobs into this set.
+- **Borrowed ideas** are rewritten in this repo's own words with credit in `sources.json`: repo, commit, licence,
+  and which idea. Nothing is vendored. Public skills with hooks or downloads (taste-skill's Stop hook, Impeccable's
+  binary) are used for ideas only. (01 §5)
+- **Machines:** cloned on the PC, the Vienna VPS, pavilion and the MacBook. Update with `git pull && node
+  install.mjs`.
+- **Later:** add a `factory` set so `end2end-factory` workers get `design-critic` and the floor. The factory
+  currently has no aesthetic or wow requirement at all. (04)
+
+## 9. Build plan
+
+Each skill is built test-first, per superpowers' `writing-skills`: run a pressure scenario without the skill, record
+what the agent does, write the minimum skill that fixes it, re-run, close the loopholes. One skill at a time, in this
+order:
+
+| # | Skill | Baseline scenario (run without the skill first) | Passes when |
+|---|---|---|---|
+| 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value |
+| 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
+| 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
+| 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
+| 4 | `motion-system` | "add animations to this dashboard" | no motion on high-frequency actions, Tom's tokens, reduced-motion end frame, off-screen pause |
+| 5 | `design-method` | "design a site for a pilates studio" | asks the four questions, offers 3-6 directions before building, hands off to its neighbours |
+| 6 | `app-surfaces` | "build the admin dashboard for this booking app" | every screen state designed, undo over confirm, status words, a functional signature at the value moment |
+| 7 | `native-surfaces` | "design the Flutter home screen for this app" | platform patterns, thumb zone, haptics paired with press physics, Dynamic Type |
+
+The control for every scenario is a plain Claude with Tom's currently installed skills, so each new skill has to
+beat what he already has.
+
+## 10. Decisions
+
+Tom's answers, 2026-11-30:
+
+1. **`design:design-critique`:** disable it. Applied by `install.mjs` when `design-critic` ships (§8), so there's
+   never a gap with no critic.
+2. **Visibility:** public. `research/` is kept out of the repo through `.gitignore` and was removed from git
+   history before the repo went public.
+3. **Separate from `claude-skills`:** yes, its own repo and install.
+4. **Mining Codex-run T3 threads:** no second pass.
+5. **Randomness:** a game, with 16.6% of the whole UI random (§5.5). The signature concept is not required to be
+   random and is left off the board.
+
+Still open: the decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the
+script is built, and Tom reviews them before first use.
+
+## 11. Research index
+
+These files are private: they live on Tom's machines and are not in the public repo.
+
+| File | What it covers |
+|---|---|
+| [`research/01-public-skills.md`](research/01-public-skills.md) | 23 public design skills (Impeccable, Anthropic frontend-design, Hallmark, huashu-design, Emil Kowalski, LottieFiles, Vercel, taste-skill, UI UX Pro Max, …), ideas worth adopting, gaps |
+| [`research/02-installed-skills.md`](research/02-installed-skills.md) | the design skills already installed, overlap map, gaps |
+| [`research/03-sites-marketing.md`](research/03-sites-marketing.md) | Tom's portfolios, landing and client sites: moves, walk-backs, wow catalogue, weak spots |
+| [`research/04-sites-apps.md`](research/04-sites-apps.md) | Tom's apps, dashboards and tools: the same, for functional UI |
+| [`research/05-tom-feedback.md`](research/05-tom-feedback.md) | about 60 guidelines distilled from Tom's own words to Claude, with dated quotes |
+| [`research/06-live/`](research/06-live/README.md) | eight live sites reviewed in the browser (tomcohen.dev, kitshn.com, nobodyknowsmyapp.com, mathbooklm.com, gomlinjobs.com, interactiveslides.app, adolamcohen.com, nightwing-ph.com): what makes each special, shared patterns, recurring problems |

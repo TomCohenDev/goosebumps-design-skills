@@ -1,0 +1,22 @@
+# Goosebumps design skills
+
+**Goosebumps** is a design skill set for Claude: a UX/UI designer, design reviewer and constant design critic for
+any UI (sites, SaaS apps, dashboards, mobile and desktop). The idea is design good enough to give people goosebumps.
+This repo, `goosebumps-design-skills`, is where the set lives.
+
+The set keeps the professional floor that good design skills already give, and adds what they leave out: for every
+product, a **goosebump**, a signature moment invented from that product's own world (a bold animation, an unusual
+interaction, a self-playing demo), checked for smoothness, clarity, accessibility and honesty.
+
+**Status:** spec only. Nothing is installed yet.
+
+- [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the seven skills, how they hand
+  off to the skills already installed, and the test-first build plan.
+- The research behind the spec (a survey of public design skills, a review of Tom's sites and apps, and his own
+  design feedback) is kept private and isn't in this repo.
+
+**The game.** 16.6% of every UI Goosebumps builds is decided by a script drawing from a real random source, never
+by the AI. The AI's job is to make the best design it can with those pieces on the board. See SPEC.md §5.5.
+
+Related: [claude-skills](https://github.com/TomCohenDev/claude-skills), Tom's curated skill set. This repo follows
+its rules: known sources, pinned commits, read in full, one job per skill, no hooks.
