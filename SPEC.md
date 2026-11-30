@@ -66,8 +66,10 @@ These are the rules every skill in the set follows. Each one cites its evidence 
 8. **Honest delight.** A wow moment never fakes progress, invents proof, manufactures urgency, blocks the user or
    delays a task. Demo content is labelled fictional in a way that fits the design. This follows Tom's global
    rules. (02 gap 10, 05 §11.4)
-9. **Options first.** For any new direction, show several genuinely different options (Tom asks for 3 to 6), let
-   him pick and combine, then build. Plan or storyboard motion before coding it. (05 §8.1, §8.2)
+9. **Options first, and the user decides.** For any new direction, show several genuinely different options (Tom
+   asks for 3 to 6) as live mock-ups the user can scroll, watch animate and recolour, let them pick and mix, then
+   build. Plan or storyboard motion before coding it. See [§6.9](#69-showroom-the-user-sees-plays-with-and-decides).
+   (05 §8.1, §8.2)
 10. **Write down what he says.** Every like, dislike and correction goes into the project's design log, so the next
     session starts from it. (05 §8.7)
 11. **16.6% of the UI is left to chance.** Great design has a little randomness in it. Building a UI is played as
@@ -317,10 +319,10 @@ This is the part no public skill covers (01 gap 1, 02 gap 1).
    playing itself, the moment of value, and one wild card. Each pitch is one sentence plus a rough timeline.
 3. **Mirror test.** Would a neighbouring product get the same idea? If so, change one decision and say which one.
    A moment that "a neighbouring product could use unchanged" fails. (Hallmark, Impeccable)
-4. **Ledger check.** Compare against `ledger.md` (§6.6), the list of signatures Tom already shipped. Reusing a
+4. **Ledger check.** Compare against `ledger.md` (§6.7), the list of signatures Tom already shipped. Reusing a
    mechanism is fine; reusing a look is not, so his signature doesn't become his template.
-5. **Show Tom 2-3 finalists** with trade-offs (performance cost, browser support, build effort, how it looks with
-   reduced motion). He picks.
+5. **Show Tom 2-3 finalists** playing live in the showroom (§6.9, gate 3), with trade-offs (performance cost,
+   browser support, build effort, how it looks with reduced motion). He picks.
 6. **Storyboard before code.** Keyframes or a timed comment timeline, then a cheap prototype, then the real build.
 
 ### 5.2 Rules for the chosen moment
@@ -448,7 +450,7 @@ Tom makes the edit, not the AI.
 
 ## 6. The skills
 
-Seven skills plus shared guidelines. Names are working titles. Each description names its neighbours and hands off to
+Eight skills plus shared guidelines. Names are working titles. Each description names its neighbours and hands off to
 them, the way marketingskills does ("For signup flows, see signup").
 
 ### 6.1 `design-method`: the process for any new UI or redesign
@@ -457,15 +459,17 @@ them, the way marketingskills does ("For signup flows, see signup").
 professional / more impressive".
 **Job:** run the process from §2:
 1. Ask the brief questions once: material, audience, use, tone, and the feeling brief (§3.2: target positions on
-   the feeling axes plus anti-feelings). "Clean and modern" is not a tone.
+   the feeling axes plus anti-feelings), set by the user in the showroom (gate 1). "Clean and modern" is not a tone.
 2. Set the surface mode.
 3. Read the project's `DESIGN.md`, `notes.md` and `guidelines/tom.md`.
 4. Produce 3-6 directions from different sources: the best designer for this subject, a real current reference
    (Tom likes starting from popular formats such as Docker's or Figma's), and one wild option. Borrow the mechanism,
    not the clothes. The directions come from the style atlas, from different families, after the obvious answer has
-   been named and the literal mirror test run (§3.1).
-5. After Tom picks, hand visual identity to `frontend-design` and the wow to `goosebump`.
-6. Build section by section on a local preview, with `design-critic` after each section.
+   been named and the literal mirror test run (§3.1). Each becomes a live mock-up with its colour schemes in the
+   showroom (§6.9, gate 2).
+5. After the user picks or mixes, hand visual identity to `frontend-design` and the wow to `goosebump`.
+6. Build section by section on a local preview, with `design-critic` after each section and the user approving each
+   section in the showroom (gate 4).
 
 **Delegates:** `frontend-design` (visual identity), `goosebump`, `motion-system`, `app-surfaces` /
 `native-surfaces` by mode, copy skills for words.
@@ -572,6 +576,8 @@ palette or nav shell.
 | `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
 | `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, and the few hand-written pools |
 | `templates/rolls.md` | per-project log of every round: board, draws, redraws, vetoes, running share |
+| `tools/showroom/` | the showroom page, its dependency-free local server and the mock-up template (§6.9) |
+| `templates/choices.json` | per-project record of the user's picks, mixes, likes, dislikes and pinned comments |
 
 ### 6.8 `taste-log`: record what Tom says
 
@@ -583,6 +589,74 @@ palette or nav shell.
   learn-taste).
 - **Ledger:** after a signature ships, add it to `ledger.md`.
 - **Ask when unclear:** when he says "this" without saying which element, ask instead of guessing.
+
+### 6.9 `showroom`: the user sees, plays with and decides
+
+The person the design is for (Tom, or Tom's client) makes the real decisions. The showroom is where they make
+them: not a description of options, not static images, but **live mock-ups they can scroll, watch animate, recolour
+and compare**, then pick and mix.
+
+**Triggers:** any decision gate below; "show me options", "give me variations", "let me see it".
+
+**What a mock-up is.** A real, running prototype of each direction: the hero, two or three key sections, and the
+goosebump storyboard playing for real. It scrolls, animates, reacts to hover and press, and runs at desktop and
+phone size. It's built cheap on purpose (hard-coded content, one file per direction, design tokens as CSS
+variables) so six of them cost far less than one real build, and the chosen one is rebuilt properly.
+
+**Colour schemes on every mock-up.** Each direction comes with 3-5 colour schemes, switchable live with no reload
+(the tokens are CSS variables, so a swatch click swaps the whole palette, light and dark included). The schemes are
+built from the feeling brief and the colour theory in §3.2:
+
+| Scheme | How it's made |
+|---|---|
+| The direction's own | the palette the direction was designed with |
+| Harmony variant | the same feeling through a different harmony (analogous instead of complementary, for example) |
+| Value variant | the light/dark structure flipped or shifted (a dark version of a light design, or a deep-tone version) |
+| Temperature variant | the same structure, warmer or cooler |
+| Wild card | a palette from outside the direction's comfort zone, still inside the contrast floor |
+
+If the game (§5.5) drew the accent colour, every scheme keeps the drawn accent and varies everything else, unless
+the user vetoes it. Every scheme passes the contrast floor before it's shown, and each one shows the agent panel's
+feeling ratings (§3.2) next to the targets, so the user sees what each palette does to the feeling.
+
+**The showroom page.** One local page (`tools/showroom/`) that loads every mock-up:
+- **Browse:** directions side by side or one at a time, each in a desktop or phone frame; scroll inside the frame,
+  or scroll all of them together to compare the same section.
+- **Watch:** replay any animation, slow it to 25% or 10% to see the detail, switch reduced motion on to see the
+  still version.
+- **Recolour:** the scheme swatches per direction, plus light and dark.
+- **Understand:** each direction shows its style family from the atlas, the obvious answer it avoided, its feeling
+  targets against the panel's ratings, and a small die mark on every decision the game drew.
+- **Decide:**
+  - pick a direction and a scheme;
+  - mix: "B's hero with A's typography in scheme 3", where each section and token group can be taken from a
+    different direction;
+  - like or dislike any element;
+  - pin a comment on the element itself;
+  - or say "you choose", and the AI picks and logs why.
+
+**Where choices go.** Every pick, mix, like, dislike and comment is saved to the project's `.design/choices.json`
+and read back by the agent, so feedback doesn't have to be retyped. Comments and likes also go to `taste-log`
+(`notes.md`) in the user's words.
+
+**Decision gates.** The user is brought in at fixed points, never surprised by a finished build:
+
+| Gate | What the user decides in the showroom |
+|---|---|
+| 1. Feeling | the feeling brief: sliders on the ten axes and the anti-feelings, shown next to example styles from the atlas at those positions |
+| 2. Direction | 3-6 live directions, each with its colour schemes; pick, mix or ask for another round |
+| 3. Goosebump | the 2-3 signature finalists (§5.1), each playing live in the chosen direction, with its reduced-motion version |
+| 4. Sections | the build, section by section, with the critic's findings attached; approve or comment per section |
+
+A gate can be skipped when the user says so, and the skip is logged. The 16.6% game still applies inside every
+mock-up; the user's choices are human decisions, and only the user can veto a drawn one.
+
+**Where it runs.** Locally by default (`node tools/showroom/serve.mjs`), opened in the T3 preview, which matches how
+Tom already works ("run locally so I can see"). To look on a phone or show a client, it can also be published as a
+private page that keeps choices and comments, but only after asking: publishing is outward-facing.
+
+**Delegates:** the mock-ups' visual direction comes from `design-method` and `frontend-design`, the goosebump
+finalists from `goosebump`, the motion from `motion-system`, and the review notes from `design-critic`.
 
 ## 7. Neighbours: delegate, don't duplicate
 
@@ -602,13 +676,13 @@ palette or nav shell.
 ## 8. Packaging
 
 - **Layout:** `skills/<name>/SKILL.md` (plus `references/` only when a file passes 100 lines), `guidelines/`,
-  `templates/`, `tools/roll.mjs`, `dice/` (decision template and pools), `install.mjs`, `sources.json`,
+  `templates/`, `tools/roll.mjs`, `tools/showroom/`, `dice/` (decision template and pools), `install.mjs`, `sources.json`,
   `README.md`.
 - **Public repo, private research.** The repo is public. `research/` (Tom's quoted messages, client project notes)
   is in `.gitignore` and stays on Tom's machines only. The spec's references like "(05 §2.2)" point into it.
 - **Install:** `node install.mjs` copies `skills/` to `~/.claude/skills` and `guidelines/`, `templates/`, `tools/`
-  and `dice/` next to them, the same way `claude-skills` does it. No hooks, no binaries, no network. The random
-  draw is the only script, and running it is the point of it.
+  and `dice/` next to them, the same way `claude-skills` does it. No hooks, no binaries, no network. Two small
+  dependency-free scripts, the random draw and the showroom's local server, and running them is the point of them.
 - **Retires `design:design-critique`.** When `design-critic` is installed, `install.mjs` blocks the plugin's
   `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
   session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
@@ -633,6 +707,7 @@ order:
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
+| 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
