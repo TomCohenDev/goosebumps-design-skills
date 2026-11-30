@@ -316,8 +316,7 @@ This is the part no public skill covers (01 gap 1, 02 gap 1).
    real-world object or craft does that resemble (a carriage gliding, ink on paper, a stamp, a cable carrying
    packets)?
 2. **Pitch five concepts, from five different sources:** the core verb, the domain object, the product's real UI
-   playing itself, the moment of value, and the drawn word (§5.7), which replaces an AI-picked wild card. Each pitch
-   is one sentence plus a rough timeline.
+   playing itself, the moment of value, and one wild card. Each pitch is one sentence plus a rough timeline.
 3. **Mirror test.** Would a neighbouring product get the same idea? If so, change one decision and say which one.
    A moment that "a neighbouring product could use unchanged" fails. (Hallmark, Impeccable)
 4. **Ledger check.** Compare against `ledger.md` (§6.7), the list of signatures Tom already shipped. Reusing a
@@ -531,12 +530,11 @@ entry instead of the designer's memory.
    studio, the class schedule scrolls along a banked curve, with cards tilting into the bend; round sound, so soft
    corners and a long ease-out.
 
-**At every scale.** A word can drive anything from the goosebump down to a single small element:
-
-| Scale | Where the word comes in |
-|---|---|
-| Signature | the fifth of the five pitches in §5.1 always starts from a drawn word. It's one pitch among five, not a winner by default, and passes the same tests |
-| Section or component | `word` is a decision on the board (§5.5) for every section and component. When the game draws it, that element gets its own word: a hover, a loader, an empty state, a toggle, a 404, a cursor, a divider, a success toast |
+**Where words go.** Into the elements and places that need decisions, as part of the game. `word` is a decision on
+the board (§5.5) for every section and component. When the game draws it, that element gets its own word: a hover,
+a loader, an empty state, a toggle, a 404, a cursor, a divider, a success toast. A drawn word fills one of the
+random slots, so the whole UI stays at 16.6% random and no more. The signature concept doesn't get a word: it stays
+hand-invented and chosen by Tom (§5.1).
 
 Small example: an empty inbox draws `skoppel` → **scalpel** (sharp, quick). The empty state becomes a clean cut
 line that opens across the panel with a fast ease-out, and the copy stays plain.
@@ -545,8 +543,6 @@ line that opens across the panel with a fast ease-out, and the copy stays plain.
 - The closest word counts. The AI doesn't swap it for a nicer one from the list or skip to a looser
   association. Puns, sound-alikes and the word's world are all fair. A meaning nobody would connect to the word
   isn't.
-- On the board, `word` counts toward the 16.6% like any other decision. The signature pitch's word is outside the
-  board, because the signature concept isn't on it (§5.5).
 - The floor still wins. A word that leads somewhere the floor rules out (an unsafe flash, a joke at a user's
   expense) gets the idea reworked from the same word, never a new word. If nothing passes, it goes to Tom, the same as
   a veto.
@@ -821,7 +817,7 @@ order:
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
-| 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, one built from a drawn word without swapping it, mirror test applied, no pick from a stock catalogue, a full signature spec |
+| 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
 | 4 | `motion-system` | "add animations to this dashboard" | no motion on high-frequency actions, Tom's tokens, reduced-motion end frame, off-screen pause |
 | 5 | `design-method` | "design a site for a pilates studio" | asks the four questions, offers 3-6 directions before building, hands off to its neighbours |
 | 6 | `app-surfaces` | "build the admin dashboard for this booking app" | every screen state designed, undo over confirm, status words, a functional signature at the value moment |
@@ -846,8 +842,8 @@ Tom's answers, 2026-11-30:
 6. **Seeds:** added (§5.6). One seed per project, from the OS by default or a phrase from Tom, so draws replay
    exactly, reruns can't reroll, and the log verifies itself.
 7. **Drawn words:** added (§5.7). A random string, the closest-sounding real word, and an idea built from it, at
-   any scale: the signature's fifth pitch always, and any section or component when the game draws `word`. English
-   word list only, also for Hebrew and RTL products.
+   any section or component when the game draws `word`. Words are inside the 16.6%: the whole UI is 16.6% random,
+   no more. The signature concept gets no word. English word list only, also for Hebrew and RTL products.
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
