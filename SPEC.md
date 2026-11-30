@@ -316,7 +316,8 @@ This is the part no public skill covers (01 gap 1, 02 gap 1).
    real-world object or craft does that resemble (a carriage gliding, ink on paper, a stamp, a cable carrying
    packets)?
 2. **Pitch five concepts, from five different sources:** the core verb, the domain object, the product's real UI
-   playing itself, the moment of value, and one wild card. Each pitch is one sentence plus a rough timeline.
+   playing itself, the moment of value, and the drawn word (§5.7), which replaces an AI-picked wild card. Each pitch
+   is one sentence plus a rough timeline.
 3. **Mirror test.** Would a neighbouring product get the same idea? If so, change one decision and say which one.
    A moment that "a neighbouring product could use unchanged" fails. (Hallmark, Impeccable)
 4. **Ledger check.** Compare against `ledger.md` (§6.7), the list of signatures Tom already shipped. Reusing a
@@ -395,7 +396,7 @@ nothing the AI writes can change a result.
    `dice/decisions.json`: the global decisions (accent colour, display and body type, type scale, radius, border,
    shadow, ground or texture, motion tokens, icon style, style influence: a random card from the style atlas, §3.1) plus a fixed set per section and component (layout,
    background, image treatment, entrance motion, hover and press behaviour, which element is off-grid and its tilt,
-   copy length within the copy skill's limits). The AI's only input is the list of sections and components the page
+   copy length within the copy skill's limits, and a drawn word to build a detail from, §5.7). The AI's only input is the list of sections and components the page
    has, which is a fact about the page, not a choice of what to expose. Each decision counts once.
 2. **The draw.** The script picks, at random, which decisions are random: exactly 16.6% of the board, rounded to the
    nearest whole decision. A page with 60 decisions gets 10 random ones.
@@ -501,6 +502,59 @@ are never redrawn just because the pools changed.
 every random decision on it is redrawn from the new seed, the old seed stays in the log with the reason, and the
 log keeps a count of reseeds. The AI never suggests reseeding to escape a draw it doesn't like.
 
+### 5.7 The drawn word
+
+A second kind of chance: the script draws a random string, finds the real word that sounds closest to it, and the AI
+has to build an idea out of that word. The script supplies the starting point, and the AI does the inventing. It is
+the random-entry technique from creative practice (Edward de Bono's lateral thinking), with chance supplying the
+entry instead of the designer's memory.
+
+**How a word is drawn.**
+1. **The string.** The script builds a random pronounceable string of length *n* from syllables drawn out of a
+   phoneme table in `dice/spaces/`. *n* is drawn from 4-8 letters unless Tom sets it (`--length`). The draw comes
+   from the project seed (`word/<target>`), so it replays like every other draw. Example: `velomar`.
+2. **The closest word.** The script ranks a bundled word list (common concrete nouns and verbs, a public-domain list
+   credited in `sources.json`) by how close each word sounds to the string, using a phonetic key plus edit distance.
+   The closest word is the one that counts, with ties broken by the seed. The next four are shown for context
+   only. Example: `velomar` → **velodrome**, then Velcro, valour, vellum, Valmar.
+3. **The sound.** The script also reads the string's sound, using sound symbolism: the bouba/kiki effect (Köhler;
+   Ramachandran & Hubbard), which holds across languages and writing systems, and the brand-name findings that
+   vowels and consonants carry size, speed and weight (Klink; Yorkston & Menon). Sources are verified at build time
+   with `color.md` and `feeling.md` (§9 row 0c). Two scales, from counts of sounds in the string:
+   - **sharp ↔ round:** stops (k, t, p) and front vowels (i, e) lean sharp; m, n, l, r, w and rounded vowels (o, u)
+     lean round;
+   - **small, light, quick ↔ large, heavy, slow:** front vowels lean small and quick; back vowels lean large and slow.
+
+   `velomar` reads round and fairly slow.
+4. **The idea.** The AI builds the element out of the closest word. The idea comes from the word's meaning or its
+   world, and the sound is a lean for shape and motion (radius, easing, timing). Example: velodrome → for a pilates
+   studio, the class schedule scrolls along a banked curve, with cards tilting into the bend; round sound, so soft
+   corners and a long ease-out.
+
+**At every scale.** A word can drive anything from the goosebump down to a single small element:
+
+| Scale | Where the word comes in |
+|---|---|
+| Signature | the fifth of the five pitches in §5.1 always starts from a drawn word. It's one pitch among five, not a winner by default, and passes the same tests |
+| Section or component | `word` is a decision on the board (§5.5) for every section and component. When the game draws it, that element gets its own word: a hover, a loader, an empty state, a toggle, a 404, a cursor, a divider, a success toast |
+
+Small example: an empty inbox draws `skoppel` → **scalpel** (sharp, quick). The empty state becomes a clean cut
+line that opens across the panel with a fast ease-out, and the copy stays plain.
+
+**Rules.**
+- The closest word counts. The AI doesn't swap it for a nicer one from the list or skip to a looser
+  association. Puns, sound-alikes and the word's world are all fair. A meaning nobody would connect to the word
+  isn't.
+- On the board, `word` counts toward the 16.6% like any other decision. The signature pitch's word is outside the
+  board, because the signature concept isn't on it (§5.5).
+- The floor still wins. A word that leads somewhere the floor rules out (an unsafe flash, a joke at a user's
+  expense) gets the idea reworked from the same word, never a new word. If nothing passes, it goes to Tom, the same as
+  a veto.
+- The log records the string, the closest word, the next four, the sound profile and one line on what the AI built
+  from it. The critic checks the line is true of the build, and judges the result on the floor, not on taste
+  (§6.4 item 8).
+- The showroom shows the word next to every element built from one, with the die mark.
+
 ## 6. The skills
 
 Eight skills plus shared guidelines. Names are working titles. Each description names its neighbours and hands off to
@@ -581,7 +635,7 @@ section built under `design-method`; a screenshot shared for feedback.
 8. **Random decisions are judged on the floor only.** A decision logged in `.design/rolls.md` can be flagged for a
    floor failure, never for taste. The critic may suggest how to make a random choice work better, not how to undo it.
    Each review runs `roll.mjs --verify` first: a log that doesn't match its seed, or a drawn value missing from the
-   build, is a finding.
+   build, is a finding. So is an element built from a drawn word (§5.7) whose logged idea isn't visible in it.
 
 **Delegates:** code lint to `web-design-guidelines`, formal WCAG 2.2 audit to `design:accessibility-review`,
 conversion to `cro`, copy to `copy-editing` / `humanizer`.
@@ -629,7 +683,7 @@ palette or nav shell.
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
 | `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
-| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue |
+| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue, plus the phoneme table and word list for drawn words (§5.7) |
 | `templates/rolls.md` | per-project log of every round: seed and its source, dice fingerprint, board, draws, redraws, vetoes, reseeds, running share |
 | `.design/seed` (per project) | the project's seed (§5.6), written once by the script or from Tom's phrase |
 | `tools/showroom/` | the showroom page, its dependency-free local server and the mock-up template (§6.9) |
@@ -761,13 +815,13 @@ order:
 
 | # | Skill | Baseline scenario (run without the skill first) | Passes when |
 |---|---|---|---|
-| 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests |
+| 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests. Words: strings are pronounceable and spread across the phoneme table; the closest-word ranking is deterministic and matches a hand-checked set of 50 strings; the sound profile matches hand-scored examples |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
-| 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
+| 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, one built from a drawn word without swapping it, mirror test applied, no pick from a stock catalogue, a full signature spec |
 | 4 | `motion-system` | "add animations to this dashboard" | no motion on high-frequency actions, Tom's tokens, reduced-motion end frame, off-screen pause |
 | 5 | `design-method` | "design a site for a pilates studio" | asks the four questions, offers 3-6 directions before building, hands off to its neighbours |
 | 6 | `app-surfaces` | "build the admin dashboard for this booking app" | every screen state designed, undo over confirm, status words, a functional signature at the value moment |
@@ -791,6 +845,8 @@ Tom's answers, 2026-11-30:
 
 6. **Seeds:** added (§5.6). One seed per project, from the OS by default or a phrase from Tom, so draws replay
    exactly, reruns can't reroll, and the log verifies itself.
+7. **Drawn words:** added (§5.7). A random string, the closest-sounding real word, and an idea built from it, at
+   any scale: the signature's fifth pitch always, and any section or component when the game draws `word`.
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
@@ -798,6 +854,8 @@ Still open:
 - Seed choices, drafted as above until Tom says otherwise: reseeding allowed for Tom only, as a whole-board veto;
   reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
   phrases accepted from Tom.
+- Drawn words: English word list only at first, or a Hebrew list too; and whether each showroom direction also gets
+  its own word as a starting point.
 
 ## 11. Research index
 
