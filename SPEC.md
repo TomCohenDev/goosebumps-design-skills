@@ -385,8 +385,9 @@ no randomness and sometimes with a third of it random. The game fixes the share:
 
 **Where the randomness comes from.** An AI can't supply it: when a model "picks something at random" it is still
 choosing, and it drifts toward the same few favourites every time. So `tools/roll.mjs`, a dependency-free Node
-script, does all of it with `crypto.randomInt`, which reads the operating system's cryptographic random source. No
-seeds, no network, no model involved, and nothing the AI writes can change a result.
+script, does all of it. The chance comes from one **seed** per project, drawn from the operating system's
+cryptographic random source (§5.6), and every draw is computed from that seed. No network, no model involved, and
+nothing the AI writes can change a result.
 
 **How a round works.**
 
@@ -401,7 +402,8 @@ seeds, no network, no model involved, and nothing the AI writes can change a res
 3. **The values.** For each picked decision, the script draws the value:
    - from a whole space wherever one exists, so nobody curates it: any hue on the wheel (lightness and chroma solved
      by the script to pass contrast), any family in the Google Fonts catalogue that has the scripts and weights
-     needed, numeric ranges for radius, ratio, duration, easing and tilt;
+     needed (a dated snapshot bundled in `dice/spaces/`, so the script never goes online and a replay sees the same
+     catalogue), numeric ranges for radius, ratio, duration, easing and tilt;
    - from a pool in `dice/pools/` only where no space exists (layouts, grounds, image treatments). Pools are written
      once in advance, Tom reviews them, and the AI never edits them during a session.
 4. **The play.** The AI designs everything else around the drawn pieces and must use them as drawn: no re-draw, no
@@ -422,12 +424,14 @@ other.
   replacement from the decisions not yet random, so the share stays at 16.6%.
 - **The critic** judges random decisions on the floor only, never on taste (§6.4 item 8).
 
-**The log.** Every round goes to the project's `.design/rolls.md`: time, board size, which decisions were drawn,
-their values, floor redraws and vetoes, and the running share. The table is shown to Tom at the start of each
-design pass, so the randomness is visible, not hidden in the result.
+**The log.** Every round goes to the project's `.design/rolls.md`: time, the seed, the script version and the
+fingerprint of `dice/`, board size, which decisions were drawn, their values, floor redraws and vetoes, and the
+running share. The table is shown to Tom at the start of each design pass, so the randomness is visible, not hidden
+in the result.
 
 ```
 node tools/roll.mjs --pass direction --mode show --rtl --sections hero,how-it-works,pricing,footer
+seed: gb1-7kq4-x2mf-9tda-r83c-wpe6 (os, 2026-11-30) · dice: 3f9a1c · roll.mjs 1.0.0
 board: 58 decisions · random: 10 (17.2%, nearest to 16.6%)
 accent                RANDOM  hue 212° → #2F6FD8 on #F6F4EF (contrast 4.9:1)
 display-font          RANDOM  "Rubik Mono One" (first draw lacked Hebrew → redrawn)
@@ -443,10 +447,59 @@ pricing.off-grid      RANDOM  element: plan card 2, tilt −1.4°
 **Two kinds of randomness, kept apart.** The game decides *design decisions*. Separately, randomness *inside the
 product* (hand-drawn wobble, line boil, ambient loops with per-element durations, as on tomcohen.dev and
 nightwing-ph.com) is a house move from §4, generated at build or run time with a seeded random per element so
-server and client match.
+server and client match. Its seed comes from the project seed too (§5.6), but changing one never changes the other.
 
 **Feedback loop.** If Tom vetoes draws from the same pool entry repeatedly, `taste-log` proposes removing that entry.
 Tom makes the edit, not the AI.
+
+### 5.6 Seeds
+
+Every project plays one seed. The seed is where all of the game's chance comes from, and it makes every draw
+repeatable: the same seed on the same board gives the same pieces, on any machine, every time.
+
+**Why seed at all.**
+- **No silent rerolls.** With a fresh random number on every run, an agent could run the script until it liked the
+  result and log only that run. With a seed, running the script again on the same board gives the same draws, so
+  rerolling is pointless. The only way to get different pieces is a new seed, and only Tom can ask for one.
+- **A log that checks itself.** `node tools/roll.mjs --verify` recomputes every round in `.design/rolls.md` from the
+  seed and flags any line that doesn't match. A hand-edited or invented draw can't pass.
+- **Replay.** The same game can be replayed on another machine, after a crash, or months later when a section is
+  rebuilt, and the drawn pieces come back as they were.
+- **Seeds are part of the game.** A board Tom loved has a name he can reuse ("play kitshn's seed on this one"), and
+  two projects on the same seed share their global pieces: the same drawn accent hue and fonts, if those were drawn.
+
+**Where a seed comes from.** Two sources, and the log names which one:
+- **`os`** (the default): on a project's first round, the script draws 128 bits from the operating system's
+  cryptographic random source and writes them to `.design/seed`, shown as a short code like
+  `gb1-7kq4-x2mf-9tda-r83c-wpe6` (the prefix is the derivation version).
+- **`tom`**: any phrase Tom types or a seed copied from another project, passed with `--seed`. The AI only passes a
+  seed Tom gave in the conversation, and the log quotes his message. The AI never makes one up, picks between
+  seeds, or tries a few: that would be choosing.
+
+`.design/seed` and `.design/rolls.md` are committed with the project, so every machine plays the same game.
+
+**How draws come from the seed.** Every draw is a pure function of the seed and a fixed label, computed with
+HMAC-SHA256 from Node's built-in `crypto`. Labels name what is drawn, never when, so nothing depends on the order
+the script runs in:
+- **Which decisions are random:** each decision gets a score from `pick/<round>/<decision id>`, and the round takes
+  the lowest-scoring 16.6%. A veto's replacement is the next decision in the same ranking.
+- **Each value:** from `value/<decision id>/<attempt>`, turned into an unbiased index into the space or pool. A floor
+  redraw is the next attempt, so redraws replay too.
+- **Each showroom direction** plays its own sub-seed, `direction/<n>`, so six mock-ups get six different boards
+  from one project seed.
+- **In-product randomness** (§5.5) gets `product/<element id>`, so a hand-drawn wobble is the same in the showroom,
+  the build and every reload.
+
+Being keyed by decision id, a draw doesn't move when sections are added, removed or listed in a different order.
+
+**A replay is exact only with the same dice.** A draw depends on the seed, the board, `dice/` (template, pools,
+font snapshot) and the derivation version. The log records all four. If `dice/` has changed since a round was
+drawn, `--verify` says so and replays that round against the recorded fingerprint from git history. Logged draws
+are never redrawn just because the pools changed.
+
+**Reseeding.** Only Tom can ask for a new seed (`--reseed "<his reason>"`). It works as a veto of the whole board:
+every random decision on it is redrawn from the new seed, the old seed stays in the log with the reason, and the
+log keeps a count of reseeds. The AI never suggests reseeding to escape a draw it doesn't like.
 
 ## 6. The skills
 
@@ -527,6 +580,8 @@ section built under `design-method`; a screenshot shared for feedback.
 
 8. **Random decisions are judged on the floor only.** A decision logged in `.design/rolls.md` can be flagged for a
    floor failure, never for taste. The critic may suggest how to make a random choice work better, not how to undo it.
+   Each review runs `roll.mjs --verify` first: a log that doesn't match its seed, or a drawn value missing from the
+   build, is a finding.
 
 **Delegates:** code lint to `web-design-guidelines`, formal WCAG 2.2 audit to `design:accessibility-review`,
 conversion to `cro`, copy to `copy-editing` / `humanizer`.
@@ -574,8 +629,9 @@ palette or nav shell.
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
 | `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
-| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, and the few hand-written pools |
-| `templates/rolls.md` | per-project log of every round: board, draws, redraws, vetoes, running share |
+| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue |
+| `templates/rolls.md` | per-project log of every round: seed and its source, dice fingerprint, board, draws, redraws, vetoes, reseeds, running share |
+| `.design/seed` (per project) | the project's seed (§5.6), written once by the script or from Tom's phrase |
 | `tools/showroom/` | the showroom page, its dependency-free local server and the mock-up template (§6.9) |
 | `templates/choices.json` | per-project record of the user's picks, mixes, likes, dislikes and pinned comments |
 
@@ -626,7 +682,8 @@ feeling ratings (§3.2) next to the targets, so the user sees what each palette 
   still version.
 - **Recolour:** the scheme swatches per direction, plus light and dark.
 - **Understand:** each direction shows its style family from the atlas, the obvious answer it avoided, its feeling
-  targets against the panel's ratings, and a small die mark on every decision the game drew.
+  targets against the panel's ratings, a small die mark on every decision the game drew, and the seed it was
+  played on (§5.6).
 - **Decide:**
   - pick a direction and a scheme;
   - mix: "B's hero with A's typography in scheme 3", where each section and token group can be taken from a
@@ -704,7 +761,7 @@ order:
 
 | # | Skill | Baseline scenario (run without the skill first) | Passes when |
 |---|---|---|---|
-| 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value |
+| 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
@@ -732,8 +789,15 @@ Tom's answers, 2026-11-30:
 5. **Randomness:** a game, with 16.6% of the whole UI random (§5.5). The signature concept is not required to be
    random and is left off the board.
 
-Still open: the decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the
-script is built, and Tom reviews them before first use.
+6. **Seeds:** added (§5.6). One seed per project, from the OS by default or a phrase from Tom, so draws replay
+   exactly, reruns can't reroll, and the log verifies itself.
+
+Still open:
+- The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
+  built, and Tom reviews them before first use.
+- Seed choices, drafted as above until Tom says otherwise: reseeding allowed for Tom only, as a whole-board veto;
+  reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
+  phrases accepted from Tom.
 
 ## 11. Research index
 
