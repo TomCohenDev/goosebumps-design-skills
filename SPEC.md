@@ -513,8 +513,8 @@ entry instead of the designer's memory.
 1. **The string.** The script builds a random pronounceable string of length *n* from syllables drawn out of a
    phoneme table in `dice/spaces/`. *n* is drawn from 4-8 letters unless Tom sets it (`--length`). The draw comes
    from the project seed (`word/<target>`), so it replays like every other draw. Example: `velomar`.
-2. **The closest word.** The script ranks a bundled word list (common concrete nouns and verbs, a public-domain list
-   credited in `sources.json`) by how close each word sounds to the string, using a phonetic key plus edit distance.
+2. **The closest word.** The script ranks a bundled English word list (common concrete nouns and verbs, a
+   public-domain list credited in `sources.json`; English only, by Tom's decision) by how close each word sounds to the string, using a phonetic key plus edit distance.
    The closest word is the one that counts, with ties broken by the seed. The next four are shown for context
    only. Example: `velomar` → **velodrome**, then Velcro, valour, vellum, Valmar.
 3. **The sound.** The script also reads the string's sound, using sound symbolism: the bouba/kiki effect (Köhler;
@@ -846,7 +846,8 @@ Tom's answers, 2026-11-30:
 6. **Seeds:** added (§5.6). One seed per project, from the OS by default or a phrase from Tom, so draws replay
    exactly, reruns can't reroll, and the log verifies itself.
 7. **Drawn words:** added (§5.7). A random string, the closest-sounding real word, and an idea built from it, at
-   any scale: the signature's fifth pitch always, and any section or component when the game draws `word`.
+   any scale: the signature's fifth pitch always, and any section or component when the game draws `word`. English
+   word list only, also for Hebrew and RTL products.
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
@@ -854,8 +855,7 @@ Still open:
 - Seed choices, drafted as above until Tom says otherwise: reseeding allowed for Tom only, as a whole-board veto;
   reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
   phrases accepted from Tom.
-- Drawn words: English word list only at first, or a Hebrew list too; and whether each showroom direction also gets
-  its own word as a starting point.
+- Drawn words: whether each showroom direction also gets its own word as a starting point.
 
 ## 11. Research index
 
