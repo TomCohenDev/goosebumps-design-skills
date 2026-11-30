@@ -10,9 +10,9 @@ interaction, a self-playing demo), checked for smoothness, clarity, accessibilit
 
 **Status:** spec only. Nothing is installed yet.
 
-- [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the showroom, where the user scrolls, recolours and picks
-  live mock-ups), how they hand
-  off to the skills already installed, and the test-first build plan.
+- [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
+  showroom, where the user scrolls, recolours and picks live mock-ups), how they hand off to the skills already
+  installed, and the test-first build plan.
 - The research behind the spec (a survey of public design skills, a review of Tom's sites and apps, and his own
   design feedback) is kept private and isn't in this repo.
 
