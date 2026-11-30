@@ -76,6 +76,9 @@ These are the rules every skill in the set follows. Each one cites its evidence 
 12. **Search the whole map of styles, don't recall the usual five.** The agent knows about 400 named styles but,
     left alone, considers the same handful and gives every agent the same answer. Directions come from a style
     atlas, across families. See [§3.1](#31-the-style-atlas).
+13. **Design for a feeling, on purpose.** Every UI starts from what someone should feel when they see it (playful,
+    serious, boutique, calm, unique) and every visual lever is set to produce that feeling. The feeling is then
+    checked, not assumed. See [§3.2](#32-the-feeling).
 
 ### Precedence when rules conflict
 
@@ -83,7 +86,7 @@ The sources disagree (custom easing yes or no, hover lift on every card or never
 this order:
 
 1. **Floor:** accessibility, performance, legibility, honesty. Never traded away.
-2. **Tom's words in the current brief or project log.**
+2. **Tom's words in the current brief or project log,** including the feeling brief (§3.2).
 3. **The game** (§5.5): a decision the script drew at random is not the AI's to change.
 4. **Surface mode** (§3): what kind of screen this is.
 5. **Signature budget:** one signature, placed by §5.
@@ -126,6 +129,7 @@ Scandi minimal: easy strawmen rather than real contenders. Knowing styles isn't 
 | Fits / fails | by surface mode (§3), audience and density |
 | Risks | contrast, legibility, performance, cliché level today |
 | Verified references | real sites, products or works, with links checked when the card is written |
+| Feels like | its default position on the feeling axes (§3.2), e.g. neo-brutalism: playful-serious 3, bold 6, crafted-mass 4, approachable 6 |
 | Tom's history | where he has used it (neo-brutalism on kitshn and tick3d, terminal on nykma, hand-drawn on tomcohen.dev, paper and ink on MathbookLM and teach, neon on nightwing) |
 
 **Families** (first draft, about 150-200 styles in all): historic movements · posters and print traditions · print
@@ -154,6 +158,90 @@ maximal and anti-design (Memphis, new ugly, anti-grid, acid graphics).
 **Building it.** A research pass drafts the cards with checked references; Tom reviews them family by family. The
 atlas is reference material (§6.7), so it isn't a skill, and it grows: when Tom names a style the atlas lacks, it
 gets a card.
+
+### 3.2 The feeling
+
+A design is judged in about the first 50 milliseconds, before anyone reads a word (Lindgaard et al., 2006), and
+what forms in that moment is a feeling: playful or serious, cheap or boutique, safe or edgy. Goosebumps treats
+that feeling as a design input with a target, levers and a check, the same as layout or colour.
+
+**1. The feeling brief.** The brief gains a fifth question: *what should someone feel in the first five seconds,
+and what should they feel after using it?* The answer is set on fixed axes, each a 1-7 scale (a semantic
+differential, Osgood 1957), plus up to two **anti-feelings**: what it must never feel like.
+
+| Axis | 1 ↔ 7 |
+|---|---|
+| Mood | serious ↔ playful |
+| Temperature | cool, clinical ↔ warm, human |
+| Energy | calm ↔ energetic |
+| Make | mass-made ↔ boutique, crafted |
+| Price | accessible, everyday ↔ premium, exclusive |
+| Voice | quiet ↔ bold |
+| Hand | precise, machine ↔ handmade, imperfect |
+| Novelty | familiar ↔ unique, strange |
+| Risk | safe, trustworthy ↔ edgy |
+| Age | mature ↔ youthful |
+
+Example: a boutique bakery might target warm 6, crafted 7, premium 5, calm 3, unique 5, with "cheap" and
+"corporate" as anti-feelings. Tom's own recurring targets go into `guidelines/tom.md`: professional and impressive
+together (bold 5-6 without dropping trust), awe at the goosebump moment, never sentimental, never cheap.
+
+**2. The levers.** `guidelines/feeling.md` maps each axis to the design levers that move it, so a feeling turns
+into concrete decisions:
+
+| Lever | What it does to the feeling |
+|---|---|
+| Colour | saturation and brightness move energy and pleasure more reliably than hue does (Valdez & Mehrabian, 1994); palette size (2 colours reads restrained, 5+ reads playful); temperature; contrast range |
+| Type | classification (grotesk, humanist, serif, slab, mono, script), weight, width, roundness of terminals, x-height, tracking, case. Small caps and wide tracking read boutique; heavy rounded type reads friendly |
+| Shape | rounded reads soft and friendly, angular reads precise or aggressive (the bouba/kiki effect); corner radius; symmetry versus deliberate imbalance |
+| Space and density | generous space reads premium and calm; density reads expert and efficient |
+| Texture and material | paper, grain, gloss, hand marks: the "made by someone" signal |
+| Imagery | photo versus illustration, real versus staged, crop and scale |
+| Motion | springy overshoot reads playful; slow ease-in-out reads calm or luxurious; snappy, short motion reads efficient and technical; amplitude and how often things move |
+| Sound | per Tom's sound rules (§4) |
+| Copy tone | delegated to the copy skills, but checked against the same targets |
+
+**3. Colour theory.** `guidelines/color.md` covers what's well supported and how to use it:
+- **Harmony** (analogous, complementary, split-complementary, triadic) and **value structure**: the lightness
+  pattern carries the design before hue does, and the dominant / secondary / accent proportions (60-30-10 as a
+  starting point) decide how loud a palette feels.
+- **Build palettes in a perceptual space** (OKLCH), so equal steps look equal and contrast is predictable; check
+  contrast with WCAG 2.2 and APCA.
+- **Meaning comes from context** (Elliot & Maier's colour-in-context theory). The same red means danger on a
+  dashboard, appetite on nightwing-ph.com and energy on a sports page, and meanings shift between cultures. No
+  "blue means trust" rules of thumb presented as fact.
+- **Colour and brand personality** (Labrecque & Milne, 2012; Aaker's brand personality dimensions) as starting
+  hypotheses for which hues tend to read competent, exciting or sophisticated, always checked in the actual design.
+- Colour carries meaning in functional UI first (state, category; §4), and feeling second.
+
+**4. Three levels of feeling** (Norman, *Emotional Design*). *Visceral*: the first look (colour, shape, type,
+space). *Behavioural*: how it feels to use (response time, motion, feedback, press physics). *Reflective*: what
+using it says about me (boutique, serious, in on something). The goosebump (§5) aims at the visceral and reflective
+levels; the floor and `motion-system` carry the behavioural one.
+
+**5. The emotional arc.** A page or flow has a sequence of feelings, not one. The design plans them: first
+impression → understanding → the goosebump peak → the ending. People remember the peak and the end most (the
+peak-end rule), so the end of a flow gets designed as carefully as the hero.
+
+**6. The feeling check.** Feelings are measured, not assumed:
+- **Agent panel** (fast, every round): five fresh agents get only the screenshots and a short motion capture, no
+  brief. Each rates the design on the ten axes and gives three words for what it feels like. If the panel's average
+  misses a target by more than 1.5 points, or any agent's three words include an anti-feeling, that's a finding for
+  the critic.
+- **People** (before launch, for anything important): a five-second test with real viewers asking for the same
+  ratings and words, run through `design:user-research`. The agent panel is a stand-in for people, never a
+  replacement.
+
+**7. Where it fits.**
+- The feeling brief belongs with Tom's words in the precedence order (§2), above surface mode.
+- Style atlas cards carry their default feeling (§3.1), so the shortlist can be filtered by the target.
+- In the game (§5.5), a random draw never gets vetoed for feeling. When a drawn value pulls the feeling off target,
+  the AI uses its other decisions to pull it back. That's part of the game.
+- The feeling is never used to manipulate: no false urgency, no anxiety colours on a countdown, no warmth used to
+  hide a cost. Tom's honesty rules apply to feelings too.
+
+The studies named here are starting points from memory. When `feeling.md` and `color.md` are written, each claim
+is checked against its source, and anything that doesn't hold up is cut.
 
 ## 4. House taste (Tom's defaults)
 
@@ -368,7 +456,8 @@ them, the way marketingskills does ("For signup flows, see signup").
 **Triggers:** designing a new site, app, screen, dashboard or flow; redesigning one; "make this look good / more
 professional / more impressive".
 **Job:** run the process from §2:
-1. Ask the four brief questions once: material, audience, use, tone. "Clean and modern" is not a tone.
+1. Ask the brief questions once: material, audience, use, tone, and the feeling brief (§3.2: target positions on
+   the feeling axes plus anti-feelings). "Clean and modern" is not a tone.
 2. Set the surface mode.
 3. Read the project's `DESIGN.md`, `notes.md` and `guidelines/tom.md`.
 4. Produce 3-6 directions from different sources: the best designer for this subject, a real current reference
@@ -419,8 +508,9 @@ section built under `design-method`; a screenshot shared for feedback.
    focus states, reduced motion, and the signature moment captured as frames or a recording (T3 preview tools,
    Playwright or the browser skill).
 2. **Two passes**, so a checklist doesn't anchor taste: a taste pass first, then a rules pass.
-3. **Score on seven axes:** clarity in 5 seconds, hierarchy, Tom fit, specificity ("authored for this product, or
-   interchangeable?"), signature (present, placed right, smooth), states and edges, accessibility and performance.
+3. **Score on eight axes:** clarity in 5 seconds, hierarchy, feeling (the agent panel's ratings against the feeling
+   brief, §3.2), Tom fit, specificity ("authored for this product, or interchangeable?"), signature (present, placed
+   right, smooth), states and edges, accessibility and performance.
    "Safe but forgettable" is a real finding with a severity.
 4. **Report** at most the three worst problems per round in a Before / After / Why table, each with evidence (a
    screenshot region, file:line, or a measured number). No finding without evidence.
@@ -474,6 +564,8 @@ palette or nav shell.
 | `guidelines/floor.md` | the professional floor: hierarchy, contrast, type scale, spacing, states, a11y, perf, RTL, mobile. Short, points to `web-design-guidelines` for code rules |
 | `guidelines/wow-mechanisms.md` | §5.3 |
 | `guidelines/styles/` | the style atlas (§3.1): one file per family, a card per style |
+| `guidelines/feeling.md` | the feeling axes, anti-feelings, the lever map and the agent-panel protocol (§3.2) |
+| `guidelines/color.md` | colour theory: harmony, value structure, OKLCH palettes, contrast, colour in context, colour and brand personality, with sources (§3.2) |
 | `guidelines/ai-tells.md` | the default looks to avoid (cream/serif/terracotta, black and acid accent, SaaS card kit, eyebrow and middot chrome, purple gradients, glassmorphism by default) |
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
@@ -540,6 +632,7 @@ order:
 |---|---|---|---|
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
+| 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
