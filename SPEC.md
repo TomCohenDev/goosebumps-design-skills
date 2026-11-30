@@ -73,6 +73,9 @@ These are the rules every skill in the set follows. Each one cites its evidence 
 11. **16.6% of the UI is left to chance.** Great design has a little randomness in it. Building a UI is played as
     a game: the goal is the best design, and one sixth of all its decisions are drawn by a script from a real random
     source, never by the AI. See [§5.5](#55-the-game-166-of-the-ui-is-random).
+12. **Search the whole map of styles, don't recall the usual five.** The agent knows about 400 named styles but,
+    left alone, considers the same handful and gives every agent the same answer. Directions come from a style
+    atlas, across families. See [§3.1](#31-the-style-atlas).
 
 ### Precedence when rules conflict
 
@@ -101,6 +104,56 @@ does. (01 §3 A1, 04 "tools vs marketing pages", 05 §1.5)
 
 A product usually has more than one mode: a marketing site in Show, an app in Operate. Each surface is judged by its
 own mode.
+
+### 3.1 The style atlas
+
+**The problem, measured** (research 07). Asked to list design styles, a fresh agent names about 400: Bauhaus,
+Plakatstil, Polish poster school, risograph, xerox art, cut paper, Metro, Liquid Glass, Frutiger Aero, teletext,
+wabi-sabi, HUD and FUI, named designers' styles. Given an actual brief, it uses almost none of them. Three fresh runs
+of the same family-app brief all chose a "risograph fridge chart" on the same paper colour (`#F6F0E4`, to the digit)
+with mostly the same fonts. Two runs of an accounting dashboard both chose "Swiss ledger paper" on `#F7F5F0` with IBM
+Plex. Every run "considered and rejected" nearly the same four options, glassmorphism, claymorphism, Memphis and
+Scandi minimal: easy strawmen rather than real contenders. Knowing styles isn't the gap. Searching them is.
+
+**The atlas.** `guidelines/styles/`, one file per family, each style a short card:
+
+| Field | Contents |
+|---|---|
+| Name and aliases | e.g. Neo-brutalism / Neubrutalism |
+| Family | one of the families below |
+| Traits | type, colour, layout, texture, shape, and how it **moves** (every style has a motion signature: Swiss snaps on a grid, paper cut-outs slide and cast shadows, terminal types, neon flickers) |
+| Mechanism | why it works and what it signals |
+| Fits / fails | by surface mode (§3), audience and density |
+| Risks | contrast, legibility, performance, cliché level today |
+| Verified references | real sites, products or works, with links checked when the card is written |
+| Tom's history | where he has used it (neo-brutalism on kitshn and tick3d, terminal on nykma, hand-drawn on tomcohen.dev, paper and ink on MathbookLM and teach, neon on nightwing) |
+
+**Families** (first draft, about 150-200 styles in all): historic movements · posters and print traditions · print
+and craft (risograph, letterpress, halftone, cut and torn paper, scratchboard, scrapbook, zine, xerox, blueprint) ·
+digital-era UI (skeuomorphism, flat, Material, Metro, neumorphism, glass, clay, bento, aurora) · retro computing ·
+web subcultures · editorial and type-led · hand and human (doodle, sketchy, scratchy pen, naive, marker) ·
+regional and cultural traditions (including Hebrew typographic traditions) · interface fiction (HUD, FUI, mission
+control) · material and 3D (clay, inflated, chrome, holographic, low poly, voxel) · organic and ecological ·
+maximal and anti-design (Memphis, new ugly, anti-grid, acid graphics).
+
+**How the skills use it.**
+1. **Shortlist by search, not by memory.** Filter the whole atlas by objective fit (surface mode, audience,
+   density, RTL), then write down a shortlist of at least 12 styles from at least 6 families before choosing
+   anything.
+2. **Name the obvious answer.** Every brief has a category default (risograph for a family app, Swiss ledger for
+   accounting). The agent names it out loud, then either beats it with a reason or avoids it.
+3. **Directions come from different families.** The 3-6 directions shown to Tom never share a family, and blends
+   are allowed ("Swiss grid with paper cut-outs").
+4. **Rejected alternatives are real contenders.** "Rejected glassmorphism" doesn't count as having considered
+   anything.
+5. **The literal mirror test.** Before showing directions, run the bare brief through a fresh agent without this
+   set. Any direction that matches its answer is changed, and the change is named.
+6. **The game can draw a style.** "Style influence" is one of the global decisions on the board (§5.5). When it's
+   drawn, the script picks a random card from the whole atlas and the design has to work it in.
+
+**Building it.** A research pass drafts the cards with checked references; Tom reviews them family by family. The
+atlas is reference material (§6.7), so it isn't a skill, and it grows: when Tom names a style the atlas lacks, it
+gets a card.
 
 ## 4. House taste (Tom's defaults)
 
@@ -249,7 +302,7 @@ seeds, no network, no model involved, and nothing the AI writes can change a res
 
 1. **The board.** The script builds the inventory of the UI's decisions from a fixed template in
    `dice/decisions.json`: the global decisions (accent colour, display and body type, type scale, radius, border,
-   shadow, ground or texture, motion tokens, icon style) plus a fixed set per section and component (layout,
+   shadow, ground or texture, motion tokens, icon style, style influence: a random card from the style atlas, §3.1) plus a fixed set per section and component (layout,
    background, image treatment, entrance motion, hover and press behaviour, which element is off-grid and its tilt,
    copy length within the copy skill's limits). The AI's only input is the list of sections and components the page
    has, which is a fact about the page, not a choice of what to expose. Each decision counts once.
@@ -320,7 +373,8 @@ professional / more impressive".
 3. Read the project's `DESIGN.md`, `notes.md` and `guidelines/tom.md`.
 4. Produce 3-6 directions from different sources: the best designer for this subject, a real current reference
    (Tom likes starting from popular formats such as Docker's or Figma's), and one wild option. Borrow the mechanism,
-   not the clothes.
+   not the clothes. The directions come from the style atlas, from different families, after the obvious answer has
+   been named and the literal mirror test run (§3.1).
 5. After Tom picks, hand visual identity to `frontend-design` and the wow to `goosebump`.
 6. Build section by section on a local preview, with `design-critic` after each section.
 
@@ -419,6 +473,7 @@ palette or nav shell.
 | `guidelines/tom.md` | §4 house taste, kept current by `taste-log` entries |
 | `guidelines/floor.md` | the professional floor: hierarchy, contrast, type scale, spacing, states, a11y, perf, RTL, mobile. Short, points to `web-design-guidelines` for code rules |
 | `guidelines/wow-mechanisms.md` | §5.3 |
+| `guidelines/styles/` | the style atlas (§3.1): one file per family, a card per style |
 | `guidelines/ai-tells.md` | the default looks to avoid (cream/serif/terracotta, black and acid accent, SaaS card kit, eyebrow and middot chrome, purple gradients, glassmorphism by default) |
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
@@ -484,6 +539,7 @@ order:
 | # | Skill | Baseline scenario (run without the skill first) | Passes when |
 |---|---|---|---|
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value |
+| 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
@@ -523,3 +579,4 @@ These files are private: they live on Tom's machines and are not in the public r
 | [`research/04-sites-apps.md`](research/04-sites-apps.md) | Tom's apps, dashboards and tools: the same, for functional UI |
 | [`research/05-tom-feedback.md`](research/05-tom-feedback.md) | about 60 guidelines distilled from Tom's own words to Claude, with dated quotes |
 | [`research/06-live/`](research/06-live/README.md) | eight live sites reviewed in the browser (tomcohen.dev, kitshn.com, nobodyknowsmyapp.com, mathbooklm.com, gomlinjobs.com, interactiveslides.app, adolamcohen.com, nightwing-ph.com): what makes each special, shared patterns, recurring problems |
+| [`research/07-style-baseline.md`](research/07-style-baseline.md) | baseline test: the agent knows about 400 styles but converges on one answer per brief |
