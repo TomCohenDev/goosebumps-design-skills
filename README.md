@@ -8,7 +8,10 @@ The set keeps the professional floor that good design skills already give, and a
 product, a **goosebump**, a signature moment invented from that product's own world (a bold animation, an unusual
 interaction, a self-playing demo), checked for smoothness, clarity, accessibility and honesty.
 
-**Status:** spec only. Nothing is installed yet.
+**Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
+`--verify`), with its dice and 83 tests (`npm test`, Node 20+, no dependencies). The skills themselves aren't
+built yet, and nothing is installed. The decision template and pools in `dice/` are drafts waiting for Tom's
+review.
 
 - [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
   showroom, where the user scrolls, recolours and picks live mock-ups), how they hand off to the skills already

@@ -1,0 +1,10 @@
+{
+  "name": "goosebumps-design-skills",
+  "private": true,
+  "description": "Goosebumps: a design skill set for Claude. No dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

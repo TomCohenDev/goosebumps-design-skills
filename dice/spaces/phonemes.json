@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "about": "Phoneme table for drawn words (SPEC §5.7): the syllable parts random strings are built from, the features used to measure how close two words sound, and the sound-symbolism classes. Phonemes are ARPAbet, as in CMUdict.",
+  "onsets": [
+    [["B"], "b"], [["CH"], "ch"], [["D"], "d"], [["F"], "f"], [["G"], "g"], [["HH"], "h"],
+    [["JH"], "j"], [["K"], "k"], [["L"], "l"], [["M"], "m"], [["N"], "n"], [["P"], "p"],
+    [["R"], "r"], [["S"], "s"], [["SH"], "sh"], [["T"], "t"], [["TH"], "th"], [["V"], "v"],
+    [["W"], "w"], [["Y"], "y"], [["Z"], "z"],
+    [["B", "L"], "bl"], [["B", "R"], "br"], [["K", "L"], "cl"], [["K", "R"], "cr"], [["D", "R"], "dr"],
+    [["F", "L"], "fl"], [["F", "R"], "fr"], [["G", "L"], "gl"], [["G", "R"], "gr"], [["P", "L"], "pl"],
+    [["P", "R"], "pr"], [["S", "K"], "sk"], [["S", "L"], "sl"], [["S", "M"], "sm"], [["S", "N"], "sn"],
+    [["S", "P"], "sp"], [["S", "T"], "st"], [["S", "W"], "sw"], [["T", "R"], "tr"], [["TH", "R"], "thr"]
+  ],
+  "firstSyllableMayStartWithVowel": true,
+  "vowels": [
+    [["IY"], "ee"], [["IH"], "i"], [["EY"], "ay"], [["EH"], "e"], [["AE"], "a"], [["AA"], "o"],
+    [["AO"], "aw"], [["OW"], "o"], [["UH"], "oo"], [["UW"], "u"], [["AH"], "u"], [["AY"], "y"],
+    [["AW"], "ow"], [["OY"], "oy"], [["ER"], "er"]
+  ],
+  "codas": [
+    [[], ""], [["N"], "n"], [["M"], "m"], [["L"], "l"], [["R"], "r"], [["S"], "s"], [["T"], "t"],
+    [["K"], "k"], [["P"], "p"], [["D"], "d"], [["NG"], "ng"], [["S", "T"], "st"], [["N", "D"], "nd"],
+    [["N", "K"], "nk"], [["L", "T"], "lt"], [["R", "K"], "rk"], [["SH"], "sh"], [["Z"], "z"]
+  ],
+  "vowelPhonemes": ["AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"],
+  "consonants": {
+    "P": ["stop", "voiceless", "lips"], "B": ["stop", "voiced", "lips"],
+    "T": ["stop", "voiceless", "ridge"], "D": ["stop", "voiced", "ridge"],
+    "K": ["stop", "voiceless", "velum"], "G": ["stop", "voiced", "velum"],
+    "CH": ["affricate", "voiceless", "palate"], "JH": ["affricate", "voiced", "palate"],
+    "F": ["fricative", "voiceless", "lip-teeth"], "V": ["fricative", "voiced", "lip-teeth"],
+    "TH": ["fricative", "voiceless", "teeth"], "DH": ["fricative", "voiced", "teeth"],
+    "S": ["fricative", "voiceless", "ridge"], "Z": ["fricative", "voiced", "ridge"],
+    "SH": ["fricative", "voiceless", "palate"], "ZH": ["fricative", "voiced", "palate"],
+    "HH": ["fricative", "voiceless", "glottis"],
+    "M": ["nasal", "voiced", "lips"], "N": ["nasal", "voiced", "ridge"], "NG": ["nasal", "voiced", "velum"],
+    "L": ["liquid", "voiced", "ridge"], "R": ["liquid", "voiced", "ridge"],
+    "W": ["glide", "voiced", "lips"], "Y": ["glide", "voiced", "palate"]
+  },
+  "costs": { "insert": 1, "delete": 1, "vowelForVowel": 0.5, "voicingOnly": 0.3, "sameManner": 0.6, "consonantForConsonant": 1, "vowelForConsonant": 1 },
+  "soundSymbolism": {
+    "about": "Two scales read from a drawn string. Sharp vs round: the bouba/kiki effect (Köhler 1929; Ramachandran & Hubbard 2001), where voiceless stops and front unrounded vowels read spiky and sonorants, voiced stops and rounded vowels read round (Nielsen & Rendall 2011). Small, light and quick vs large, heavy and slow: front vowels vs back vowels (Klink 2000; Yorkston & Menon 2004). Sources to be verified at build time with guidelines/feeling.md (SPEC §9 row 0c).",
+    "sharp": ["P", "T", "K", "CH", "IY", "IH", "EY", "EH"],
+    "round": ["B", "D", "G", "M", "N", "NG", "L", "R", "W", "UW", "UH", "OW", "AO"],
+    "small": ["IY", "IH", "EY", "EH", "AE"],
+    "large": ["UW", "UH", "OW", "AO", "AA"]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "status": "draft for Tom's review (SPEC §10): the decisions every UI is made of, and the space each one is drawn from",
+  "note": "The AI never edits this file during a session. Every id here counts once on the board. Sections and components are the only input the AI gives, and they're facts about the page.",
+  "global": [
+    { "id": "style-influence", "about": "a style from the atlas the design has to show a trace of (SPEC §3.1)", "space": { "type": "pool", "pool": "styles" } },
+    { "id": "accent", "about": "accent hue; lightness and chroma are solved for contrast on the page's light and dark grounds", "space": { "type": "hue" } },
+    { "id": "display-font", "about": "headline face", "space": { "type": "font", "role": "display" } },
+    { "id": "body-font", "about": "running-text face", "space": { "type": "font", "role": "body" } },
+    { "id": "type-scale", "about": "ratio between heading steps", "space": { "type": "range", "min": 1.067, "max": 1.618, "step": 0.001 } },
+    { "id": "radius", "about": "base corner radius", "space": { "type": "range", "min": 0, "max": 28, "step": 1, "unit": "px" } },
+    { "id": "border", "about": "base border width", "space": { "type": "range", "min": 0, "max": 3, "step": 0.5, "unit": "px" } },
+    { "id": "shadow", "about": "base elevation", "space": { "type": "compound", "parts": {
+      "y": { "type": "range", "min": 0, "max": 24, "step": 1, "unit": "px" },
+      "blur": { "type": "range", "min": 0, "max": 48, "step": 1, "unit": "px" },
+      "opacity": { "type": "range", "min": 0, "max": 0.35, "step": 0.01 } } } },
+    { "id": "ground", "about": "page ground or texture", "space": { "type": "pool", "pool": "grounds" } },
+    { "id": "motion-duration", "about": "base duration token", "space": { "type": "range", "min": 120, "max": 600, "step": 10, "unit": "ms" } },
+    { "id": "motion-easing", "about": "house easing token", "space": { "type": "bezier" } },
+    { "id": "icon-style", "about": "icon drawing style", "space": { "type": "pool", "pool": "icon-styles" } }
+  ],
+  "section": [
+    { "id": "layout", "about": "the section's composition", "space": { "type": "pool", "pool": "layouts" } },
+    { "id": "background", "about": "the section's background against the page ground", "space": { "type": "pool", "pool": "section-backgrounds" } },
+    { "id": "image-treatment", "about": "how images in the section are treated", "space": { "type": "pool", "pool": "image-treatments" } },
+    { "id": "entrance", "about": "how the section's content arrives", "space": { "type": "compound", "parts": {
+      "kind": { "type": "pool", "pool": "entrances" },
+      "distance": { "type": "range", "min": 0, "max": 48, "step": 2, "unit": "px" },
+      "duration": { "type": "range", "min": 200, "max": 900, "step": 20, "unit": "ms" },
+      "easing": { "type": "bezier" } } } },
+    { "id": "hover", "about": "hover response of the section's interactive elements", "space": { "type": "compound", "parts": {
+      "lift": { "type": "range", "min": 0, "max": 8, "step": 1, "unit": "px" },
+      "scale": { "type": "range", "min": 1, "max": 1.06, "step": 0.005 } } } },
+    { "id": "press", "about": "press response", "space": { "type": "compound", "parts": {
+      "scale": { "type": "range", "min": 0.9, "max": 0.99, "step": 0.005 },
+      "duration": { "type": "range", "min": 60, "max": 200, "step": 10, "unit": "ms" } } } },
+    { "id": "off-grid", "about": "which element breaks the grid, counted in reading order (wraps if the section has fewer), and its tilt", "modes": ["show", "explain"], "space": { "type": "compound", "parts": {
+      "element": { "type": "ordinal", "min": 1, "max": 5 },
+      "tilt": { "type": "range", "min": -4, "max": 4, "step": 0.1, "unit": "deg" } } } },
+    { "id": "copy-length", "about": "multiplier on the copy skill's default length, inside its limits", "space": { "type": "range", "min": 0.6, "max": 1.4, "step": 0.1, "unit": "x" } },
+    { "id": "word", "about": "a drawn word to build a detail of this section from (SPEC §5.7)", "space": { "type": "word" } }
+  ],
+  "component": [
+    { "id": "hover", "about": "hover response", "space": { "type": "compound", "parts": {
+      "lift": { "type": "range", "min": 0, "max": 8, "step": 1, "unit": "px" },
+      "scale": { "type": "range", "min": 1, "max": 1.06, "step": 0.005 } } } },
+    { "id": "press", "about": "press response", "space": { "type": "compound", "parts": {
+      "scale": { "type": "range", "min": 0.9, "max": 0.99, "step": 0.005 },
+      "duration": { "type": "range", "min": 60, "max": 200, "step": 10, "unit": "ms" } } } },
+    { "id": "word", "about": "a drawn word to build this component's detail from (SPEC §5.7)", "space": { "type": "word" } }
+  ]
+}

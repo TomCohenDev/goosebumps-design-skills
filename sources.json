@@ -1,0 +1,34 @@
+{
+  "about": "Where borrowed material comes from (SPEC §8). Data in dice/spaces/ is a dated snapshot; maintainer/build-spaces.mjs rebuilds it.",
+  "data": [
+    {
+      "what": "dice/spaces/words.tsv: word list and categories",
+      "source": "WordNet 3.1, Princeton University",
+      "url": "https://wordnetcode.princeton.edu/wn3.1.dict.tar.gz",
+      "sha256": { "data.noun": "2cad22fe43461ee7ae61a564ae6a518c57445c8597e53542caddb5c26a6a5d94", "data.verb": "eb1cf196dab6e1b815a1c86fa20c909fb7413b2f34250d7fe60a0fb35ef59e03" },
+      "licence": "WordNet 3.1 licence (permissive, notice required; see dice/spaces/NOTICE.md)"
+    },
+    {
+      "what": "dice/spaces/words.tsv: pronunciations",
+      "source": "CMUdict, Carnegie Mellon University",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "commit": "74790861f652b15e4ac49015a90074ad62a27690",
+      "sha256": { "cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22" },
+      "licence": "BSD-2-Clause (see dice/spaces/NOTICE.md)"
+    },
+    {
+      "what": "dice/spaces/fonts.json: family names, categories, scripts and weights",
+      "source": "Google Fonts catalogue metadata",
+      "url": "https://fonts.google.com/metadata/fonts",
+      "fetched": "2026-12-08",
+      "sha256": { "fonts.json": "48511d779c4ecf0c956e669f5c6b9f77117eefb3b609ac6052b828c5ce3896f8" },
+      "licence": "public catalogue metadata; the fonts themselves aren't included"
+    }
+  ],
+  "ideas": [
+    { "idea": "OKLab/OKLCH conversion", "source": "Björn Ottosson, 'A perceptual color space for image processing' (2020)", "url": "https://bottosson.github.io/posts/oklab/" },
+    { "idea": "contrast ratio", "source": "WCAG 2.2, relative luminance and contrast ratio", "url": "https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio" },
+    { "idea": "random-entry ideation", "source": "Edward de Bono, Lateral Thinking (1970)" },
+    { "idea": "sound symbolism (to verify in build row 0c)", "source": "Köhler 1929; Ramachandran & Hubbard 2001; Nielsen & Rendall 2011; Klink 2000; Yorkston & Menon 2004" }
+  ]
+}

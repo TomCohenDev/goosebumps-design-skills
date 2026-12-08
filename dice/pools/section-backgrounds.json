@@ -1,0 +1,23 @@
+{
+  "name": "section-backgrounds",
+  "status": "draft for Tom's review (SPEC §10); the AI never edits it during a session",
+  "about": "How a section sits against the page ground.",
+  "entries": [
+    "same as the page ground, no break",
+    "inverted: dark on a light page, light on a dark page",
+    "a tint of the accent",
+    "the accent at full strength",
+    "a contained panel with margins around it",
+    "a full-bleed image or video",
+    "a different texture from the page ground",
+    "a gradient that continues into the next section",
+    "a torn or cut edge into the next section",
+    "a curved or wavy edge into the next section",
+    "a slanted edge into the next section",
+    "a hairline rule above and below, nothing else",
+    "a large background word or numeral behind the content",
+    "a pattern made from the product's own icon or mark",
+    "a band of colour behind only part of the section",
+    "transparent over a fixed background that the page scrolls across"
+  ]
+}

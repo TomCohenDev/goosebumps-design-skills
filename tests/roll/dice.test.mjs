@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadDice } from '../../tools/roll/dice.mjs';
+
+const DICE = fileURLToPath(new URL('../../dice', import.meta.url));
+
+test('loads the template, every pool, the font snapshot, the word list and the phoneme table', () => {
+  const d = loadDice(DICE);
+  assert.ok(d.template.global.length > 0);
+  for (const name of ['layouts', 'grounds', 'section-backgrounds', 'image-treatments', 'entrances', 'icon-styles', 'styles']) {
+    assert.ok(d.pools[name]?.entries.length >= 10, name);
+  }
+  assert.ok(d.fonts.length > 1500);
+  assert.ok(d.words.length > 10000);
+  assert.ok(d.phonemes.onsets.length > 10);
+  assert.match(d.fingerprint, /^[0-9a-f]{12}$/);
+});
+
+test('every pool the template refers to exists', () => {
+  const d = loadDice(DICE);
+  const walk = (space) => {
+    if (space.type === 'pool') assert.ok(d.pools[space.pool], `missing pool ${space.pool}`);
+    if (space.type === 'compound') Object.values(space.parts).forEach(walk);
+  };
+  for (const scope of ['global', 'section', 'component']) d.template[scope].forEach((x) => walk(x.space));
+});
+
+test('pool entries are unique', () => {
+  const d = loadDice(DICE);
+  for (const [name, pool] of Object.entries(d.pools)) {
+    assert.equal(new Set(pool.entries).size, pool.entries.length, `duplicate in ${name}`);
+  }
+});
+
+test('the fingerprint ignores line endings, so Windows and Linux checkouts agree', () => {
+  const a = mkdtempSync(join(tmpdir(), 'dice-'));
+  cpSync(DICE, a, { recursive: true });
+  const f = join(a, 'pools', 'layouts.json');
+  writeFileSync(f, readFileSync(f, 'utf8').replace(/\r?\n/g, '\r\n'));
+  assert.equal(loadDice(a).fingerprint, loadDice(DICE).fingerprint);
+});
+
+test('the fingerprint changes when any dice file changes', () => {
+  const a = mkdtempSync(join(tmpdir(), 'dice-'));
+  cpSync(DICE, a, { recursive: true });
+  const f = join(a, 'pools', 'grounds.json');
+  const j = JSON.parse(readFileSync(f, 'utf8'));
+  j.entries.push('a new ground');
+  writeFileSync(f, JSON.stringify(j));
+  assert.notEqual(loadDice(a).fingerprint, loadDice(DICE).fingerprint);
+});

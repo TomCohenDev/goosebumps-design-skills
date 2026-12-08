@@ -1,0 +1,25 @@
+{
+  "name": "styles",
+  "status": "draft for Tom's review (SPEC §10). Stand-in until the style atlas (SPEC §3.1, build row 0b) exists; then this pool becomes the atlas's card list.",
+  "about": "A style the design has to show a trace of. Drawn across the whole range, never from a shortlist of safe ones.",
+  "entries": [
+    "Bauhaus", "De Stijl", "Russian Constructivism", "Swiss International Style", "Plakatstil", "Polish poster school",
+    "Art Nouveau", "Art Deco", "Streamline Moderne", "Vienna Secession", "Arts and Crafts", "Victorian ephemera",
+    "mid-century modern", "Atomic Age", "1970s supergraphics", "Memphis", "postmodern collage", "New Wave typography",
+    "grunge typography", "punk zine", "risograph", "letterpress", "woodblock print", "linocut", "screen print",
+    "halftone pulp comics", "manga screentone", "xerox art", "cut paper", "scrapbook", "collage with tape and staples",
+    "blueprint", "technical manual", "field guide", "museum label", "train timetable", "airport wayfinding",
+    "newspaper broadsheet", "magazine editorial", "book typography", "receipt and ticket stubs", "packaging and labels",
+    "skeuomorphism", "flat design", "Material", "Metro", "neumorphism", "glassmorphism", "claymorphism", "Liquid Glass",
+    "bento", "neo-brutalism", "brutalist web", "Web 1.0", "GeoCities", "Y2K chrome", "Frutiger Aero", "vaporwave",
+    "synthwave", "cyberpunk HUD", "FUI interface fiction", "terminal and ASCII", "Windows 95", "classic Mac OS",
+    "teletext", "CRT and scanlines", "pixel art", "8-bit game UI", "isometric game", "tabletop and board games",
+    "trading cards", "hand-lettered signage", "chalkboard menu", "children's picture book", "naive art",
+    "botanical illustration", "cartography", "wabi-sabi", "mingei folk craft", "Japanese minimalism",
+    "Scandinavian modern", "Islamic geometric", "Talavera tile", "Mexican lotería", "Indian truck art",
+    "Bollywood poster", "Hong Kong neon", "Soviet space-age", "NASA graphics standards", "sports kit and jerseys",
+    "military stencil", "fluorescent rave flyer", "acid graphics", "dreamcore", "new ugly", "anti-design",
+    "kinetic typography", "Saul Bass titles", "Wim Crouwel grid", "David Carson layouts", "Müller-Brockmann posters",
+    "Penguin book covers", "Blue Note record covers", "Swiss railway clock", "Dieter Rams products"
+  ]
+}

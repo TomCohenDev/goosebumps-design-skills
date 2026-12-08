@@ -1,0 +1,23 @@
+{
+  "name": "icon-styles",
+  "status": "draft for Tom's review (SPEC §10); the AI never edits it during a session",
+  "about": "How icons are drawn.",
+  "entries": [
+    "outline, thin stroke",
+    "outline, heavy stroke",
+    "filled, solid",
+    "duotone",
+    "hand-drawn, wobbly line",
+    "pixel, on a 16px grid",
+    "geometric, built from circles and squares only",
+    "rounded, soft terminals",
+    "sharp, square terminals",
+    "isometric",
+    "emoji-like, full colour",
+    "stamped, like a rubber stamp",
+    "cut paper",
+    "stencil",
+    "single continuous line",
+    "no icons: words only"
+  ]
+}
