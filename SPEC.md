@@ -152,14 +152,25 @@ maximal and anti-design (Memphis, new ugly, anti-grid, acid graphics).
    are allowed ("Swiss grid with paper cut-outs").
 4. **Rejected alternatives are real contenders.** "Rejected glassmorphism" doesn't count as having considered
    anything.
-5. **The literal mirror test.** Before showing directions, run the bare brief through a fresh agent without this
-   set. Any direction that matches its answer is changed, and the change is named.
+5. **The literal mirror test, twice.** Before showing directions, run the bare brief through two fresh agents: one
+   without this set and one that searches the atlas. Any direction that matches either answer is changed, and the
+   change is named. (The atlas test showed why: agents using the atlas agree with each other on new defaults.)
 6. **The game can draw a style.** "Style influence" is one of the global decisions on the board (§5.5). When it's
    drawn, the script picks a random card from the whole atlas and the design has to work it in.
+7. **Card suggestions are examples.** A card's suggested fonts and colours are what every agent reading it would
+   pick, so they're a starting point, not the answer.
 
 **Building it.** A research pass drafts the cards with checked references; Tom reviews them family by family. The
 atlas is reference material (§6.7), so it isn't a skill, and it grows: when Tom names a style the atlas lacks, it
-gets a card.
+gets a card. First draft built 2026-12-09: 194 cards in 14 families (`guidelines/styles/`), 531 of 532 reference
+links loading.
+
+**Tested** (research 08). With the atlas, every run named the category default, shortlisted 18-24 styles from 8-12
+families, rejected real contenders instead of strawmen, and dropped the AI-default look (no cream paper, Fraunces or
+Plex in any direction). But runs of the same brief still agreed with each other: three of three family-app runs
+chose a cross-stitch sampler on linen with the same display font, and three of three surf-school runs chose a
+split-flap board. A fixed atlas searched the same way has a most-likely answer too. Rules 5 and 7 above are the
+fix that doesn't need chance; variety from one run to the next needs chance (§10, still open).
 
 ### 3.2 The feeling
 
@@ -832,7 +843,7 @@ order:
 | # | Skill | Baseline scenario (run without the skill first) | Passes when |
 |---|---|---|---|
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests. Words: strings are pronounceable and spread across the phoneme table; the closest-word ranking is deterministic, finds the word itself for 50 strings that are exactly a listed word's pronunciation, and lands on the expected word for hand-checked near misses; the sound profile matches hand-scored examples (kiki, takete, bouba, maluma). **Built 2026-12-08:** 84 tests pass on Windows (Node 22), Linux (Node 24) and macOS (Node 25), a fixed game's logs are byte-identical on all three, and deliberately broken rounding and hidden randomness both turn the tests red |
-| 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named |
+| 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named. **Built 2026-12-09:** 194 cards. Strawmen and obvious answer pass 8/8; family variety across runs fails (new defaults), see §3.1 "Tested" and research 08 |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
@@ -872,6 +883,10 @@ Still open:
   reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
   phrases accepted from Tom.
 - Drawn words: whether each showroom direction also gets its own word as a starting point.
+- Variety across runs (research 08): proposed, the script seeds every shortlist with 6 atlas cards drawn from the
+  cards that fit, and at least one shown direction comes from a drawn card. It's chance in the search, not in the
+  UI's decisions, so it wouldn't count toward the 16.6%. Tom decides.
+- The atlas is a first draft for Tom's review, family by family.
 
 ## 11. Research index
 

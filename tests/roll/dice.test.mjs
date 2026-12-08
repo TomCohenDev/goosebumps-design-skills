@@ -53,3 +53,16 @@ test('the fingerprint changes when any dice file changes', () => {
   writeFileSync(f, JSON.stringify(j));
   assert.notEqual(loadDice(a).fingerprint, loadDice(DICE).fingerprint);
 });
+
+test('the style pool is exactly the atlas: one entry per card, naming its family file', async () => {
+  const { readdirSync } = await import('node:fs');
+  const atlas = fileURLToPath(new URL('../../guidelines/styles', import.meta.url));
+  const expected = [];
+  for (const f of readdirSync(atlas).filter((n) => n.endsWith('.md') && n !== 'README.md').sort()) {
+    for (const m of readFileSync(join(atlas, f), 'utf8').matchAll(/^## (.*)$/gm)) {
+      expected.push(`${m[1].replace(/ \(added\)$/, '')} (${f.replace(/\.md$/, '')})`);
+    }
+  }
+  assert.ok(expected.length > 150);
+  assert.deepEqual(loadDice(DICE).pools.styles.entries, expected);
+});
