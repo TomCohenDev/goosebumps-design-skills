@@ -181,9 +181,10 @@ fix that doesn't need chance, and rule 8 adds the chance. Rerun with seeded shor
 
 ### 3.2 The feeling
 
-A design is judged in about the first 50 milliseconds, before anyone reads a word (Lindgaard et al., 2006), and
-what forms in that moment is a feeling: playful or serious, cheap or boutique, safe or edgy. Goosebumps treats
-that feeling as a design input with a target, levers and a check, the same as layout or colour.
+People judge how appealing a page looks within about 50 milliseconds, before they read a word (Lindgaard et al.,
+2006). That study measured overall appeal, not specific feelings, but the first look clearly sets a tone: playful
+or serious, cheap or boutique, safe or edgy. Goosebumps treats that feeling as a design input with a target,
+levers and a check, the same as layout or colour.
 
 **1. The feeling brief.** The brief gains a fifth question: *what should someone feel in the first five seconds,
 and what should they feel after using it?* The answer is set on fixed axes, each a 1-7 scale (a semantic
@@ -204,16 +205,16 @@ differential, Osgood 1957), plus up to two **anti-feelings**: what it must never
 
 Example: a boutique bakery might target warm 6, crafted 7, premium 5, calm 3, unique 5, with "cheap" and
 "corporate" as anti-feelings. Tom's own recurring targets go into `guidelines/tom.md`: professional and impressive
-together (bold 5-6 without dropping trust), awe at the goosebump moment, never sentimental, never cheap.
+together (bold 5-6 while risk stays at 3 or below), awe at the goosebump moment, never sentimental, never cheap.
 
 **2. The levers.** `guidelines/feeling.md` maps each axis to the design levers that move it, so a feeling turns
 into concrete decisions:
 
 | Lever | What it does to the feeling |
 |---|---|
-| Colour | saturation and brightness move energy and pleasure more reliably than hue does (Valdez & Mehrabian, 1994); palette size (2 colours reads restrained, 5+ reads playful); temperature; contrast range |
+| Colour | saturation and brightness move feeling more reliably than hue does (Valdez & Mehrabian, 1994): more saturation reads more energetic, while more brightness reads calmer and more pleasant, so they don't push energy the same way; palette size (fewer hues reads restrained, more reads playful: designers' convention, untested); temperature; contrast range |
 | Type | classification (grotesk, humanist, serif, slab, mono, script), weight, width, roundness of terminals, x-height, tracking, case. Small caps and wide tracking read boutique; heavy rounded type reads friendly |
-| Shape | rounded reads soft and friendly, angular reads precise or aggressive (the bouba/kiki effect); corner radius; symmetry versus deliberate imbalance |
+| Shape | people like curved shapes more than angular ones on average (Bar & Neta 2006 and later meta-analyses); "rounded reads friendly, angular reads precise or aggressive" is designers' convention built on that, not a tested finding. The bouba/kiki effect is about matching sounds to shapes (§5.7). Corner radius; symmetry versus deliberate imbalance |
 | Space and density | generous space reads premium and calm; density reads expert and efficient |
 | Texture and material | paper, grain, gloss, hand marks: the "made by someone" signal |
 | Imagery | photo versus illustration, real versus staged, crop and scale |
@@ -226,7 +227,8 @@ into concrete decisions:
   pattern carries the design before hue does, and the dominant / secondary / accent proportions (60-30-10 as a
   starting point) decide how loud a palette feels.
 - **Build palettes in a perceptual space** (OKLCH), so equal steps look equal and contrast is predictable; check
-  contrast with WCAG 2.2 and APCA.
+  contrast with WCAG 2.2 as the requirement, and APCA as an informative second check (it isn't part of any
+  standard yet).
 - **Meaning comes from context** (Elliot & Maier's colour-in-context theory). The same red means danger on a
   dashboard, appetite on nightwing-ph.com and energy on a sports page, and meanings shift between cultures. No
   "blue means trust" rules of thumb presented as fact.
@@ -244,10 +246,11 @@ impression → understanding → the goosebump peak → the ending. People remem
 peak-end rule), so the end of a flow gets designed as carefully as the hero.
 
 **6. The feeling check.** Feelings are measured, not assumed:
-- **Agent panel** (fast, every round): five fresh agents get only the screenshots and a short motion capture, no
-  brief. Each rates the design on the ten axes and gives three words for what it feels like. If the panel's average
-  misses a target by more than 1.5 points, or any agent's three words include an anti-feeling, that's a finding for
-  the critic.
+- **Agent panel** (fast, every round): five fresh agents get only the screenshots, a reduced-motion rest state and
+  a few motion frames, no brief. Each gives three words for what it feels like, then rates the ten axes. If the
+  panel's median misses a target by more than 1.5 points, or any agent's words include an anti-feeling, that's a
+  finding for the critic. Content that only appears after a script or animation finishes is a floor finding before
+  any rating. Protocol and limits: `guidelines/feeling.md` §7.
 - **People** (before launch, for anything important): a five-second test with real viewers asking for the same
   ratings and words, run through `design:user-research`. The agent panel is a stand-in for people, never a
   replacement.
@@ -758,8 +761,9 @@ built from the feeling brief and the colour theory in §3.2:
 | Temperature variant | the same structure, warmer or cooler |
 | Wild card | a palette from outside the direction's comfort zone, still inside the contrast floor |
 
-If the game (§5.5) drew the accent colour, every scheme keeps the drawn accent and varies everything else, unless
-the user vetoes it. Every scheme passes the contrast floor before it's shown, and each one shows the agent panel's
+If the game (§5.5) drew the accent colour, every scheme keeps the drawn hue and varies everything else, unless
+the user vetoes it. The accent's lightness and chroma are re-solved for each scheme's grounds, because a fixed hex
+can drop below 4.5:1 on a slightly different ground (`guidelines/color.md` §9). Every scheme passes the contrast floor before it's shown, and each one shows the agent panel's
 feeling ratings (§3.2) next to the targets, so the user sees what each palette does to the feeling.
 
 **The showroom page.** One local page (`tools/showroom/`) that loads every mock-up:
@@ -851,8 +855,8 @@ order:
 |---|---|---|---|
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests. Words: strings are pronounceable and spread across the phoneme table; the closest-word ranking is deterministic, finds the word itself for 50 strings that are exactly a listed word's pronunciation, and lands on the expected word for hand-checked near misses; the sound profile matches hand-scored examples (kiki, takete, bouba, maluma). **Built 2026-12-08:** 84 tests pass on Windows (Node 22), Linux (Node 24) and macOS (Node 25), a fixed game's logs are byte-identical on all three, and deliberately broken rounding and hidden randomness both turn the tests red |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named. **Built 2026-12-09:** 194 cards. Strawmen and obvious answer pass 8/8; family variety across runs failed (new defaults) until seeded shortlists (rule 8), then passed: 8 distinct cards in 9 directions over 3 runs. See §3.1 "Tested" and research 08 |
-| 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
-| 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
+| 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves **Built 2026-12-09** (research 09). The original brief was too easy: baseline pages already landed within 1.5 of every target, so a harder brief was added (energetic 6, premium 6, playful 5, safe 2). There, baselines never got energy above 3; with the guide (after one fix to its conflict section and panel capture), pages hit energy, playfulness and trust, but premium fell to 3-4 whenever there was real energy. No page met all four targets; the guide records energetic + premium as the hardest pairing tested |
+| 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told; the designer looks at its own rendered page (desktop, phone, reduced-motion rest state) before anything is shown, since in the row 0c tests 2 of 15 pages built blind were broken (a missing hero wall, a hero hidden behind a script) |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |

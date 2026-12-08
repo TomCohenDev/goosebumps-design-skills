@@ -1,4 +1,4 @@
-// A fixed game whose logs were checked byte for byte on Windows (Node 22), Linux (Node 24) and macOS (Node 25) on 2026-12-08, re-recorded 2026-12-09 after the style pool became the atlas and its metadata joined the dice.
+// A fixed game whose logs were checked byte for byte on Windows (Node 22), Linux (Node 24) and macOS (Node 25) on 2026-12-08, re-recorded 2026-12-09 after the style pool became the atlas and its metadata joined the dice, and again after the phoneme table's sources were corrected.
 // If this fails while dice/ is unchanged, the derivation changed: every recorded game would stop replaying.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ import { runRound, veto, loadProject } from '../../tools/roll/project.mjs';
 import { loadDice } from '../../tools/roll/dice.mjs';
 
 const DICE = fileURLToPath(new URL('../../dice', import.meta.url));
-const GOLDEN = { dice: '47320b17247c', json: '1b7b1c6c56fc631c', md: '6e528da022142d2e' };
+const GOLDEN = { dice: '5e5978bafa30', json: '9313e22595771cc3', md: 'a28e7603e00b18f0' };
 
 test('the golden game replays byte for byte', (t) => {
   if (loadDice(DICE).fingerprint !== GOLDEN.dice) {

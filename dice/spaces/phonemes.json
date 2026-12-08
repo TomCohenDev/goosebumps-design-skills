@@ -39,7 +39,7 @@
   },
   "costs": { "insert": 1, "delete": 1, "vowelForVowel": 0.5, "voicingOnly": 0.3, "sameManner": 0.6, "consonantForConsonant": 1, "vowelForConsonant": 1 },
   "soundSymbolism": {
-    "about": "Two scales read from a drawn string. Sharp vs round: the bouba/kiki effect (Köhler 1929; Ramachandran & Hubbard 2001), where voiceless stops and front unrounded vowels read spiky and sonorants, voiced stops and rounded vowels read round (Nielsen & Rendall 2011). Small, light and quick vs large, heavy and slow: front vowels vs back vowels (Klink 2000; Yorkston & Menon 2004). Sources to be verified at build time with guidelines/feeling.md (SPEC §9 row 0c).",
+    "about": "Two scales read from a drawn string. Sharp vs round: the bouba/kiki effect (Köhler 1929; Ramachandran & Hubbard 2001), where stops and front unrounded vowels read spiky and sonorants and rounded vowels read round (Nielsen & Rendall 2011), and voiced stops lean round against voiceless ones (D'Onofrio 2014). Consonants carry more of the effect than vowels (Fort et al. 2015), which this profile doesn't yet weight. CH, R, W and NG are placed by extension, untested. Small, light and quick vs large, heavy and slow: front vowels vs back vowels (Klink 2000; Yorkston & Menon 2004). Checked 2026-12-09 in guidelines/feeling.md §5 (Klink 2000 via Yorkston & Menon's summary).",
     "sharp": ["P", "T", "K", "CH", "IY", "IH", "EY", "EH"],
     "round": ["B", "D", "G", "M", "N", "NG", "L", "R", "W", "UW", "UH", "OW", "AO"],
     "small": ["IY", "IH", "EY", "EH", "AE"],

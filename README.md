@@ -10,8 +10,9 @@ interaction, a self-playing demo), checked for smoothness, clarity, accessibilit
 
 **Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
 `--verify`), with its dice and 93 tests (`npm test`, Node 20+, no dependencies). Row 0b is drafted too: the
-style atlas, 194 styles in 14 families (`guidelines/styles/`). The skills themselves aren't built yet, and nothing
-is installed. The decision template and pools in `dice/` are drafts waiting for Tom's
+style atlas, 194 styles in 14 families (`guidelines/styles/`), and row 0c: the feeling and colour guides
+(`guidelines/feeling.md`, `guidelines/color.md`), with every claim labelled by evidence. The skills themselves
+aren't built yet, and nothing is installed. The decision template and pools in `dice/` are drafts waiting for Tom's
 review.
 
 - [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
