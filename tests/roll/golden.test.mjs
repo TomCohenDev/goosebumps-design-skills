@@ -1,4 +1,4 @@
-// A fixed game whose logs were checked byte for byte on Windows (Node 22) and Linux (Node 24) on 2026-12-08.
+// A fixed game whose logs were checked byte for byte on Windows (Node 22), Linux (Node 24) and macOS (Node 25) on 2026-12-08.
 // If this fails while dice/ is unchanged, the derivation changed: every recorded game would stop replaying.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
