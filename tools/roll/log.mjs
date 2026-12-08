@@ -73,6 +73,13 @@ export function render(rolls, seedFile) {
   for (const p of seedFile.previous) {
     out.push(`**Earlier seed:** ${seedName(p.seed)} (${p.seed.source}), retired ${p.retired.slice(0, 10)}. Tom: "${esc(p.quote)}"`);
   }
+  for (const s of rolls.shortlists ?? []) {
+    out.push('', `## Shortlist ${s.n} · ${when(s.time)} · mode ${s.args.mode}${s.args.rtl ? ' · RTL' : ''}`, '');
+    if (s.quote) out.push(`Another round, asked for by Tom: "${esc(s.quote)}"`, '');
+    out.push(`seed ${s.seed} · dice ${s.dice} · roll.mjs ${s.roll}`, '');
+    s.cards.forEach((c, i) => out.push(`${i + 1}. ${c.card} (\`guidelines/styles/${c.family}.md\`)`));
+    out.push('', 'At least one direction shown to Tom comes from a card on this list (SPEC §3.1 rule 8).');
+  }
   for (const game of Object.keys(rolls.games).sort((a, b) => (a === 'main' ? -1 : b === 'main' ? 1 : a < b ? -1 : 1))) {
     out.push('', `## ${game === 'main' ? 'Main game' : `Showroom ${game.replace('-', ' ')}`}`);
     for (const e of rolls.games[game].events) {

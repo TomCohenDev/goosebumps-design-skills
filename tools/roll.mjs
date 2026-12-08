@@ -3,7 +3,7 @@
 import { parseArgs } from 'node:util';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runRound, veto, reseed, verify, show, productSeed } from './roll/project.mjs';
+import { runRound, veto, reseed, verify, show, productSeed, shortlist } from './roll/project.mjs';
 
 const HELP = `node tools/roll.mjs — the 16.6% game
 
@@ -23,6 +23,10 @@ Tom's moves (only Tom can make these; quote his message):
   --veto <decision> --quote "<Tom's message>"     hand a random decision back to the AI; a replacement is drawn
   --reseed --quote "<Tom's message>" [--seed "<phrase>"]   new seed; the whole board is redrawn
 
+Shortlist (before choosing directions):
+  --shortlist [--mode m] [--rtl] [--count n]   draw atlas cards that fit; at least one direction must use one
+  --shortlist --another --quote "<Tom's message>"   a new set, never repeating earlier cards (Tom asks)
+
 Checks:
   --show                  print the current board without drawing
   --verify                recompute every draw from the seed and check .design/rolls.md
@@ -37,6 +41,7 @@ const options = {
   scripts: { type: 'string' }, rtl: { type: 'boolean' }, ground: { type: 'string' }, 'dark-ground': { type: 'string' },
   direction: { type: 'string' }, 'word-length': { type: 'string' },
   seed: { type: 'string' }, quote: { type: 'string' }, veto: { type: 'string' }, reseed: { type: 'boolean' },
+  shortlist: { type: 'boolean' }, another: { type: 'boolean' }, count: { type: 'string' },
   show: { type: 'boolean' }, verify: { type: 'boolean' }, 'product-seed': { type: 'string' },
   dice: { type: 'string' }, project: { type: 'string' }, help: { type: 'boolean' },
 };
@@ -76,6 +81,18 @@ try {
   }
   if (o['product-seed']) {
     process.stdout.write(`${productSeed({ projectDir, element: o['product-seed'] })}\n`);
+    process.exit(0);
+  }
+  if (o.shortlist) {
+    const r = shortlist({
+      projectDir, diceDir, mode: o.mode ?? 'show', rtl: Boolean(o.rtl || list(o.scripts).includes('hebrew')),
+      count: int(o.count, 'count') ?? 6, another: Boolean(o.another), quote: o.quote, seedPhrase: o.seed,
+    });
+    const lines = [`shortlist ${r.n}${r.event ? '' : ' (already drawn; only Tom can ask for another)'}`];
+    r.cards.forEach((c, i) => lines.push(`  ${i + 1}. ${c.card}  (guidelines/styles/${c.family}.md)`));
+    lines.push('Rule: at least one direction shown to Tom comes from a card on this list, and directions still come from different families.');
+    lines.push(r.event ? '→ logged in .design/rolls.md' : '→ nothing new drawn');
+    process.stdout.write(`${lines.join('\n')}\n`);
     process.exit(0);
   }
   if (o.show) {

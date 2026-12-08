@@ -9,7 +9,7 @@ product, a **goosebump**, a signature moment invented from that product's own wo
 interaction, a self-playing demo), checked for smoothness, clarity, accessibility and honesty.
 
 **Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
-`--verify`), with its dice and 84 tests (`npm test`, Node 20+, no dependencies). Row 0b is drafted too: the
+`--verify`), with its dice and 93 tests (`npm test`, Node 20+, no dependencies). Row 0b is drafted too: the
 style atlas, 194 styles in 14 families (`guidelines/styles/`). The skills themselves aren't built yet, and nothing
 is installed. The decision template and pools in `dice/` are drafts waiting for Tom's
 review.

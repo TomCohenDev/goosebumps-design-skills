@@ -197,3 +197,22 @@ test('nothing is written outside .design/', () => {
   runRound({ projectDir: p, diceDir: DICE, args: base, now: NOW });
   assert.ok(existsSync(join(p, '.design', 'seed')));
 });
+
+test('a shortlist is drawn once per project, logged, replayed by verify, and only Tom can ask for another', async () => {
+  const { shortlist } = await import('../../tools/roll/project.mjs');
+  const p = dir();
+  const a = shortlist({ projectDir: p, diceDir: DICE, mode: 'show', rtl: true, now: NOW });
+  assert.equal(a.event.cards.length, 6);
+  const again = shortlist({ projectDir: p, diceDir: DICE, mode: 'show', rtl: true, now: NOW });
+  assert.equal(again.event, null);
+  assert.deepEqual(again.cards, a.event.cards);
+  assert.throws(() => shortlist({ projectDir: p, diceDir: DICE, mode: 'show', rtl: true, another: true, now: NOW }), /quote/);
+  const b = shortlist({ projectDir: p, diceDir: DICE, mode: 'show', rtl: true, another: true, quote: 'Tom: "another round"', now: NOW });
+  for (const c of b.event.cards) assert.ok(!a.event.cards.some((x) => x.card === c.card));
+  assert.ok(read(p, 'rolls.md').includes('Shortlist 2'));
+  assert.ok(verify({ projectDir: p, diceDir: DICE }).ok);
+  const j = JSON.parse(read(p, 'rolls.json'));
+  j.shortlists[0].cards[0] = { card: 'Memphis', family: 'maximal-and-anti-design' };
+  writeFileSync(join(p, '.design', 'rolls.json'), JSON.stringify(j, null, 2));
+  assert.ok(verify({ projectDir: p, diceDir: DICE }).problems.some((x) => /shortlist 1/.test(x)));
+});

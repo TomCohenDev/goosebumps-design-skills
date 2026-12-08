@@ -13,12 +13,32 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const atlas = join(root, 'guidelines', 'styles');
+const MODES = ['show', 'explain', 'operate', 'native'];
 const entries = [];
+const meta = [];
+const noMode = [];
 for (const f of readdirSync(atlas).filter((n) => n.endsWith('.md') && n !== 'README.md').sort()) {
-  for (const m of readFileSync(join(atlas, f), 'utf8').matchAll(/^## (.*)$/gm)) {
-    entries.push(`${m[1].replace(/ \(added\)$/, '').trim()} (${f.replace(/\.md$/, '')})`);
+  const family = f.replace(/\.md$/, '');
+  const text = readFileSync(join(atlas, f), 'utf8').replace(/\r\n/g, '\n');
+  for (const block of text.split(/\n## /).slice(1)) {
+    const card = block.split('\n')[0].replace(/ \(added\)$/, '').trim();
+    const flat = block.replace(/\n\s+/g, ' ');
+    // Modes named in the card's Fits text (before Fails). A card that names none fits every mode.
+    const fits = (flat.match(/\*\*Fits:\*\*([\s\S]*?)\*\*Fails:\*\*/) || [])[1] ?? '';
+    let modes = MODES.filter((m) => new RegExp(`\\b${m}\\b`, 'i').test(fits));
+    if (!modes.length) { noMode.push(`${family}: ${card}`); modes = [...MODES]; }
+    // RTL rating from the first words of the card's RTL line.
+    const rtlText = ((flat.match(/\*\*RTL:\*\*\s*(.{0,40})/) || [])[1] ?? '').toLowerCase();
+    const rtl = rtlText.startsWith('poor') ? 'poor' : /^works with care|^care/.test(rtlText) ? 'care' : 'works';
+    entries.push(`${card} (${family})`);
+    meta.push({ card, family, modes, rtl });
   }
 }
+writeFileSync(join(root, 'dice', 'spaces', 'atlas.json'), `${JSON.stringify({
+  about: 'Generated from guidelines/styles/ by maintainer/sync-style-pool.mjs: each card\'s surface modes (from its Fits line) and RTL rating, for shortlist draws (SPEC §3.1 rule 8).',
+  cards: [],
+}, null, 2).replace('"cards": []', `"cards": [\n${meta.map((m) => `    ${JSON.stringify(m)}`).join(',\n')}\n  ]`)}\n`);
+if (noMode.length) console.log(`cards naming no mode (treated as fitting all): ${noMode.join('; ')}`);
 const pool = {
   name: 'styles',
   status: 'generated from the style atlas by maintainer/sync-style-pool.mjs; edit the atlas, not this file',

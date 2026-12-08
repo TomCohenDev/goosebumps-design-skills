@@ -41,5 +41,6 @@ export function loadDice(dir) {
     words.push({ word, tags: tags.split(','), phones: phones.split(' ') });
   }
   const phonemes = json(join(dir, 'spaces', 'phonemes.json'));
-  return { dir, template, pools, fonts, fontsFetched: fontSnap.fetched, words, phonemes, fingerprint: fingerprint(dir) };
+  const atlas = json(join(dir, 'spaces', 'atlas.json')).cards;
+  return { dir, template, pools, fonts, fontsFetched: fontSnap.fetched, words, phonemes, atlas, fingerprint: fingerprint(dir) };
 }

@@ -11,6 +11,7 @@ import { drawValue } from './values.mjs';
 import { newOsSeed, phraseSeed, seedKey, seedName } from './seed.mjs';
 import { hmac, subKey } from './rng.mjs';
 import { formatValue, render, table } from './log.mjs';
+import { drawShortlist } from './shortlist.mjs';
 
 export const ROLL_VERSION = '1.0.0';
 const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
@@ -238,8 +239,47 @@ export function verify({ projectDir, diceDir }) {
       status = statusOf(events.slice(0, i + 1));
     });
   }
+  (rolls.shortlists ?? []).forEach((s, i) => {
+    const where = `shortlist ${s.n}`;
+    const seed = findSeed(seedFile, s.seed);
+    if (!seed) { problems.push(`${where}: seed ${s.seed} isn't in .design/seed`); return; }
+    if (s.dice !== dice.fingerprint) {
+      notes.push(`${where}: dice changed since it was drawn (recorded ${s.dice}, now ${dice.fingerprint}); not checked. Run --verify --dice <a copy of dice/ at ${s.dice}>.`);
+      return;
+    }
+    const exclude = rolls.shortlists.slice(0, i).flatMap((x) => x.cards);
+    const cards = drawShortlist(seedKey(seed), s.n, dice.atlas, { ...s.args, exclude });
+    if (stable(cards) !== stable(s.cards)) problems.push(`${where}: cards don't match what the seed draws`);
+  });
   if (!existsSync(P.md) || read(P.md) !== render(rolls, seedFile)) problems.push('rolls.md doesn\'t match rolls.json (edited by hand?)');
   return { ok: problems.length === 0, problems, notes };
+}
+
+// A seeded shortlist of atlas cards (SPEC §3.1 rule 8). One per project until Tom asks for another round.
+export function shortlist({ projectDir, diceDir, mode = 'show', rtl = false, count = 6, another = false, quote, seedPhrase, now = new Date().toISOString() }) {
+  const dice = loadDice(diceDir);
+  const { P, rolls } = loadProject(projectDir);
+  let { seedFile } = loadProject(projectDir);
+  if (another && !quote) throw new Error('only Tom can ask for another shortlist: quote his message (--quote)');
+  if (seedPhrase !== undefined) {
+    if (seedFile) throw new Error('this project already has a seed; only Tom can ask for a new one (--reseed)');
+    if (!quote) throw new Error('a phrase seed needs Tom\'s message quoted (--quote)');
+  }
+  seedFile ??= { v: 1, current: seedPhrase !== undefined ? phraseSeed(seedPhrase, quote, now) : newOsSeed(now), previous: [] };
+  rolls.shortlists ??= [];
+  const last = rolls.shortlists.at(-1);
+  if (last && !another) {
+    save(P, seedFile, rolls);
+    return { event: null, cards: last.cards, n: last.n };
+  }
+  const n = rolls.shortlists.length + 1;
+  const args = { mode, rtl: Boolean(rtl), count };
+  const exclude = rolls.shortlists.flatMap((s) => s.cards);
+  const cards = drawShortlist(seedKey(seedFile.current), n, dice.atlas, { ...args, exclude });
+  const event = { n, time: now, seed: seedName(seedFile.current), dice: dice.fingerprint, roll: ROLL_VERSION, args, quote: another ? quote : null, cards };
+  rolls.shortlists.push(event);
+  save(P, seedFile, rolls);
+  return { event, cards, n };
 }
 
 // A stable 32-bit seed for randomness inside the product (wobble, boil, loop offsets), per element (SPEC §5.6).

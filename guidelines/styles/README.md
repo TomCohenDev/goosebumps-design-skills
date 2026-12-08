@@ -30,6 +30,14 @@ draft was checked (aesop.com blocks automated requests; its card says so).
 7. **A card's suggested fonts and colours are examples, not the answer.** Every agent that reads the card sees the
    same suggestions, so taking them as given recreates a default (the cross-stitch card's Pixelify Sans, the
    split-flap card's Barlow Condensed and amber). Choose your own within the card's character.
+8. **Start from a seeded shortlist.** Before choosing, run `node tools/roll.mjs --shortlist --mode <mode>` (add
+   `--rtl` for Hebrew). The script draws 6 cards from the ones that fit, from the project seed. They join your
+   shortlist, and at least one of the directions shown to Tom is built from a drawn card: make it work, it was
+   drawn, not chosen. The same project always gets the same draw; only Tom can ask for another
+   (`--shortlist --another --quote "<his message>"`), and a new draw never repeats earlier cards. Tested on
+   2026-12-09: three surf-school runs on three seeds gave 8 different cards across 9 directions, where unseeded
+   runs had all landed on the same split-flap board. This is chance in the search; the 16.6% game still runs on
+   the UI's decisions.
 
 Use a card's **Feels like** line to check a style against the feeling brief (SPEC.md §3.2), its **Fits / Fails**
 and **RTL** lines to filter, and its **Risks** line (including how clichéd it is today) before committing.

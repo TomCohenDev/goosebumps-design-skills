@@ -63,3 +63,12 @@ test('--help explains the rules', () => {
   assert.equal(r.status, 0);
   assert.match(r.stdout, /only Tom/i);
 });
+
+test('--shortlist prints the drawn cards and the rule that goes with them', () => {
+  const p = dir();
+  const r = run(p, '--shortlist', '--mode', 'show', '--rtl');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /shortlist 1/i);
+  assert.match(r.stdout, /at least one direction/i);
+  assert.equal((r.stdout.match(/^\s+\d\. /gm) || []).length, 6);
+});

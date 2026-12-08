@@ -66,3 +66,18 @@ test('the style pool is exactly the atlas: one entry per card, naming its family
   assert.ok(expected.length > 150);
   assert.deepEqual(loadDice(DICE).pools.styles.entries, expected);
 });
+
+test('atlas metadata covers every style card with its surface modes and RTL rating', () => {
+  const d = loadDice(DICE);
+  assert.equal(d.atlas.length, d.pools.styles.entries.length);
+  assert.deepEqual(d.atlas.map((c) => `${c.card} (${c.family})`), d.pools.styles.entries);
+  for (const c of d.atlas) {
+    assert.ok(c.modes.length >= 1, `${c.card} has no modes`);
+    for (const m of c.modes) assert.ok(['show', 'explain', 'operate', 'native'].includes(m), `${c.card}: ${m}`);
+    assert.ok(['works', 'care', 'poor'].includes(c.rtl), `${c.card}: rtl ${c.rtl}`);
+  }
+  const card = (name) => d.atlas.find((c) => c.card === name);
+  assert.ok(card('Precision dark SaaS (the "Linear look")').modes.includes('operate'));
+  assert.ok(card('Liquid Glass (Apple, 2025)').modes.includes('native'));
+  assert.ok(card('Aurora and mesh gradients').modes.includes('show'));
+});

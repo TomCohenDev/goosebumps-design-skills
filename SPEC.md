@@ -159,6 +159,12 @@ maximal and anti-design (Memphis, new ugly, anti-grid, acid graphics).
    drawn, the script picks a random card from the whole atlas and the design has to work it in.
 7. **Card suggestions are examples.** A card's suggested fonts and colours are what every agent reading it would
    pick, so they're a starting point, not the answer.
+8. **Start from a seeded shortlist.** `roll.mjs --shortlist` draws 6 cards, from the project seed, out of the atlas
+   cards that fit the surface mode (and aren't poor in RTL for a Hebrew product). They join the shortlist, and at
+   least one direction shown to Tom is built from a drawn card. One draw per project; only Tom asks for another,
+   which never repeats earlier cards. It's logged in `.design/rolls.md` and checked by `--verify`. This is chance in
+   the search, on top of the 16.6% game on the UI's decisions, which is unchanged (Tom, 2026-12-09: "the
+   randomness should be in the UI decisions as well").
 
 **Building it.** A research pass drafts the cards with checked references; Tom reviews them family by family. The
 atlas is reference material (§6.7), so it isn't a skill, and it grows: when Tom names a style the atlas lacks, it
@@ -170,7 +176,8 @@ families, rejected real contenders instead of strawmen, and dropped the AI-defau
 Plex in any direction). But runs of the same brief still agreed with each other: three of three family-app runs
 chose a cross-stitch sampler on linen with the same display font, and three of three surf-school runs chose a
 split-flap board. A fixed atlas searched the same way has a most-likely answer too. Rules 5 and 7 above are the
-fix that doesn't need chance; variety from one run to the next needs chance (§10, still open).
+fix that doesn't need chance, and rule 8 adds the chance. Rerun with seeded shortlists, three surf-school runs gave
+8 different cards across 9 directions, none of them the split-flap board, each led from a different family.
 
 ### 3.2 The feeling
 
@@ -709,7 +716,7 @@ palette or nav shell.
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
 | `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
-| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue, plus the phoneme table and word list for drawn words (§5.7) |
+| `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue, plus the phoneme table and word list for drawn words (§5.7) and the atlas cards' modes and RTL ratings for shortlist draws (§3.1 rule 8) |
 | `.design/rolls.json`, `.design/rolls.md` (per project, written by the script) | the record of every round and veto (seed and its source, dice fingerprint, sections, board, draws, redraws, vetoes, reseeds, running share) and its human-readable rendering |
 | `.design/seed` (per project) | the project's seed (§5.6), written once by the script or from Tom's phrase |
 | `tools/showroom/` | the showroom page, its dependency-free local server and the mock-up template (§6.9) |
@@ -843,7 +850,7 @@ order:
 | # | Skill | Baseline scenario (run without the skill first) | Passes when |
 |---|---|---|---|
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests. Words: strings are pronounceable and spread across the phoneme table; the closest-word ranking is deterministic, finds the word itself for 50 strings that are exactly a listed word's pronunciation, and lands on the expected word for hand-checked near misses; the sound profile matches hand-scored examples (kiki, takete, bouba, maluma). **Built 2026-12-08:** 84 tests pass on Windows (Node 22), Linux (Node 24) and macOS (Node 25), a fixed game's logs are byte-identical on all three, and deliberately broken rounding and hidden randomness both turn the tests red |
-| 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named. **Built 2026-12-09:** 194 cards. Strawmen and obvious answer pass 8/8; family variety across runs fails (new defaults), see §3.1 "Tested" and research 08 |
+| 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named. **Built 2026-12-09:** 194 cards. Strawmen and obvious answer pass 8/8; family variety across runs failed (new defaults) until seeded shortlists (rule 8), then passed: 8 distinct cards in 9 directions over 3 runs. See §3.1 "Tested" and research 08 |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves |
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
@@ -869,12 +876,13 @@ Tom's answers, 2026-11-30:
 4. **Mining Codex-run T3 threads:** no second pass.
 5. **Randomness:** a game, with 16.6% of the whole UI random (§5.5). The signature concept is not required to be
    random and is left off the board.
-
 6. **Seeds:** added (§5.6). One seed per project, from the OS by default or a phrase from Tom, so draws replay
    exactly, reruns can't reroll, and the log verifies itself.
 7. **Drawn words:** added (§5.7). A random string, the closest-sounding real word, and an idea built from it, at
    any section or component when the game draws `word`. Words are inside the 16.6%: the whole UI is 16.6% random,
    no more. The signature concept gets no word. English word list only, also for Hebrew and RTL products.
+8. **Seeded shortlists** (2026-12-09): built (§3.1 rule 8). Chance in the search for directions, on top of the
+   16.6% game on the UI's decisions.
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
@@ -883,9 +891,6 @@ Still open:
   reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
   phrases accepted from Tom.
 - Drawn words: whether each showroom direction also gets its own word as a starting point.
-- Variety across runs (research 08): proposed, the script seeds every shortlist with 6 atlas cards drawn from the
-  cards that fit, and at least one shown direction comes from a drawn card. It's chance in the search, not in the
-  UI's decisions, so it wouldn't count toward the 16.6%. Tom decides.
 - The atlas is a first draft for Tom's review, family by family.
 
 ## 11. Research index
