@@ -169,8 +169,20 @@
   function renderNotes() { for (const d of dirs()) { const old = document.querySelector(`[data-notes="${d.id}"]`); if (old) old.replaceWith(notesList(d)); } }
 
   // ---------- marking an element ----------
+  // Highlights the picked direction without reloading any frame (they keep their scroll and state).
+  function markPicked() {
+    const l = latestDecision();
+    const id = l && ['pick', 'ai-pick', 'approve'].includes(l.type) ? l.direction : null;
+    document.querySelectorAll('article.dir').forEach((el) => el.classList.toggle('picked', el.dataset.id === id));
+  }
+  // The frame's runtime, waiting up to 5 s while the frame (re)loads.
+  async function readyGb(d) {
+    for (let i = 0; i < 100; i++) { const gb = gbOf(d); if (gb) return gb; await new Promise((r) => setTimeout(r, 50)); }
+    return null;
+  }
   async function mark(d, card) {
-    const gb = gbOf(d); if (!gb) return;
+    const gb = await readyGb(d);
+    if (!gb) { status(`${letterOf(d.id)} hasn't loaded; try Replay, then mark again`, true); return; }
     card.classList.add('marking');
     status(`Click an element in ${letterOf(d.id)}. Esc cancels.`);
     S.frames.get(d.id).iframe.focus();
@@ -267,7 +279,7 @@
     );
     const actions = h('div', { class: 'actions' });
     if (M().gate === 'sections') actions.append(h('button', { type: 'button', class: 'btn primary', onclick: () => post({ type: 'approve', direction: d.id }, `Approved ${letter(i)}`) }, 'Approve'));
-    else actions.append(h('button', { type: 'button', class: 'btn primary', onclick: async () => { if (await post({ type: 'pick', direction: d.id, scheme: schemeOf(d).id, mode: S.mode }, `Picked ${letter(i)} in ${schemeOf(d).name || schemeOf(d).id}`)) renderMain(); } }, 'Pick this'));
+    else actions.append(h('button', { type: 'button', class: 'btn primary', onclick: async () => { if (await post({ type: 'pick', direction: d.id, scheme: schemeOf(d).id, mode: S.mode }, `Picked ${letter(i)} in ${schemeOf(d).name || schemeOf(d).id}`)) markPicked(); } }, 'Pick this'));
     actions.append(
       h('button', { type: 'button', class: 'btn', onclick: () => post({ type: 'like', direction: d.id, scheme: schemeOf(d).id }, `Liked ${letter(i)}`) }, 'Like'),
       h('button', { type: 'button', class: 'btn', onclick: () => post({ type: 'dislike', direction: d.id, scheme: schemeOf(d).id }, `Disliked ${letter(i)}`) }, 'Dislike'),

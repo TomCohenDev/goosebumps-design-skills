@@ -83,6 +83,9 @@ test('the showroom page records choices and drives the mock-ups', { skip, timeou
     assert.match(comment.element.selector, /\[data-gb-id="hero"\]/);
     assert.equal(comment.text, 'the headline feels like a bank');
     assert.match(readFileSync(join(projectDir, '.design', 'notes.md'), 'utf8'), /"the headline feels like a bank"/);
+    // Picking reloads nothing, so A is still scrolled to "classes"; pins show while their element is on screen.
+    assert.equal(await ev(`${frame('d1')}.gb.sectionAtTop()?.id`), 'classes');
+    await ev(`${frame('d1')}.scrollTo(0, 0)`);
     await until(`${frame('d1')}.document.querySelector('[data-gb-overlay]')?.children.length >= 1`, 'the pin in the frame');
 
     // Mix: hero from C, type from B, saved.
