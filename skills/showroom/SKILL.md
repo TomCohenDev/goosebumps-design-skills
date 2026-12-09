@@ -9,8 +9,8 @@ The person the design is for makes the real decisions, by looking at live mock-u
 recolour, compare, pick, mix and comment on. Their choices land in `.design/choices.json`, and you read them back
 before every step, so nothing has to be retyped.
 
-`$GB` below is the Goosebumps folder (the one with `tools/`, `dice/` and `guidelines/`): the repo clone, or
-`~/.claude/goosebumps` after `install.mjs`. Run every command from the project folder.
+Commands below use `$GB`, the Goosebumps folder (the one with `tools/`, `dice/` and `guidelines/`); setup
+(`SETUP.md`) fills in its real path. Run every command from the project folder.
 
 ## Every design step starts here
 

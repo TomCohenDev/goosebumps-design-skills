@@ -845,15 +845,18 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
 
 - **Layout:** `skills/<name>/SKILL.md` (plus `references/` only when a file passes 100 lines), `guidelines/`,
   `templates/`, `tools/roll.mjs` (with `tools/roll/`), `tools/showroom/`, `dice/` (decision template, pools and
-  snapshots), `tests/` (`npm test`, Node's built-in runner), `maintainer/` (not installed), `install.mjs`, `sources.json`,
+  snapshots), `tests/` (`npm test`, Node's built-in runner), `maintainer/` (not set up anywhere), `SETUP.md` and `tools/setup.mjs`, `sources.json`,
   `README.md`.
 - **Public repo, private research.** The repo is public. `research/` (Tom's quoted messages, client project notes)
   is in `.gitignore` and stays on Tom's machines only. The spec's references like "(05 §2.2)" point into it.
-- **Install:** `node install.mjs` copies `skills/` to `~/.claude/skills` and `guidelines/`, `templates/`, `tools/`
-  and `dice/`, plus `SPEC.md`, to `~/.claude/goosebumps/`, the folder the skills call `$GB`. No hooks, no binaries, no network.
-  Dependency-free scripts (the random draw, the showroom's local server and its checks), and running them is the
-  point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs Node 22 or newer.
-- **Retires `design:design-critique`.** When `design-critic` is installed, `install.mjs` blocks the plugin's
+- **Setup is done by an AI, not a person** (Tom, 2026-12-09: "I don't want anybody to actually install this. It
+  would be like a setup that you just give an AI and it does it for you"). The person tells their AI "set up
+  Goosebumps from <repo url>", and the AI follows `SETUP.md`: checks Node and a browser, clones the repo to
+  `~/.claude/goosebumps` (or uses an existing clone), runs `npm test`, and runs `tools/setup.mjs`, which copies each
+  skill into the harness's skills folder with `$GB` filled in and a `.goosebumps` mark, never overwrites a skill
+  that isn't one, and removes only its own. No hooks, no global settings, no packages. Dependency-free scripts (the
+  random draw, the showroom's local server and its checks), and running them is the point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs Node 22 or newer.
+- **Retires `design:design-critique`.** When `design-critic` ships, `SETUP.md` gains a step that blocks the plugin's
   `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
   session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
   stays in use. If the deny rule doesn't hold, the fallback is disabling the plugin and moving its other skills'
@@ -861,8 +864,8 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
 - **Borrowed ideas** are rewritten in this repo's own words with credit in `sources.json`: repo, commit, licence,
   and which idea. Nothing is vendored. Public skills with hooks or downloads (taste-skill's Stop hook, Impeccable's
   binary) are used for ideas only. (01 §5)
-- **Machines:** cloned on the PC, the Vienna VPS, pavilion and the MacBook. Update with `git pull && node
-  install.mjs`.
+- **Machines:** cloned on the PC, the Vienna VPS, pavilion and the MacBook. Updating is a request to the AI ("update
+  Goosebumps"), which pulls, tests and copies the skills again (`SETUP.md`).
 - **Later:** add a `factory` set so `end2end-factory` workers get `design-critic` and the floor. The factory
   currently has no aesthetic or wow requirement at all. (04)
 
@@ -893,7 +896,7 @@ beat what he already has.
 
 Tom's answers, 2026-11-30:
 
-1. **`design:design-critique`:** disable it. Applied by `install.mjs` when `design-critic` ships (§8), so there's
+1. **`design:design-critique`:** disable it. Applied by the setup (`SETUP.md`) when `design-critic` ships (§8), so there's
    never a gap with no critic.
 2. **Visibility:** public. `research/` is kept out of the repo through `.gitignore` and was removed from git
    history before the repo went public.
@@ -908,6 +911,8 @@ Tom's answers, 2026-11-30:
    no more. The signature concept gets no word. English word list only, also for Hebrew and RTL products.
 8. **Seeded shortlists** (2026-12-09): built (§3.1 rule 8). Chance in the search for directions, on top of the
    16.6% game on the UI's decisions.
+9. **Setup by AI** (2026-12-09): no installer for people. An AI follows `SETUP.md` (§8).
+10. **No default entrance** (2026-12-09): never the fade-up rise; each page picks a motion approach (§4 Motion).
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
