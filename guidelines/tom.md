@@ -66,6 +66,14 @@ check (the fade-up rule is checked by the showroom's `look.mjs`).
 - When the game draws the "ambient" page motion, it stays at the edges, slow and with irregular timing (research
   06); it never becomes the blur blobs or grain he walked back (below).
 
+**Copy inside designs** (research 05 §6; his firmest rules on words)
+- No catchphrases. Clear, descriptive, concise: say what it does and how it works.
+- Informative over salesy; direct and positive.
+- Fewer labels and less chrome: he deletes eyebrow titles, tags and helper lines.
+- Plain examples anyone recognises; nothing weird.
+- One strong number, not a pile of them.
+- A showcase passes when a non-technical person understands at a glance what the product does (research 05 §1.2).
+
 **Interaction and states**
 - Undo instead of confirm dialogs. Toasts that come in and leave on their own.
 - Status in words, not spinners ("found 12 passages, writing an answer…").

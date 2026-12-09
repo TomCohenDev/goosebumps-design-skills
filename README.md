@@ -13,17 +13,15 @@ interaction, a self-playing demo), checked for smoothness, clarity, accessibilit
 up Goosebumps from https://github.com/TomCohenDev/goosebumps-design-skills" ([`SETUP.md`](SETUP.md)). Nothing is
 copied by hand.
 
-**Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
-`--verify`), with its dice. Row 0b is drafted too: the style atlas, 194 styles in 14 families
-(`guidelines/styles/`), and row 0c: the feeling and colour guides (`guidelines/feeling.md`, `guidelines/color.md`),
-with every claim labelled by evidence. Row 0d, the first skill, is built: `skills/showroom/` and `tools/showroom/`
-(a local page of live mock-ups to scroll, slow down, recolour, compare, pick, mix and comment on, with the choices
-saved to `.design/choices.json` for the next step). Row 1 is built too: `skills/taste-log/` with `tools/taste.mjs`
-(the user's feedback in their own words, carried into every later session and project) and the shared guidelines:
-`tom.md` (house taste), `floor.md`, `ai-tells.md`, `wow-mechanisms.md` and `ledger.md`. Row 2 too: `skills/design-critic/` with `tools/critic/shoot.mjs`, which renders any page at three
-widths and measures alignment, contrast, tap targets, focus, dead links, page weight and motion. 142 tests (`npm test`, Node
-20+, no dependencies; the showroom's browser checks need Node 22+ and a local Chrome or Edge, and skip without
-them). The decision template and pools in `dice/` are drafts waiting for Tom's review.
+**Status:** all eight skills are built: `showroom` (live options to scroll, slow down, recolour, compare, pick, mix and
+comment on), `taste-log` (the user's feedback in their own words, carried into every later session and project),
+`design-critic` (renders any page at three widths and measures alignment, contrast, tap targets, focus, dead links,
+page weight and motion), `goosebump` (the signature moment), `motion-system`, `design-method` (the whole process,
+brief to build), `app-surfaces` and `native-surfaces`. Under them: the 16.6% game (`tools/roll.mjs`), the style
+atlas (194 styles), the feeling and colour guides, and the shared guidelines (`tom.md`, `floor.md`, `ai-tells.md`,
+`wow-mechanisms.md`, `ledger.md`). 142 tests (`npm test`, Node 20+, no dependencies; the browser checks need Node 22+
+and a local Chrome or Edge, and skip without them). The later skills were shipped without agent test runs and are
+being tested in real use. The decision template and pools in `dice/` are drafts waiting for Tom's review.
 
 - [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
   showroom, where the user scrolls, recolours and picks live mock-ups), how they hand off to the skills already
