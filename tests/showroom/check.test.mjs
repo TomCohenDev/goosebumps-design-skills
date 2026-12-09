@@ -220,3 +220,14 @@ test('each direction names its motion approach, and no two directions share one'
   writeManifest(projectDir, bad);
   assert.ok(has(checkShowroom({ projectDir }), /d1.*fade up everything.*one of/));
 });
+
+test('the direction gate records the mirror test: what a bare agent and an atlas agent answered', () => {
+  const { projectDir, manifest } = makeProject();
+  const m = clone(manifest);
+  delete m.mirror;
+  writeManifest(projectDir, m);
+  assert.ok(has(checkShowroom({ projectDir }), /mirror/));
+  m.mirror = { bare: 'quiet linen', atlas: '' };
+  writeManifest(projectDir, m);
+  assert.ok(has(checkShowroom({ projectDir }), /mirror.*atlas/));
+});

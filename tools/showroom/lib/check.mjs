@@ -66,6 +66,11 @@ export function checkShowroom({ projectDir }) {
   const gate = GATES[m.gate];
   if (!gate) { problems.push(`gate is ${JSON.stringify(m.gate)}; one of ${Object.keys(GATES).join(', ')}`); return done(); }
   checkAxes(m.feeling?.targets, 'feeling.targets', problems);
+  if (m.gate === 'direction') {
+    const mi = m.mirror;
+    if (!mi || typeof mi !== 'object') problems.push('record the mirror test (atlas README rule 5): "mirror": { "bare": what a fresh agent without the atlas answered, "atlas": what a fresh agent with the atlas answered }');
+    else for (const k of ['bare', 'atlas']) if (typeof mi[k] !== 'string' || !mi[k].trim()) problems.push(`mirror.${k}: say what the ${k === 'bare' ? 'bare agent (no atlas)' : 'atlas agent'} answered`);
+  }
   const dirs = Array.isArray(m.directions) ? m.directions : [];
   if (dirs.length < gate.min || dirs.length > gate.max) {
     const what = m.gate === 'direction' ? 'directions' : m.gate === 'goosebump' ? 'finalists' : 'items';

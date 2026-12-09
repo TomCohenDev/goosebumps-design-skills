@@ -78,6 +78,7 @@ export function makeProject({ count = 3, gate = 'direction' } = {}) {
   const manifest = {
     v: 1, project: 'Test studio', gate, round: 1, sections: SECTIONS,
     feeling: { targets: { mood: 3, energy: 2, price: 5 }, anti: ['cheap'] },
+    mirror: { bare: 'cream, serif and sage', atlas: 'split-flap board' },
     directions,
   };
   writeManifest(projectDir, manifest);

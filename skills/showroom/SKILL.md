@@ -35,12 +35,14 @@ Do these in order. The tools refuse a showroom that skips one.
    (`$GB/guidelines/feeling.md`) and mark it `"draft": true`. The user adjusts it in the showroom.
 2. **Shortlist.** `node $GB/tools/roll.mjs --shortlist --mode show` (add `--rtl` for Hebrew). Choose 3-6 directions
    from different atlas families, following `$GB/guidelines/styles/README.md` rules 1-8 (the mirror test
-   included), at least one built from a drawn card. Name the obvious answer each one avoided.
+   included: record both fresh agents' answers in the manifest's `"mirror"`), at least one built from a drawn card.
+   Name the obvious answer each one avoided.
 3. **The game, per direction.** `node $GB/tools/roll.mjs --direction <n> --pass direction --sections <shared,sections>`
    for n = 1, 2, 3, ... Build every drawn value in exactly as drawn. A drawn `word` becomes an idea for that element
    (`$GB/SPEC.md` §5.7); write one line on it in `.design/DESIGN.md`. When a draw rules out the card you planned
    (a one-weight font drawn for a variable-type card), the draw stands: change the card within its family and note
-   it in `DESIGN.md`.
+   it in `DESIGN.md`. A draw is built inside Tom's house taste and the floor (`$GB/SPEC.md` §2, precedence): a
+   drawn "big numeral behind the content" is placed so it never puts text over text.
 4. **One mock-up file per direction** in `.design/showroom/`, copied from `$GB/tools/showroom/template/direction.html`
    and following its numbered rules: hero plus 2-3 key sections, tokens as CSS variables, `data-gb-id` on the shared sections, a die mark
    (`data-gb-drawn`) on each drawn decision, `:root[data-motion="reduce"]` for the still version, `gb.now()` for JS
@@ -54,14 +56,15 @@ Do these in order. The tools refuse a showroom that skips one.
 6. **3-5 colour schemes per direction**, each with a light and a dark set: `own`, then any of `harmony`, `value`,
    `temperature`, `wild` (`$GB/guidelines/color.md` §9). If the game drew the accent, every scheme keeps that hue;
    re-solve it per ground with `node $GB/tools/showroom/check.mjs --solve-accent <hue> --ground <hex>`. `light`
-   is the set shown when the user picks Light and `dark` when they pick Dark; for a value variant that is already
+   is the set shown when the user picks Light and `dark` when they pick Dark, not literal lightness: a direction
+   that is dark by nature (a terminal, teletext) keeps its dark look in `light` and goes deeper in `dark`; for a value variant that is already
    deep, `light` holds the deep version and `dark` its night version.
 7. **Manifest.** `.design/showroom/manifest.json`, shaped like `$GB/tools/showroom/template/manifest.json`.
    Panel ratings (`"panel"` on a scheme) only from a panel you actually ran (`feeling.md` §7); otherwise leave them
    out and the showroom shows "not rated".
 8. **Check.** `node $GB/tools/showroom/check.mjs` until it says ready.
 9. **Look.** `node $GB/tools/showroom/look.mjs`, then open and look at every `<id>-sheet.png` (desktop, phone, the
-   rest state, every scheme in light and dark), both motion frames and `showroom.png`. Fix what's broken, ugly or
+   rest state, every scheme in light and dark), the motion frames (0.3 s, 1 s, 3 s) and `showroom.png`. Fix what's broken, ugly or
    off-brief, and run it again. The last look run comes after the last edit. A clean exit code is not the look;
    seeing the images is.
 10. **Serve.** Start `node $GB/tools/showroom/serve.mjs` in the background and give the user the address. Say what

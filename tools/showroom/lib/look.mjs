@@ -206,6 +206,7 @@ export async function look({ projectDir, only = null, showroom = true }) {
       const at = async (ms, label) => { await sleep(Math.max(0, ms - (Date.now() - t0))); const f = p(`motion-${label}.png`); r.files.push(f); return shot(page, f); };
       const a = await at(300, '0.3s');
       const b = await at(1000, '1s');
+      await at(3000, '3s');
       r.moved = !a.equals(b);
       if (!r.moved) r.notes.push('nothing moved at the top of the page between 0.3 s and 1 s after the load event');
       const fades = await scrollThrough(page, 'desktop');

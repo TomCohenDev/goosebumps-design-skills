@@ -44,7 +44,7 @@ test('a sound page gets its screenshots and no floor findings; a broken one is c
 
   for (const f of g.files) assert.ok(existsSync(f), f);
   assert.ok(g.files.some((f) => /rest-desktop/.test(f)) && g.files.some((f) => /rest-phone/.test(f)));
-  assert.ok(g.files.some((f) => /motion-0\.3s/.test(f)) && g.files.some((f) => /motion-1s/.test(f)));
+  assert.ok(g.files.some((f) => /motion-0\.3s/.test(f)) && g.files.some((f) => /motion-1s/.test(f)) && g.files.some((f) => /motion-3s/.test(f)));
   assert.ok(g.files.some((f) => /sheet/.test(f)));
   const desk = g.files.filter((f) => /rest-desktop-\d/.test(f));
   assert.ok(desk.length >= 2, 'a tall page gets more than one desktop segment, even with smooth scrolling');

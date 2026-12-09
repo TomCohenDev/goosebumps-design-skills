@@ -4,6 +4,7 @@
   "gate": "direction",
   "round": 1,
   "sections": ["hero", "classes", "footer"],
+  "mirror": { "bare": "what a fresh agent without the atlas answered for this brief", "atlas": "what a fresh agent with the atlas answered" },
   "feeling": {
     "draft": true,
     "targets": { "mood": 3, "temperature": 5, "energy": 2, "make": 6, "price": 5, "voice": 3, "hand": 4, "novelty": 5, "risk": 2, "age": 4 },
