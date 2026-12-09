@@ -9,11 +9,13 @@ product, a **goosebump**, a signature moment invented from that product's own wo
 interaction, a self-playing demo), checked for smoothness, clarity, accessibility and honesty.
 
 **Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
-`--verify`), with its dice and 93 tests (`npm test`, Node 20+, no dependencies). Row 0b is drafted too: the
-style atlas, 194 styles in 14 families (`guidelines/styles/`), and row 0c: the feeling and colour guides
-(`guidelines/feeling.md`, `guidelines/color.md`), with every claim labelled by evidence. The skills themselves
-aren't built yet, and nothing is installed. The decision template and pools in `dice/` are drafts waiting for Tom's
-review.
+`--verify`), with its dice. Row 0b is drafted too: the style atlas, 194 styles in 14 families
+(`guidelines/styles/`), and row 0c: the feeling and colour guides (`guidelines/feeling.md`, `guidelines/color.md`),
+with every claim labelled by evidence. Row 0d, the first skill, is built: `skills/showroom/` and `tools/showroom/`
+(a local page of live mock-ups to scroll, slow down, recolour, compare, pick, mix and comment on, with the choices
+saved to `.design/choices.json` for the next step). 128 tests (`npm test`, Node 20+, no dependencies; the
+showroom's browser checks need Node 22+ and a local Chrome or Edge, and skip without them). Nothing is installed
+yet. The decision template and pools in `dice/` are drafts waiting for Tom's review.
 
 - [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
   showroom, where the user scrolls, recolours and picks live mock-ups), how they hand off to the skills already

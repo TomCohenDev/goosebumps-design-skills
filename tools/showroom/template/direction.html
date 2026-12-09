@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  Showroom mock-up template (SPEC §6.9). Copy it to .design/showroom/<id>-<slug>.html, one file per direction.
+  Built cheap on purpose: hard-coded content, one file, tokens as CSS variables. The chosen direction is rebuilt
+  properly later. What every mock-up keeps from this template:
+
+  1. <meta name="viewport">, so the phone frame shows the phone layout.
+  2. Colour tokens on :root, named as in the manifest (--bg --surface --text --muted --accent --on-accent --line, plus
+     any extras the direction declares with "pairs"). The showroom swaps them live for each scheme, light and dark.
+     Never hard-code a colour in the page; use a token. Type, shape and motion tokens go on :root too, and the
+     manifest lists them under "tokens" so the user can mix them across directions.
+  3. data-gb-id on every shared section (the manifest's "sections"), for scrolling directions together, mixing and
+     pinned comments.
+  4. data-gb-drawn="<decision id> ..." on the element that shows each decision the direction's game drew. Global
+     draws (accent, fonts, radius) go where they show best, or on <body>. Every drawn id needs a mark, and nothing
+     that wasn't drawn gets one (check.mjs checks both).
+  5. Reduced motion through :root[data-motion="reduce"], never @media (prefers-reduced-motion): the runtime sets the
+     attribute from the user's setting, and the showroom can switch it. At rest, everything must be visible.
+  6. JS-driven animation reads time from gb.now(), so the showroom's 25% and 10% speeds slow it too. CSS animations
+     and transitions slow down by themselves.
+  7. Real content only: no invented testimonials, ratings, customer counts, prices or logos. Unknown facts are
+     [bracketed placeholders].
+  8. Page scripts inside a block or a function, never as bare globals: `top`, `name`, `status`, `length` and
+     `parent` already belong to the window, and `let top = ...` throws.
+  9. <script src="/runtime/gb.js"></script> last in <body>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction name</title>
+<!-- Fonts: one stylesheet link. List the same URL in the manifest's "fonts" so a type mix can load it. -->
+<style>
+  :root {
+    /* colour: the direction's own scheme, light. The showroom overrides these. */
+    --bg: #F7F5F2; --surface: #FFFFFF; --text: #1C1B19; --muted: #5B574F; --accent: #00798B; --on-accent: #FFFFFF; --line: #E3DED6;
+    /* type */
+    --font-display: Georgia, serif; --font-body: system-ui, sans-serif; --type-scale: 1.25; --tracking-display: -0.01em;
+    /* shape */
+    --radius: 10px; --border: 1px; --shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    /* motion */
+    --ease-out: cubic-bezier(.2, .7, .2, 1); --dur: 600ms;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 var(--font-body); }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: var(--tracking-display); line-height: 1.1; margin: 0 0 .4em; }
+  h1 { font-size: calc(1rem * var(--type-scale) * var(--type-scale) * var(--type-scale) * var(--type-scale)); }
+  h2 { font-size: calc(1rem * var(--type-scale) * var(--type-scale)); }
+  p { margin: 0 0 1em; max-width: 60ch; }
+  .muted { color: var(--muted); }
+  section { padding: 72px 0; border-bottom: var(--border) solid var(--line); }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent);
+    text-decoration: none; font-weight: 600; transition: transform 160ms var(--ease-out); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); transition-duration: 80ms; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+  /* Entrance: plays on load or when scrolled into view; at rest it's simply there. */
+  .rise { animation: rise var(--dur) var(--ease-out) both; }
+  .rise.later { animation-play-state: paused; }
+  .rise.later.in { animation-play-state: running; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  :root[data-motion="reduce"] .rise { animation: none; }
+  :root[data-motion="reduce"] .btn { transition: none; }
+
+  /* A JS-driven moment uses gb.now() (see the script below). */
+  .pulse { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; vertical-align: middle; margin-right: 8px; }
+</style>
+</head>
+<body data-gb-drawn="">
+  <section data-gb-id="hero">
+    <div class="wrap">
+      <h1 class="rise">A headline in the direction's voice</h1>
+      <p class="muted rise" style="animation-delay: 120ms">One sentence on what this is. Facts you don't have are [bracketed].</p>
+      <a class="btn" href="#classes"><span class="pulse" aria-hidden="true"></span>Book a first class</a>
+    </div>
+  </section>
+  <section data-gb-id="classes">
+    <div class="wrap">
+      <h2 class="rise later">Classes</h2>
+      <div class="cards">
+        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+      </div>
+    </div>
+  </section>
+  <section data-gb-id="footer">
+    <div class="wrap"><p class="muted">[Studio name] · [address]</p></div>
+  </section>
+<script>
+  // Scroll-in entrances: start paused, run when seen. At rest (reduced motion) they're already visible.
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.15 });
+  document.querySelectorAll('.rise.later').forEach((el) => io.observe(el));
+
+  // A JS-driven loop on the showroom's clock; still when motion is reduced.
+  const dot = document.querySelector('.pulse');
+  (function tick() {
+    const t = window.gb ? gb.now() : performance.now();
+    const still = window.gb && gb.reduced();
+    dot.style.transform = still ? 'none' : `scale(${1 + 0.25 * Math.sin(t / 400)})`;
+    requestAnimationFrame(tick);
+  })();
+</script>
+<script src="/runtime/gb.js"></script>
+</body>
+</html>

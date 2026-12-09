@@ -722,7 +722,7 @@ palette or nav shell.
 | `tools/roll.mjs`, `dice/decisions.json`, `dice/pools/`, `dice/spaces/` | the game (§5.5): the script, the fixed template of decisions that make up a UI, the few hand-written pools, and dated snapshots of whole spaces such as the font catalogue, plus the phoneme table and word list for drawn words (§5.7) and the atlas cards' modes and RTL ratings for shortlist draws (§3.1 rule 8) |
 | `.design/rolls.json`, `.design/rolls.md` (per project, written by the script) | the record of every round and veto (seed and its source, dice fingerprint, sections, board, draws, redraws, vetoes, reseeds, running share) and its human-readable rendering |
 | `.design/seed` (per project) | the project's seed (§5.6), written once by the script or from Tom's phrase |
-| `tools/showroom/` | the showroom page, its dependency-free local server and the mock-up template (§6.9) |
+| `tools/showroom/` | the showroom (§6.9): `serve.mjs` (local server), `check.mjs` (ready to show?), `look.mjs` (the designer's own look, headless Chrome), `choices.mjs` (what the user decided), the page, the runtime every mock-up loads, and the mock-up and manifest templates |
 | `templates/choices.json` | per-project record of the user's picks, mixes, likes, dislikes and pinned comments |
 
 ### 6.8 `taste-log`: record what Tom says
@@ -785,7 +785,19 @@ feeling ratings (§3.2) next to the targets, so the user sees what each palette 
 
 **Where choices go.** Every pick, mix, like, dislike and comment is saved to the project's `.design/choices.json`
 and read back by the agent, so feedback doesn't have to be retyped. Comments and likes also go to `taste-log`
-(`notes.md`) in the user's words.
+(`.design/notes.md`) in the user's words. The agent runs `node tools/showroom/choices.mjs` at the start of every
+design step in a project with a `.design/` folder; it prints the current decision per gate and flags what's new. The
+AI's only write is `--ai-pick`, and only after the user's latest decision is "you choose".
+
+**Before showing.** `check.mjs` refuses a showroom that breaks the countable rules (3-6 directions from different
+families, one from the drawn shortlist, each on its own game with a die mark on every draw, 3-5 schemes with light and
+dark sets that pass contrast and keep a drawn hue, shared sections marked). Then `look.mjs` renders every mock-up in
+headless Chrome (motion frames at 0.3 s and 1 s, desktop and phone in the reduced-motion rest state, every scheme in
+light and dark, and the showroom page itself) and flags text hidden at rest, a missing viewport tag, pages wider than
+a phone, script errors and broken images. The designer looks at the images; a clean exit code isn't the look.
+
+**Mixing.** Token groups (colour, type, shape, motion) preview live, because tokens are CSS variables. Sections from
+different directions are recorded as a recipe and built in the next round.
 
 **Decision gates.** The user is brought in at fixed points, never surprised by a finished build:
 
@@ -830,8 +842,9 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
 - **Public repo, private research.** The repo is public. `research/` (Tom's quoted messages, client project notes)
   is in `.gitignore` and stays on Tom's machines only. The spec's references like "(05 §2.2)" point into it.
 - **Install:** `node install.mjs` copies `skills/` to `~/.claude/skills` and `guidelines/`, `templates/`, `tools/`
-  and `dice/` next to them, the same way `claude-skills` does it. No hooks, no binaries, no network. Two small
-  dependency-free scripts, the random draw and the showroom's local server, and running them is the point of them.
+  and `dice/`, plus `SPEC.md`, to `~/.claude/goosebumps/`, the folder the skills call `$GB`. No hooks, no binaries, no network.
+  Dependency-free scripts (the random draw, the showroom's local server and its checks), and running them is the
+  point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs Node 22 or newer.
 - **Retires `design:design-critique`.** When `design-critic` is installed, `install.mjs` blocks the plugin's
   `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
   session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
@@ -856,7 +869,7 @@ order:
 | 0 | `tools/roll.mjs` + `dice/` | not a skill, so tested as code: 10,000 boards of 20-200 decisions, each on a fresh seed | every board lands on the share nearest 16.6%; each decision is equally likely to be drawn; values spread across the whole space or pool; later rounds keep the running share; floor redraws logged; no code path lets a caller choose which decision or value. Seeds: the same seed, board and dice give byte-identical output on Windows, Linux and macOS; a rerun can't change a draw; reordering or adding sections doesn't move earlier draws; `--verify` catches a hand-edited log line and a changed `dice/`; a Tom phrase and an `os` seed both pass the spread tests. Words: strings are pronounceable and spread across the phoneme table; the closest-word ranking is deterministic, finds the word itself for 50 strings that are exactly a listed word's pronunciation, and lands on the expected word for hand-checked near misses; the sound profile matches hand-scored examples (kiki, takete, bouba, maluma). **Built 2026-12-08:** 84 tests pass on Windows (Node 22), Linux (Node 24) and macOS (Node 25), a fixed game's logs are byte-identical on all three, and deliberately broken rounding and hidden randomness both turn the tests red |
 | 0b | `guidelines/styles/` (atlas) | the five briefs from research 07, rerun with the atlas available | across 3 runs of one brief, the directions differ in family; no rejected list repeats the same strawmen; the obvious answer is named. **Built 2026-12-09:** 194 cards. Strawmen and obvious answer pass 8/8; family variety across runs failed (new defaults) until seeded shortlists (rule 8), then passed: 8 distinct cards in 9 directions over 3 runs. See §3.1 "Tested" and research 08 |
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves **Built 2026-12-09** (research 09). The original brief was too easy: baseline pages already landed within 1.5 of every target, so a harder brief was added (energetic 6, premium 6, playful 5, safe 2). There, baselines never got energy above 3; with the guide (after one fix to its conflict section and panel capture), pages hit energy, playfulness and trust, but premium fell to 3-4 whenever there was real energy. No page met all four targets; the guide records energetic + premium as the hardest pairing tested |
-| 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told; the designer looks at its own rendered page (desktop, phone, reduced-motion rest state) before anything is shown, since in the row 0c tests 2 of 15 pages built blind were broken (a missing hero wall, a hero hidden behind a script) |
+| 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told; the designer looks at its own rendered page (desktop, phone, reduced-motion rest state) before anything is shown, since in the row 0c tests 2 of 15 pages built blind were broken (a missing hero wall, a hero hidden behind a script). **Built 2026-12-09** (research 10): the baseline made 3 options with a comparison page and recolouring, but kept the pick in browser storage and a line to paste into chat, with no mix, comments or slow motion. With the skill: 4 directions, 16 schemes in light and dark, each direction on its own game, a look loop that caught a script error and a phone overflow; told only "ok, carry on", a fresh agent read the choices and followed the mix and the comments. 34 showroom tests, two of them in a real browser |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them |
 | 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
@@ -895,6 +908,8 @@ Still open:
   reusing a seed on another project shares its global draws (no per-project salt); seeds shown as short codes, with
   phrases accepted from Tom.
 - Drawn words: whether each showroom direction also gets its own word as a starting point.
+- Mixing across games: a mix takes sections from directions played on different games. Which draws the mixed
+  build carries, and how it stays at 16.6%, gets decided with the goosebump and sections gates (rows 3 and 5).
 - The atlas is a first draft for Tom's review, family by family.
 
 ## 11. Research index

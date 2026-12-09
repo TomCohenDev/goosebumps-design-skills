@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showroom</title>
+<link rel="stylesheet" href="/showroom.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-title">
+    <h1 id="project">Showroom</h1>
+    <span class="pill" id="gate"></span>
+    <span class="seed" id="seed" title="Every draw in these mock-ups replays from this seed (SPEC §5.6)"></span>
+  </div>
+  <div class="bar-controls" id="controls" role="toolbar" aria-label="View controls"></div>
+</header>
+<div id="banner" hidden></div>
+<div class="layout">
+  <main id="main" aria-live="off"></main>
+  <aside id="decide" aria-label="Decide"></aside>
+</div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<dialog id="mark">
+  <form method="dialog" id="mark-form">
+    <h2 id="mark-title">This element</h2>
+    <p class="mark-el" id="mark-el"></p>
+    <div class="mark-row">
+      <button type="button" data-kind="like">Like it</button>
+      <button type="button" data-kind="dislike">Dislike it</button>
+    </div>
+    <label for="mark-text">Comment, pinned to it</label>
+    <textarea id="mark-text" rows="3" maxlength="2000" placeholder="What should change, or what should stay?"></textarea>
+    <div class="mark-row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button type="button" class="primary" data-kind="comment">Save comment</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="ask">
+  <form method="dialog" id="ask-form">
+    <h2 id="ask-title"></h2>
+    <label for="ask-text" id="ask-label">Note (optional)</label>
+    <textarea id="ask-text" rows="3" maxlength="2000"></textarea>
+    <div class="mark-row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button type="button" class="primary" id="ask-ok">Save</button>
+    </div>
+  </form>
+</dialog>
+<script src="/showroom.js"></script>
+</body>
+</html>

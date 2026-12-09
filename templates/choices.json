@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "about": "Per-project record of the user's showroom choices, at .design/choices.json (SPEC §6.9). Written by the showroom server (tools/showroom/serve.mjs) and, for an AI pick after 'you choose', by tools/showroom/choices.mjs --ai-pick. Never edited by hand. Read it with node tools/showroom/choices.mjs. Event types: pick, mix, like, dislike, comment, you-choose, ai-pick, another-round, approve, skip-gate, feeling. 'read' is how many events the agent has already read.",
+  "events": [],
+  "read": 0
+}
