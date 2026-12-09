@@ -32,3 +32,8 @@ by the AI. The AI's job is to make the best design it can with those pieces on t
 
 Related: [claude-skills](https://github.com/TomCohenDev/claude-skills), Tom's curated skill set. This repo follows
 its rules: known sources, pinned commits, read in full, one job per skill, no hooks.
+
+## Licence
+
+Free to use, copy, change and sell, with no credit required: [MIT No Attribution](LICENSE). The word data in
+`dice/spaces/` keeps its own licences ([`NOTICE.md`](dice/spaces/NOTICE.md)).

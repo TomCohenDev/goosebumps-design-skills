@@ -1,7 +1,10 @@
 {
   "name": "goosebumps",
   "description": "A design skill set: live design options in a local showroom (scroll, slow down, recolour, compare, pick, mix, comment), with a 16.6% chance game, a style atlas and feeling and colour guides. More skills to come: critic, signature moments, motion.",
-  "author": { "name": "Tom Cohen" },
+  "author": {
+    "name": "Tom Cohen"
+  },
+  "license": "MIT-0",
   "homepage": "https://github.com/TomCohenDev/goosebumps-design-skills",
   "repository": "https://github.com/TomCohenDev/goosebumps-design-skills"
 }

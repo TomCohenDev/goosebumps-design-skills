@@ -917,6 +917,8 @@ Tom's answers, 2026-11-30:
 9. **No installer** (2026-12-09): a Claude Code plugin served from the GitHub repo; one `/plugin install` line, or
    an AI runs it (§8).
 10. **No default entrance** (2026-12-09): never the fade-up rise; each page picks a motion approach (§4 Motion).
+11. **Licence** (2026-12-09): "completely free": MIT No Attribution (MIT-0). The bundled WordNet and CMUdict data keep
+    their own licences (`dice/spaces/NOTICE.md`). Submitting to Anthropic's plugin directory is undecided.
 
 Still open:
 - The decision template in `dice/decisions.json` and the pools in `dice/pools/` get drafted when the script is
