@@ -39,7 +39,10 @@ They don't read Claude Code plugins. Clone the repo anywhere, make its `skills/`
 skills folder (`~/.agents/skills`), and tell the agent once that `${CLAUDE_PLUGIN_ROOT}` in the skills means the clone's
 folder.
 
-## Later skills
+## Retiring `design:design-critique`
 
-When a `design-critic` skill ships, it replaces the `design:design-critique` skill from Anthropic's design plugin.
-The step that switches the old one off will be added here then; until then, leave the design plugin alone.
+Goosebumps' `design-critic` replaces the `design:design-critique` skill from Anthropic's design plugin, which
+triggers on the same phrases. If that plugin is installed, ask the person, then add
+`"Skill(design:design-critique)"` to `permissions.deny` in `~/.claude/settings.json` (back the file up first). The
+rest of the design plugin stays. It takes effect in a new session; a call to the old skill is then refused with
+"blocked by permission rules". To undo, remove that line.

@@ -7,12 +7,12 @@ import { createShowroomServer } from './server.mjs';
 import { readManifest, showroomDir } from './check.mjs';
 import { launch, newPage } from './cdp.mjs';
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const DEVICES = { desktop: { width: 1280, height: 800, mobile: false }, phone: { width: 390, height: 844, mobile: true } };
-const MAX_SEGMENTS = { desktop: 6, phone: 10 };
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const DEVICES = { desktop: { width: 1280, height: 800, mobile: false }, phone: { width: 390, height: 844, mobile: true } };
+export const MAX_SEGMENTS = { desktop: 6, phone: 10 };
 
 // Runs in the page, in the rest state.
-const PROBE = (W) => `(() => {
+export const PROBE = (W) => `(() => {
   const W = ${W};
   const hidden = [];
   const seen = new Set();
@@ -59,7 +59,7 @@ const PROBE = (W) => `(() => {
 
 // Loaded before every page: records fade-up entrances (opacity from near 0 plus a slide), the AI's motion reflex
 // that Tom ruled out on 2026-12-09, from CSS animations, CSS transitions and element.animate().
-const RECORDER = `(() => {
+export const RECORDER = `(() => {
   const seen = new Map();
   const num = (v) => (v === undefined || v === null || v === '' ? null : parseFloat(v));
   const moves = (t) => {
@@ -103,7 +103,7 @@ const RECORDER = `(() => {
 })()`;
 
 // Scrolls the page down in full motion so scroll-triggered entrances run, then reads the recorder.
-async function scrollThrough(page, device) {
+export async function scrollThrough(page, device) {
   await page.eval("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')");
   const { height } = await page.eval('({ height: document.documentElement.scrollHeight })');
   const step = Math.round(DEVICES[device].height * 0.6);
@@ -115,7 +115,7 @@ async function scrollThrough(page, device) {
   return page.eval('window.__gbFadeUps ? window.__gbFadeUps() : []');
 }
 
-async function open(page, url, device, reduce) {
+export async function open(page, url, device, reduce) {
   const d = DEVICES[device];
   await page.send('Emulation.setDeviceMetricsOverride', { width: d.width, height: d.height, deviceScaleFactor: 1, mobile: d.mobile });
   await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }] });
@@ -125,12 +125,12 @@ async function open(page, url, device, reduce) {
   return Date.now();
 }
 
-async function settle(page) {
+export async function settle(page) {
   try { await Promise.race([page.eval('document.fonts.ready.then(() => true)', true), sleep(4000)]); } catch { /* fine */ }
   await sleep(250);
 }
 
-async function shot(page, path) {
+export async function shot(page, path) {
   const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
   const buf = Buffer.from(data, 'base64');
   writeFileSync(path, buf);
@@ -138,7 +138,7 @@ async function shot(page, path) {
 }
 
 // Viewport-sized shots down the page, scrolling between them (no stitching library needed).
-async function segments(page, base, device) {
+export async function segments(page, base, device) {
   const files = [];
   await page.eval("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important'), document.body && document.body.style.setProperty('scroll-behavior', 'auto', 'important')");
   const { height } = await page.eval('({ height: document.documentElement.scrollHeight })');
@@ -158,7 +158,7 @@ async function segments(page, base, device) {
   return { files, truncated: Math.ceil((height - DEVICES[device].height) / step) + 1 > MAX_SEGMENTS[device] };
 }
 
-function errorsSince(page, from) {
+export function errorsSince(page, from) {
   const out = [];
   for (const e of page.events.slice(from)) {
     if (e.method === 'Runtime.exceptionThrown') out.push(`script error: ${(e.params.exceptionDetails.exception?.description ?? e.params.exceptionDetails.text).split('\n')[0]}`);

@@ -623,7 +623,8 @@ section built under `design-method`; a screenshot shared for feedback.
 
 **Delegates:** code lint to `web-design-guidelines`, formal WCAG 2.2 audit to `design:accessibility-review`,
 conversion to `cro`, copy to `copy-editing` / `humanizer`.
-**Neighbour conflict:** `design:design-critique` triggers on the same phrases. See open question 1.
+**Neighbour conflict:** `design:design-critique` triggers on the same phrases, so it's blocked with a permissions deny rule
+(`Skill(design:design-critique)`, checked 2026-12-09: the call is refused "by permission rules"); see §8.
 
 ### 6.5 `app-surfaces`: SaaS, dashboards and tools (Operate mode)
 
@@ -800,7 +801,7 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
   global settings, no packages. Dependency-free scripts (the random draw, the showroom's local server and its
   checks), and running them is the point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs
   Node 22 or newer.
-- **Retires `design:design-critique`.** When `design-critic` ships, `SETUP.md` gains a step that blocks the plugin's
+- **Retires `design:design-critique`.** Since `design-critic` shipped, `SETUP.md` has a step that blocks the plugin's
   `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
   session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
   stays in use. If the deny rule doesn't hold, the fallback is disabling the plugin and moving its other skills'
@@ -826,7 +827,7 @@ order:
 | 0c | `guidelines/feeling.md` + `color.md` | brief with a feeling target ("boutique, calm, unique; never cheap"), run 3 times without the guide | with the guide: the agent panel's ratings land within 1.5 points of every target in all 3 runs, no anti-feeling words, and each lever choice names the feeling it serves **Built 2026-12-09** (research 09). The original brief was too easy: baseline pages already landed within 1.5 of every target, so a harder brief was added (energetic 6, premium 6, playful 5, safe 2). There, baselines never got energy above 3; with the guide (after one fix to its conflict section and panel capture), pages hit energy, playfulness and trust, but premium fell to 3-4 whenever there was real energy. No page met all four targets; the guide records energetic + premium as the hardest pairing tested |
 | 0d | `showroom` + `tools/showroom/` | "give me options for a landing page for a pilates studio" | 3-6 live mock-ups that scroll and animate at desktop and phone size, each with 3-5 working colour schemes that pass contrast; picks, mixes and pinned comments land in `.design/choices.json` and the next step reads them without being told; the designer looks at its own rendered page (desktop, phone, reduced-motion rest state) before anything is shown, since in the row 0c tests 2 of 15 pages built blind were broken (a missing hero wall, a hero hidden behind a script). **Built 2026-12-09** (research 10): the baseline made 3 options with a comparison page and recolouring, but kept the pick in browser storage and a line to paste into chat, with no mix, comments or slow motion. With the skill: 4 directions, 16 schemes in light and dark, each direction on its own game, a look loop that caught a script error and a phone overflow; told only "ok, carry on", a fresh agent read the choices and followed the mix and the comments. 34 showroom tests, two of them in a real browser |
 | 1 | `guidelines/` + `taste-log` | Tom gives three corrections in a session; next session starts | the next session's first proposal already respects them. **Built 2026-12-09** (research 11): in the same project a baseline passes by copying the fixed page, so the test moved to a new project. There the baseline brought the pill buttons back; with the skill, session 1 recorded the three corrections in Tom's words (`tools/taste.mjs`, `~/.goosebumps/taste.json`) and session 2 ran the briefing first and respected all three. `guidelines/` now has tom.md (§4 moved there), floor.md, ai-tells.md, wow-mechanisms.md, and ledger.md at the root |
-| 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why |
+| 2 | `design-critic` | review a competent but generic SaaS landing page, rendered | it flags "interchangeable" with evidence, finds the misalignment planted in it, and caps at three findings per round with Before/After/Why. **Built 2026-12-09**, without agent test runs (Tom: test it in production): `tools/critic/shoot.mjs` renders any page at 375/768/1440, dark mode and motion frames, and measures near-miss alignments, contrast, tap targets, focus rings, dead links, page weight, loops and fade-ups; a planted page has all of them caught. `design:design-critique` is blocked on the PC and MacBook |
 | 3 | `goosebump` | "landing page for a climbing-gym booking app, make it pop" | five pitches from five sources, mirror test applied, no pick from a stock catalogue, a full signature spec |
 | 4 | `motion-system` | "add animations to this dashboard" | no motion on high-frequency actions, Tom's tokens, reduced-motion end frame, off-screen pause |
 | 5 | `design-method` | "design a site for a pilates studio" | asks the four questions, offers 3-6 directions before building, hands off to its neighbours |

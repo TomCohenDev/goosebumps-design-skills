@@ -20,7 +20,8 @@ with every claim labelled by evidence. Row 0d, the first skill, is built: `skill
 (a local page of live mock-ups to scroll, slow down, recolour, compare, pick, mix and comment on, with the choices
 saved to `.design/choices.json` for the next step). Row 1 is built too: `skills/taste-log/` with `tools/taste.mjs`
 (the user's feedback in their own words, carried into every later session and project) and the shared guidelines:
-`tom.md` (house taste), `floor.md`, `ai-tells.md`, `wow-mechanisms.md` and `ledger.md`. 141 tests (`npm test`, Node
+`tom.md` (house taste), `floor.md`, `ai-tells.md`, `wow-mechanisms.md` and `ledger.md`. Row 2 too: `skills/design-critic/` with `tools/critic/shoot.mjs`, which renders any page at three
+widths and measures alignment, contrast, tap targets, focus, dead links, page weight and motion. 142 tests (`npm test`, Node
 20+, no dependencies; the showroom's browser checks need Node 22+ and a local Chrome or Edge, and skip without
 them). The decision template and pools in `dice/` are drafts waiting for Tom's review.
 
