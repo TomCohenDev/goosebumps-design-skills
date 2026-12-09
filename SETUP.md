@@ -14,14 +14,15 @@ skills folder. No hooks, no global settings, no packages, no network after the c
 2. **Check the machine.** You need `git` and Node 20 or newer (`node --version`). If Node is missing or older, tell
    the person what to install and stop. Node 22+ and a Chrome, Chromium or Edge are needed only for the showroom's
    look step; without them setup still works, and you say what's missing at the end.
-3. **Put Goosebumps in its folder (`$GB`).**
-   - If this machine already has a clone of `TomCohenDev/goosebumps-design-skills` (the folder you were pointed at,
-     or one the person names), use it as `$GB` and run `git pull` in it.
-   - Otherwise clone it: `git clone https://github.com/TomCohenDev/goosebumps-design-skills ~/.claude/goosebumps`
-     (or `~/.agents/goosebumps` for the other harnesses). That folder is `$GB`.
+3. **Put Goosebumps in its folder (`$GB`):** `~/.claude/goosebumps` (`~/.agents/goosebumps` for the other
+   harnesses). If it's already there, `git pull` in it. Otherwise
+   `git clone https://github.com/TomCohenDev/goosebumps-design-skills ~/.claude/goosebumps`. Clone fresh even when
+   another clone exists on the machine, since a development clone may hold unfinished work. Use a different folder
+   only when the person asks for one.
 4. **Run the tests.** `npm test` in `$GB`. There's nothing to install first: no dependencies. Every test has to pass;
-   the two browser tests skip on a machine without Chrome or Node 22, and that's fine. If anything fails, stop and
-   show the person the failing lines.
+   the two browser tests skip on a machine without Chrome or Node 22, and that's fine. A full run takes about a
+   minute. If anything fails, or the run is still going after 5 minutes, stop it (and any Chrome it started) and
+   show the person the failing or last lines.
 5. **Add the skills.** `node $GB/tools/setup.mjs --skills-dir <the skills folder>`. It copies each skill with `$GB`
    filled in and marks it as a Goosebumps skill. If it stops because a skill folder with the same name is already
    there and isn't a Goosebumps one, ask the person what to do; don't move or delete it yourself.

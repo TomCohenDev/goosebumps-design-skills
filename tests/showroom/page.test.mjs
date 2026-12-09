@@ -34,9 +34,10 @@ test('the showroom page records choices and drives the mock-ups', { skip, timeou
     await page.send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
     await loaded;
     const ev = (js) => page.eval(js, true);
-    const until = async (js, what) => {
-      for (let i = 0; i < 100; i++) { if (await ev(js)) return; await sleep(100); }
-      throw new Error(`timed out waiting for ${what}`);
+    const until = async (js, what, ms = 15000) => {
+      const end = Date.now() + ms;
+      while (Date.now() < end) { if (await ev(js)) return; await sleep(100); }
+      throw new Error(`waited ${ms} ms for ${what}`);
     };
     await until(`[...document.querySelectorAll('iframe')].length === 3 && [...document.querySelectorAll('iframe')].every((f) => f.contentWindow.gb)`, 'three mock-ups with the runtime');
     await sleep(300);

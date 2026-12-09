@@ -1,5 +1,5 @@
 // A minimal Chrome DevTools Protocol client over Node's built-in WebSocket (Node 22+). No dependencies.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
@@ -23,7 +23,8 @@ class Cdp {
     ws.addEventListener('message', (m) => {
       const msg = JSON.parse(typeof m.data === 'string' ? m.data : Buffer.from(m.data).toString('utf8'));
       if (msg.id && this.pending.has(msg.id)) {
-        const { resolve, reject } = this.pending.get(msg.id);
+        const { resolve, reject, timer } = this.pending.get(msg.id);
+        clearTimeout(timer);
         this.pending.delete(msg.id);
         if (msg.error) reject(new Error(`${msg.error.message} (${msg.error.code})`)); else resolve(msg.result);
       } else for (const fn of this.listeners) fn(msg);
@@ -33,9 +34,13 @@ class Cdp {
     const id = ++this.seq;
     this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      setTimeout(() => { if (this.pending.delete(id)) reject(new Error(`${method} timed out`)); }, 30000);
+      const timer = setTimeout(() => { if (this.pending.delete(id)) reject(new Error(`${method} timed out`)); }, 15000);
+      this.pending.set(id, { resolve, reject, timer });
     });
+  }
+  // Chrome went away: fail every waiting request now instead of letting each one time out.
+  failAll(reason) {
+    for (const [id, { reject, timer }] of this.pending) { clearTimeout(timer); this.pending.delete(id); reject(new Error(reason)); }
   }
 }
 
@@ -60,12 +65,17 @@ export async function launch({ chrome = findChrome() } = {}) {
   await new Promise((resolve, reject) => { ws.addEventListener('open', resolve, { once: true }); ws.addEventListener('error', () => reject(new Error('can\'t connect to Chrome')), { once: true }); });
   const browser = new Cdp(ws);
   const exited = new Promise((r) => proc.once('exit', r));
+  proc.once('exit', () => browser.failAll('Chrome exited'));
+  ws.addEventListener('close', () => browser.failAll('the connection to Chrome closed'));
+  proc.unref(); // a Chrome that won't quit must never keep Node running
   return {
     browser,
     async close() {
       try { await Promise.race([browser.send('Browser.close'), sleep(2000)]); } catch { /* already gone */ }
       await Promise.race([exited, sleep(3000)]);
-      try { proc.kill(); } catch { /* gone */ }
+      if (proc.exitCode === null) {
+        try { if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill('SIGKILL'); } catch { /* gone */ }
+      }
       try { ws.close(); } catch { /* gone */ }
       try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp dir; the OS cleans it */ }
     },
@@ -87,9 +97,9 @@ export async function newPage(browser) {
     send: (m, p) => browser.send(m, p, sessionId),
     waitFor(method, ms = 15000) {
       return new Promise((resolve, reject) => {
-        const w = { test: (msg) => msg.method === method, resolve };
+        const timer = setTimeout(() => { if (waiters.delete(w)) reject(new Error(`waited ${ms} ms for ${method}`)); }, ms);
+        const w = { test: (msg) => msg.method === method, resolve: (msg) => { clearTimeout(timer); resolve(msg); } };
         waiters.add(w);
-        setTimeout(() => { if (waiters.delete(w)) reject(new Error(`waited ${ms} ms for ${method}`)); }, ms);
       });
     },
     async eval(expression, awaitPromise = false) {
