@@ -1,0 +1,14 @@
+{
+  "name": "goosebumps-design-skills",
+  "description": "Goosebumps, a design skill set for Claude Code, served straight from its GitHub repo.",
+  "owner": {
+    "name": "Tom Cohen"
+  },
+  "plugins": [
+    {
+      "name": "goosebumps",
+      "source": "./",
+      "description": "Goosebumps design skills: live showroom options, chance, style atlas, feeling and colour guides."
+    }
+  ]
+}

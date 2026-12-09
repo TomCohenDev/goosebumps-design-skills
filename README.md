@@ -8,9 +8,10 @@ The set keeps the professional floor that good design skills already give, and a
 product, a **goosebump**, a signature moment invented from that product's own world (a bold animation, an unusual
 interaction, a self-playing demo), checked for smoothness, clarity, accessibility and honesty.
 
-**Setting it up:** tell your AI "set up Goosebumps from https://github.com/TomCohenDev/goosebumps-design-skills".
-It follows [`SETUP.md`](SETUP.md): checks the machine, clones the repo, runs the tests and adds the skills. Nobody
-runs an installer.
+**Setting it up:** it's a Claude Code plugin served straight from this repo. Type
+`/plugin install goosebumps --marketplace TomCohenDev/goosebumps-design-skills` in Claude Code, or tell your AI "set
+up Goosebumps from https://github.com/TomCohenDev/goosebumps-design-skills" ([`SETUP.md`](SETUP.md)). Nothing is
+copied by hand.
 
 **Status:** build row 0 is done: `tools/roll.mjs`, the script that plays the 16.6% game (seeds, drawn words,
 `--verify`), with its dice. Row 0b is drafted too: the style atlas, 194 styles in 14 families

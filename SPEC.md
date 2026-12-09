@@ -845,17 +845,20 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
 
 - **Layout:** `skills/<name>/SKILL.md` (plus `references/` only when a file passes 100 lines), `guidelines/`,
   `templates/`, `tools/roll.mjs` (with `tools/roll/`), `tools/showroom/`, `dice/` (decision template, pools and
-  snapshots), `tests/` (`npm test`, Node's built-in runner), `maintainer/` (not set up anywhere), `SETUP.md` and `tools/setup.mjs`, `sources.json`,
+  snapshots), `tests/` (`npm test`, Node's built-in runner), `maintainer/` (not set up anywhere), `.claude-plugin/` (plugin and marketplace manifests), `SETUP.md`, `sources.json`,
   `README.md`.
 - **Public repo, private research.** The repo is public. `research/` (Tom's quoted messages, client project notes)
   is in `.gitignore` and stays on Tom's machines only. The spec's references like "(05 §2.2)" point into it.
-- **Setup is done by an AI, not a person** (Tom, 2026-12-09: "I don't want anybody to actually install this. It
-  would be like a setup that you just give an AI and it does it for you"). The person tells their AI "set up
-  Goosebumps from <repo url>", and the AI follows `SETUP.md`: checks Node and a browser, clones the repo to
-  `~/.claude/goosebumps` (or uses an existing clone), runs `npm test`, and runs `tools/setup.mjs`, which copies each
-  skill into the harness's skills folder with `$GB` filled in and a `.goosebumps` mark, never overwrites a skill
-  that isn't one, and removes only its own. No hooks, no global settings, no packages. Dependency-free scripts (the
-  random draw, the showroom's local server and its checks), and running them is the point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs Node 22 or newer.
+- **No installer: a Claude Code plugin served from GitHub** (Tom, 2026-12-09: "I don't want anybody to actually
+  install this", and "why can't they just pull everything from GitHub without installing anything?"). The repo is
+  its own marketplace (`.claude-plugin/marketplace.json`, plugin at `./`) and the plugin is named `goosebumps`, so
+  one line sets it up: `/plugin install goosebumps --marketplace TomCohenDev/goosebumps-design-skills`, or an AI
+  runs the `claude plugin install` form (`SETUP.md`). Claude Code keeps the whole repo in its plugin cache, versions
+  it by commit (no pinned version, so every push is an update), and fills in `${CLAUDE_PLUGIN_ROOT}` in the skills,
+  which is how they reach `tools/`, `dice/` and `guidelines/`. Skills are named `goosebumps:<skill>`. No hooks, no
+  global settings, no packages. Dependency-free scripts (the random draw, the showroom's local server and its
+  checks), and running them is the point of them. `look.mjs` drives a Chrome or Edge already on the machine and needs
+  Node 22 or newer.
 - **Retires `design:design-critique`.** When `design-critic` ships, `SETUP.md` gains a step that blocks the plugin's
   `design-critique` skill with a permissions deny rule (`Skill(skill:design-critique)`) and checks in a fresh
   session that it no longer runs. Claude Code can only disable whole plugins, and the rest of the `design` plugin
@@ -864,8 +867,8 @@ finalists from `goosebump`, the motion from `motion-system`, and the review note
 - **Borrowed ideas** are rewritten in this repo's own words with credit in `sources.json`: repo, commit, licence,
   and which idea. Nothing is vendored. Public skills with hooks or downloads (taste-skill's Stop hook, Impeccable's
   binary) are used for ideas only. (01 §5)
-- **Machines:** cloned on the PC, the Vienna VPS, pavilion and the MacBook. Updating is a request to the AI ("update
-  Goosebumps"), which pulls, tests and copies the skills again (`SETUP.md`).
+- **Machines:** cloned on the PC, the Vienna VPS, pavilion and the MacBook. Each one gets the plugin from GitHub
+  (`SETUP.md`); updates come by commit.
 - **Later:** add a `factory` set so `end2end-factory` workers get `design-critic` and the floor. The factory
   currently has no aesthetic or wow requirement at all. (04)
 
@@ -911,7 +914,8 @@ Tom's answers, 2026-11-30:
    no more. The signature concept gets no word. English word list only, also for Hebrew and RTL products.
 8. **Seeded shortlists** (2026-12-09): built (§3.1 rule 8). Chance in the search for directions, on top of the
    16.6% game on the UI's decisions.
-9. **Setup by AI** (2026-12-09): no installer for people. An AI follows `SETUP.md` (§8).
+9. **No installer** (2026-12-09): a Claude Code plugin served from the GitHub repo; one `/plugin install` line, or
+   an AI runs it (§8).
 10. **No default entrance** (2026-12-09): never the fade-up rise; each page picks a motion approach (§4 Motion).
 
 Still open:

@@ -9,12 +9,12 @@ The person the design is for makes the real decisions, by looking at live mock-u
 recolour, compare, pick, mix and comment on. Their choices land in `.design/choices.json`, and you read them back
 before every step, so nothing has to be retyped.
 
-Commands below use `$GB`, the Goosebumps folder (the one with `tools/`, `dice/` and `guidelines/`); setup
-(`SETUP.md`) fills in its real path. Run every command from the project folder.
+Paths below start at `${CLAUDE_PLUGIN_ROOT}`, the Goosebumps plugin folder (the one with `tools/`, `dice/` and `guidelines/`), which
+Claude Code fills in. If you read this file straight from the repo and see it unfilled, it means the repo root. Run every command from the project folder.
 
 ## Every design step starts here
 
-If `.design/choices.json` exists, run `node $GB/tools/showroom/choices.mjs` before anything else and act on it:
+If `.design/choices.json` exists, run `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/choices.mjs"` before anything else and act on it:
 
 | The latest decision at the gate | What you do |
 |---|---|
@@ -32,42 +32,42 @@ ones you aren't acting on yet. Items marked NEW are the ones they haven't seen y
 Do these in order. The tools refuse a showroom that skips one.
 
 1. **Feeling brief.** If the user hasn't set one, draft the ten axes and the anti-feelings from the request
-   (`$GB/guidelines/feeling.md`) and mark it `"draft": true`. The user adjusts it in the showroom.
-2. **Shortlist.** `node $GB/tools/roll.mjs --shortlist --mode show` (add `--rtl` for Hebrew). Choose 3-6 directions
-   from different atlas families, following `$GB/guidelines/styles/README.md` rules 1-8 (the mirror test
+   (`${CLAUDE_PLUGIN_ROOT}/guidelines/feeling.md`) and mark it `"draft": true`. The user adjusts it in the showroom.
+2. **Shortlist.** `node "${CLAUDE_PLUGIN_ROOT}/tools/roll.mjs" --shortlist --mode show` (add `--rtl` for Hebrew). Choose 3-6 directions
+   from different atlas families, following `${CLAUDE_PLUGIN_ROOT}/guidelines/styles/README.md` rules 1-8 (the mirror test
    included: record both fresh agents' answers in the manifest's `"mirror"`), at least one built from a drawn card.
    Name the obvious answer each one avoided.
-3. **The game, per direction.** `node $GB/tools/roll.mjs --direction <n> --pass direction --sections <shared,sections>`
+3. **The game, per direction.** `node "${CLAUDE_PLUGIN_ROOT}/tools/roll.mjs" --direction <n> --pass direction --sections <shared,sections>`
    for n = 1, 2, 3, ... Build every drawn value in exactly as drawn. A drawn `word` becomes an idea for that element
-   (`$GB/SPEC.md` §5.7); write one line on it in `.design/DESIGN.md`. When a draw rules out the card you planned
+   (`${CLAUDE_PLUGIN_ROOT}/SPEC.md` §5.7); write one line on it in `.design/DESIGN.md`. When a draw rules out the card you planned
    (a one-weight font drawn for a variable-type card), the draw stands: change the card within its family and note
-   it in `DESIGN.md`. A draw is built inside Tom's house taste and the floor (`$GB/SPEC.md` §2, precedence): a
+   it in `DESIGN.md`. A draw is built inside Tom's house taste and the floor (`${CLAUDE_PLUGIN_ROOT}/SPEC.md` §2, precedence): a
    drawn "big numeral behind the content" is placed so it never puts text over text.
-4. **One mock-up file per direction** in `.design/showroom/`, copied from `$GB/tools/showroom/template/direction.html`
+4. **One mock-up file per direction** in `.design/showroom/`, copied from `${CLAUDE_PLUGIN_ROOT}/tools/showroom/template/direction.html`
    and following its numbered rules: hero plus 2-3 key sections, tokens as CSS variables, `data-gb-id` on the shared sections, a die mark
    (`data-gb-drawn`) on each drawn decision, `:root[data-motion="reduce"]` for the still version, `gb.now()` for JS
    animation, and real content only (unknown facts as `[placeholders]`).
 5. **A motion approach per direction**, each different: still, a whole-screen opening, a scroll scene, the page as
    an object, one moment, ambient, section entrances, between views, type in motion or physics
-   (`$GB/dice/pools/page-motions.json`). If the game drew `page-motion`, that's the approach. Pick the rest for
+   (`${CLAUDE_PLUGIN_ROOT}/dice/pools/page-motions.json`). If the game drew `page-motion`, that's the approach. Pick the rest for
    what each direction is, the way its atlas card moves, not for safety. "Still" is a real answer. The fade-up rise
    (opacity from 0 plus a short slide up) is never the answer: Tom ruled it out as the AI's reflex, and look.mjs
    flags it. Hover and press still respond in every direction.
 6. **3-5 colour schemes per direction**, each with a light and a dark set: `own`, then any of `harmony`, `value`,
-   `temperature`, `wild` (`$GB/guidelines/color.md` §9). If the game drew the accent, every scheme keeps that hue;
-   re-solve it per ground with `node $GB/tools/showroom/check.mjs --solve-accent <hue> --ground <hex>`. `light`
+   `temperature`, `wild` (`${CLAUDE_PLUGIN_ROOT}/guidelines/color.md` §9). If the game drew the accent, every scheme keeps that hue;
+   re-solve it per ground with `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/check.mjs" --solve-accent <hue> --ground <hex>`. `light`
    is the set shown when the user picks Light and `dark` when they pick Dark, not literal lightness: a direction
    that is dark by nature (a terminal, teletext) keeps its dark look in `light` and goes deeper in `dark`; for a value variant that is already
    deep, `light` holds the deep version and `dark` its night version.
-7. **Manifest.** `.design/showroom/manifest.json`, shaped like `$GB/tools/showroom/template/manifest.json`.
+7. **Manifest.** `.design/showroom/manifest.json`, shaped like `${CLAUDE_PLUGIN_ROOT}/tools/showroom/template/manifest.json`.
    Panel ratings (`"panel"` on a scheme) only from a panel you actually ran (`feeling.md` §7); otherwise leave them
    out and the showroom shows "not rated".
-8. **Check.** `node $GB/tools/showroom/check.mjs` until it says ready.
-9. **Look.** `node $GB/tools/showroom/look.mjs`, then open and look at every `<id>-sheet.png` (desktop, phone, the
+8. **Check.** `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/check.mjs"` until it says ready.
+9. **Look.** `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/look.mjs"`, then open and look at every `<id>-sheet.png` (desktop, phone, the
    rest state, every scheme in light and dark), the motion frames (0.3 s, 1 s, 3 s) and `showroom.png`. Fix what's broken, ugly or
    off-brief, and run it again. The last look run comes after the last edit. A clean exit code is not the look;
    seeing the images is.
-10. **Serve.** Start `node $GB/tools/showroom/serve.mjs` in the background and give the user the address. Say what
+10. **Serve.** Start `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/serve.mjs"` in the background and give the user the address. Say what
    each direction is in a line, which one came from the drawn shortlist, and that their picks, mixes and comments
    are saved for you to read. Then stop and wait.
 
@@ -90,10 +90,10 @@ finalists playing in the chosen direction, `"sections"` takes built sections wit
 
 | Command (from the project folder) | What it does |
 |---|---|
-| `node $GB/tools/showroom/choices.mjs` | what the user decided, NEW items flagged; `--peek` reads without marking |
-| `node $GB/tools/showroom/check.mjs` | counts, families, shortlist rule, schemes and contrast, drawn hue, die marks, sections, runtime |
-| `node $GB/tools/showroom/look.mjs` | screenshots and floor findings: text hidden at rest, wider than a phone, script errors, broken images |
-| `node $GB/tools/showroom/serve.mjs` | the showroom at http://127.0.0.1:4317/ |
+| `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/choices.mjs"` | what the user decided, NEW items flagged; `--peek` reads without marking |
+| `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/check.mjs"` | counts, families, shortlist rule, schemes and contrast, drawn hue, die marks, sections, runtime |
+| `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/look.mjs"` | screenshots and floor findings: text hidden at rest, wider than a phone, script errors, broken images |
+| `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/serve.mjs"` | the showroom at http://127.0.0.1:4317/ |
 
 ## Common mistakes
 
