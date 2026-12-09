@@ -108,7 +108,7 @@ export function checkShowroom({ projectDir }) {
       if (!project.rolls.games[d.game]) problems.push(`${w}: game ${d.game} has no rounds in .design/rolls.json`);
     }
 
-    // Motion approach (SPEC §4 Motion): named, real, different per direction, and the drawn one if the game drew it.
+    // Motion approach (guidelines/tom.md, Motion): named, real, different per direction, and the drawn one if the game drew it.
     if (m.gate === 'direction') {
       const a = d.motion?.approach;
       if (!a || !d.motion?.idea) problems.push(`${w}: name its motion approach and idea ("motion": { "approach": one of ${approaches.join(', ')}; "idea": one line })`);

@@ -62,7 +62,13 @@ export async function launch({ chrome = findChrome() } = {}) {
     await sleep(50);
   }
   const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-  await new Promise((resolve, reject) => { ws.addEventListener('open', resolve, { once: true }); ws.addEventListener('error', () => reject(new Error('can\'t connect to Chrome')), { once: true }); });
+  try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('Chrome didn\'t accept the connection within 10 s')), 10000);
+      ws.addEventListener('open', () => { clearTimeout(t); resolve(); }, { once: true });
+      ws.addEventListener('error', () => { clearTimeout(t); reject(new Error('can\'t connect to Chrome')); }, { once: true });
+    });
+  } catch (err) { try { proc.kill(); } catch { /* gone */ } throw err; }
   const browser = new Cdp(ws);
   const exited = new Promise((r) => proc.once('exit', r));
   proc.once('exit', () => browser.failAll('Chrome exited'));

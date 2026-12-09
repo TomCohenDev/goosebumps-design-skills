@@ -179,7 +179,9 @@ function sheetHtml(name, desktop, phone, schemes) {
 <div><h1>schemes</h1>${schemes.map((x) => `<p>${esc(x.label)}</p>${img(x.file, 300)}`).join('')}</div>`;
 }
 
-export async function look({ projectDir, only = null, showroom = true }) {
+export async function look({ projectDir, only = null, showroom = true, deadlineMs = 300000 }) {
+  const end = Date.now() + deadlineMs;
+  const guard = (what) => { if (Date.now() > end) throw new Error(`look.mjs ran past its ${deadlineMs / 1000} s limit (at ${what}); the machine may be busy, so run it again`); };
   const { manifest, error } = readManifest(projectDir);
   if (!manifest) throw new Error(error);
   const outDir = join(showroomDir(projectDir), 'look');
@@ -194,6 +196,7 @@ export async function look({ projectDir, only = null, showroom = true }) {
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: RECORDER });
     const dirs = (manifest.directions ?? []).filter((d) => !only || only.includes(d.id));
     for (const d of dirs) {
+      guard(d.id);
       const own = d.schemes?.[0]?.id;
       const plain = `${base}/m/${encodeURIComponent(d.file)}`;
       const url = own ? `${plain}?scheme=${encodeURIComponent(own)}&mode=light` : plain;
@@ -215,6 +218,7 @@ export async function look({ projectDir, only = null, showroom = true }) {
         r.findings.push(`fade-up entrance (opacity from near 0 plus a slide) on ${fades.length} element${fades.length === 1 ? '' : 's'}, in ${where}, e.g. "${fades[0].text}" (${fades[0].how}): the AI's motion reflex, which Tom ruled out (2026-12-09). Use the direction's motion approach instead`);
       }
 
+      guard(`${d.id} rest state`);
       // Rest state, desktop and phone.
       const rest = {};
       for (const device of ['desktop', 'phone']) {
@@ -236,6 +240,7 @@ export async function look({ projectDir, only = null, showroom = true }) {
         if (/failed to load/.test(e) && /font|Font|stylesheet/i.test(e)) r.notes.push(e); else r.findings.push(e);
       }
 
+      guard(`${d.id} schemes`);
       // Every scheme, light and dark: the top of the page at rest.
       const schemeShots = [];
       for (const s of d.schemes ?? []) {

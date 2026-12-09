@@ -18,8 +18,11 @@ copied by hand.
 (`guidelines/styles/`), and row 0c: the feeling and colour guides (`guidelines/feeling.md`, `guidelines/color.md`),
 with every claim labelled by evidence. Row 0d, the first skill, is built: `skills/showroom/` and `tools/showroom/`
 (a local page of live mock-ups to scroll, slow down, recolour, compare, pick, mix and comment on, with the choices
-saved to `.design/choices.json` for the next step). 128 tests (`npm test`, Node 20+, no dependencies; the
-showroom's browser checks need Node 22+ and a local Chrome or Edge, and skip without them). The decision template and pools in `dice/` are drafts waiting for Tom's review.
+saved to `.design/choices.json` for the next step). Row 1 is built too: `skills/taste-log/` with `tools/taste.mjs`
+(the user's feedback in their own words, carried into every later session and project) and the shared guidelines:
+`tom.md` (house taste), `floor.md`, `ai-tells.md`, `wow-mechanisms.md` and `ledger.md`. 141 tests (`npm test`, Node
+20+, no dependencies; the showroom's browser checks need Node 22+ and a local Chrome or Edge, and skip without
+them). The decision template and pools in `dice/` are drafts waiting for Tom's review.
 
 - [`SPEC.md`](SPEC.md): what the set does, Tom's house taste, the goosebump method, the eight skills (including the
   showroom, where the user scrolls, recolours and picks live mock-ups), how they hand off to the skills already

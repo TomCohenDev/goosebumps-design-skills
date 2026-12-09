@@ -14,7 +14,8 @@ Claude Code fills in. If you read this file straight from the repo and see it un
 
 ## Every design step starts here
 
-If `.design/choices.json` exists, run `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/choices.mjs"` before anything else and act on it:
+First run `node "${CLAUDE_PLUGIN_ROOT}/tools/taste.mjs"` (what Tom already told you, from the `taste-log` skill) and
+follow it. Then, if `.design/choices.json` exists, run `node "${CLAUDE_PLUGIN_ROOT}/tools/showroom/choices.mjs"` and act on it:
 
 | The latest decision at the gate | What you do |
 |---|---|

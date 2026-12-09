@@ -48,8 +48,8 @@ Each axis is a 1-7 semantic differential: a scale between two opposite adjective
 
 ## 2. The lever map
 
-"Up" means toward 7. Durations and easings follow Tom's motion defaults (SPEC §4). Sound is off by default; where
-used, Tom's rules apply (SPEC §4), and [convention] faster tempo and sharper attack raise energy, silence or soft
+"Up" means toward 7. Durations and easings follow Tom's motion defaults (`tom.md`). Sound is off by default; where
+used, Tom's rules apply (`tom.md`), and [convention] faster tempo and sharper attack raise energy, silence or soft
 low tones read calm and premium.
 
 ### 2.1 Mood: serious ↔ playful
