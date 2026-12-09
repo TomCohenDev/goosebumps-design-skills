@@ -48,7 +48,7 @@ test('10,000 boards of 20-200 decisions, each on a fresh seed, all land exactly 
     assert.equal(new Set(r.picked).size, r.picked.length);
     for (const id of r.picked) assert.ok(board.includes(id));
   }
-  assert.ok(min <= 21 && max >= 190, `board sizes covered ${min}-${max}`);
+  assert.ok(min <= 22 && max >= 190, `board sizes covered ${min}-${max}`); // the smallest board is one section: 13 globals + 9
 });
 
 test('each decision on a board is equally likely to be drawn', () => {

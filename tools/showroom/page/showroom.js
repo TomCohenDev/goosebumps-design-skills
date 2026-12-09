@@ -259,6 +259,7 @@
     if (d.schemes.length > 1 || M().gate === 'direction') el.append(schemeButtons(d, el));
     if (d.pitch) el.append(h('p', { class: 'pitch' }, d.pitch));
     if (d.avoided) el.append(h('p', { class: 'avoided' }, h('b', {}, 'Avoided: '), d.avoided));
+    if (d.motion && d.motion.approach) el.append(h('p', { class: 'avoided' }, h('b', {}, `Motion, ${d.motion.approach}: `), d.motion.idea || ''));
     if (Array.isArray(d.findings) && d.findings.length) el.append(h('details', { class: 'more', open: true }, h('summary', {}, `Critic's findings (${d.findings.length})`), h('ul', { class: 'findings' }, d.findings.map((f) => h('li', {}, f)))));
     el.append(
       h('details', { class: 'more' }, h('summary', {}, 'Feeling: targets and panel ratings'), h('div', { 'data-feel': '' }, feelTable(d))),

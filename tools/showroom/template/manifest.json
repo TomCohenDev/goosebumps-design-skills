@@ -21,6 +21,7 @@
       "fromShortlist": true,
       "avoided": "the obvious answer this direction avoided, in a few words",
       "pitch": "one sentence: what it is and why it fits the brief",
+      "motion": { "approach": "one of the names in dice/pools/page-motions.json, different for each direction (the drawn one if the game drew page-motion)", "idea": "one line: what moves, how, and why it suits this direction" },
       "fonts": ["https://fonts.googleapis.com/css2?family=...&display=swap"],
       "tokens": {
         "type": { "--font-display": "'Display Face', serif", "--font-body": "'Body Face', sans-serif", "--type-scale": "1.25" },

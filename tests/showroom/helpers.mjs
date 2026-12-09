@@ -47,6 +47,7 @@ ${runtime ? '<script src="/runtime/gb.js"></script>' : ''}
 </body></html>`;
 }
 
+const APPROACHES = ['still', 'whole-screen opening', 'scroll scene', 'one moment', 'ambient', 'type in motion'];
 const FAMILIES = ['print-and-craft', 'retro-computing', 'information', 'regional', 'motion-and-screen', 'digital-ui'];
 
 export function makeProject({ count = 3, gate = 'direction' } = {}) {
@@ -59,6 +60,7 @@ export function makeProject({ count = 3, gate = 'direction' } = {}) {
     const game = `direction-${i}`;
     const draws = currentDraws(loadProject(projectDir).rolls.games[game].events);
     const hue = draws.accent ? draws.accent.value.hue : 25;
+    const drawnMotion = draws['page-motion'] ? draws['page-motion'].value.split(':')[0] : null;
     const file = `d${i}.html`;
     writeFileSync(join(projectDir, '.design', 'showroom', file), mockup({ drawn: Object.keys(draws) }));
     const first = i === 1;
@@ -69,6 +71,7 @@ export function makeProject({ count = 3, gate = 'direction' } = {}) {
       fromShortlist: first,
       avoided: 'cream, serif and sage',
       pitch: 'a test direction',
+      motion: { approach: drawnMotion ?? APPROACHES.filter((a) => !directions.some((x) => x.motion.approach === a))[0], idea: 'test motion' },
       schemes: [scheme('own', 'own', hue), scheme('warm', 'temperature', hue), scheme('wild', 'wild', hue)],
     });
   }

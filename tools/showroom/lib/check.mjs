@@ -2,6 +2,7 @@
 // contrast, the game's marks and the files. Whether the directions are any good is the critic's job and the user's.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadProject } from '../../roll/project.mjs';
 import { currentDraws } from './draws.mjs';
 import { checkScheme, KINDS } from './scheme.mjs';
@@ -13,6 +14,9 @@ export const GATES = {
   goosebump: { min: 2, max: 3, schemes: [1, 5] },
   sections: { min: 1, max: 20, schemes: [1, 5] },
 };
+// The motion approaches, named before the colon in dice/pools/page-motions.json.
+const PAGE_MOTIONS = fileURLToPath(new URL('../../../dice/pools/page-motions.json', import.meta.url));
+export const motionApproaches = () => JSON.parse(readFileSync(PAGE_MOTIONS, 'utf8')).entries.map((e) => e.split(':')[0]);
 const ID = /^[a-z0-9][a-z0-9-]{0,23}$/;
 const FILE = /^[a-z0-9][a-z0-9._-]{0,79}\.html$/;
 
@@ -73,7 +77,8 @@ export function checkShowroom({ projectDir }) {
   let project;
   try { project = loadProject(projectDir); } catch (err) { problems.push(`can't read .design/rolls.json: ${err.message}`); return done(); }
   const shortlist = project.rolls.shortlists?.at(-1)?.cards ?? [];
-  const seen = { id: new Set(), game: new Set(), family: new Map() };
+  const seen = { id: new Set(), game: new Set(), family: new Map(), motion: new Map() };
+  const approaches = motionApproaches();
 
   for (const d of dirs) {
     const w = d.id && ID.test(d.id) ? d.id : JSON.stringify(d.id);
@@ -98,6 +103,13 @@ export function checkShowroom({ projectDir }) {
       if (!project.rolls.games[d.game]) problems.push(`${w}: game ${d.game} has no rounds in .design/rolls.json`);
     }
 
+    // Motion approach (SPEC §4 Motion): named, real, different per direction, and the drawn one if the game drew it.
+    if (m.gate === 'direction') {
+      const a = d.motion?.approach;
+      if (!a || !d.motion?.idea) problems.push(`${w}: name its motion approach and idea ("motion": { "approach": one of ${approaches.join(', ')}; "idea": one line })`);
+      else if (!approaches.includes(a)) problems.push(`${w}: motion approach "${a}" isn't one of ${approaches.join(', ')}`);
+    }
+
     // Schemes
     const schemes = Array.isArray(d.schemes) ? d.schemes : [];
     const [lo, hi] = gate.schemes;
@@ -107,6 +119,12 @@ export function checkShowroom({ projectDir }) {
     const events = d.game ? project.rolls.games[d.game]?.events ?? [] : [];
     const draws = currentDraws(events);
     const drawnHue = draws.accent ? draws.accent.value.hue : null;
+    const drawnMotion = draws['page-motion'] ? String(draws['page-motion'].value).split(':')[0] : null;
+    if (m.gate === 'direction' && d.motion?.approach) {
+      if (!seen.motion.has(d.motion.approach)) seen.motion.set(d.motion.approach, []);
+      seen.motion.get(d.motion.approach).push({ w, drawn: drawnMotion === d.motion.approach });
+    }
+    if (drawnMotion && d.motion?.approach && d.motion.approach !== drawnMotion) problems.push(`${w}: ${d.game} drew the motion approach "${drawnMotion}", so that's the approach (not "${d.motion.approach}")`);
     for (const s of schemes) {
       if (!KINDS.includes(s.kind)) problems.push(`${w}: scheme ${s.id} kind is ${JSON.stringify(s.kind)}; one of ${KINDS.join(', ')}`);
       else if (kinds.has(s.kind)) problems.push(`${w}: scheme kind ${s.kind} used twice`);
@@ -126,6 +144,16 @@ export function checkShowroom({ projectDir }) {
     for (const s of sections) if (!mk.ids.has(s)) problems.push(`${w}: ${d.file} has no element with data-gb-id="${s}" (the shared sections are ${sections.join(', ')})`);
     for (const id of Object.keys(draws)) if (!mk.drawn.has(id)) problems.push(`${w}: ${id} was drawn by ${d.game} but has no die mark (data-gb-drawn="${id}") in ${d.file}`);
     for (const id of mk.drawn) if (!draws[id]) problems.push(`${w}: ${d.file} marks ${id} as drawn, but ${id} wasn't drawn by ${d.game ?? 'any game'}`);
+  }
+
+  // Each direction moves differently; only draws may repeat an approach.
+  for (const [a, list] of seen.motion) {
+    if (list.length < 2) continue;
+    for (const x of list) {
+      if (x.drawn) continue;
+      const other = list.find((y) => y !== x);
+      problems.push(`${x.w}: same motion approach as ${other.w} (${a}); each direction moves differently`);
+    }
   }
 
   if (m.gate === 'direction') {

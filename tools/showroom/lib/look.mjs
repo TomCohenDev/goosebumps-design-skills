@@ -57,6 +57,64 @@ const PROBE = (W) => `(() => {
   return { hidden, broken, missingFonts, viewportMeta, wide: docW > W + 1 ? docW : 0, height: document.documentElement.scrollHeight };
 })()`;
 
+// Loaded before every page: records fade-up entrances (opacity from near 0 plus a slide), the AI's motion reflex
+// that Tom ruled out on 2026-12-09, from CSS animations, CSS transitions and element.animate().
+const RECORDER = `(() => {
+  const seen = new Map();
+  const num = (v) => (v === undefined || v === null || v === '' ? null : parseFloat(v));
+  const moves = (t) => {
+    if (!t || t === 'none') return false;
+    if (/translate/i.test(t)) return true;
+    const m = String(t).match(/^matrix\\(([^)]+)\\)$/);
+    if (m) {
+      const v = m[1].split(',').map(Number);
+      return (Math.abs(v[4]) > 0.5 || Math.abs(v[5]) > 0.5) && Math.abs(v[0] - 1) < 0.15 && Math.abs(v[3] - 1) < 0.15;
+    }
+    return /^matrix3d/.test(t);
+  };
+  const fadeUp = (f) => f && num(f.opacity) !== null && num(f.opacity) < 0.5 && moves(f.transform ?? f.translate);
+  const rec = (el, how) => {
+    if (!el || el.nodeType !== 1 || seen.has(el) || el.closest('[data-gb-overlay]')) return;
+    seen.set(el, { how, section: el.closest('[data-gb-id]')?.getAttribute('data-gb-id') ?? null, text: (el.innerText || el.tagName).trim().replace(/\\s+/g, ' ').slice(0, 50) });
+  };
+  document.addEventListener('animationstart', (e) => {
+    for (const a of e.target.getAnimations()) if (a.animationName === e.animationName && fadeUp(a.effect.getKeyframes()[0])) rec(e.target, 'CSS animation ' + e.animationName);
+  }, true);
+  document.addEventListener('transitionrun', (e) => {
+    let op = null; let tr = false;
+    for (const a of e.target.getAnimations()) {
+      if (!a.transitionProperty) continue;
+      const k = a.effect.getKeyframes()[0] || {};
+      if (a.transitionProperty === 'opacity') op = num(k.opacity);
+      if (a.transitionProperty === 'transform' || a.transitionProperty === 'translate') tr = moves(k.transform ?? k.translate);
+    }
+    if (op !== null && op < 0.5 && tr) rec(e.target, 'CSS transition');
+  }, true);
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (kf, opts) {
+    try {
+      let first = Array.isArray(kf) ? kf[0] : null;
+      if (!first && kf && typeof kf === 'object') { first = {}; for (const [k, v] of Object.entries(kf)) first[k] = Array.isArray(v) ? v[0] : v; }
+      if (fadeUp(first)) rec(this, 'element.animate()');
+    } catch (err) { /* never break the page */ }
+    return animate.call(this, kf, opts);
+  };
+  window.__gbFadeUps = () => [...seen.values()];
+})()`;
+
+// Scrolls the page down in full motion so scroll-triggered entrances run, then reads the recorder.
+async function scrollThrough(page, device) {
+  await page.eval("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')");
+  const { height } = await page.eval('({ height: document.documentElement.scrollHeight })');
+  const step = Math.round(DEVICES[device].height * 0.6);
+  for (let y = 0; y <= height; y += step) {
+    await page.eval(`scrollTo(0, ${y})`);
+    await sleep(180);
+  }
+  await sleep(700);
+  return page.eval('window.__gbFadeUps ? window.__gbFadeUps() : []');
+}
+
 async function open(page, url, device, reduce) {
   const d = DEVICES[device];
   await page.send('Emulation.setDeviceMetricsOverride', { width: d.width, height: d.height, deviceScaleFactor: 1, mobile: d.mobile });
@@ -133,6 +191,7 @@ export async function look({ projectDir, only = null, showroom = true }) {
   const report = { time: new Date().toISOString(), ok: true, directions: [], showroom: null };
   try {
     const page = await newPage(chrome.browser);
+    await page.send('Page.addScriptToEvaluateOnNewDocument', { source: RECORDER });
     const dirs = (manifest.directions ?? []).filter((d) => !only || only.includes(d.id));
     for (const d of dirs) {
       const own = d.schemes?.[0]?.id;
@@ -149,6 +208,11 @@ export async function look({ projectDir, only = null, showroom = true }) {
       const b = await at(1000, '1s');
       r.moved = !a.equals(b);
       if (!r.moved) r.notes.push('nothing moved at the top of the page between 0.3 s and 1 s after the load event');
+      const fades = await scrollThrough(page, 'desktop');
+      if (fades.length) {
+        const where = [...new Set(fades.map((f) => f.section ?? 'page'))].join(', ');
+        r.findings.push(`fade-up entrance (opacity from near 0 plus a slide) on ${fades.length} element${fades.length === 1 ? '' : 's'}, in ${where}, e.g. "${fades[0].text}" (${fades[0].how}): the AI's motion reflex, which Tom ruled out (2026-12-09). Use the direction's motion approach instead`);
+      }
 
       // Rest state, desktop and phone.
       const rest = {};

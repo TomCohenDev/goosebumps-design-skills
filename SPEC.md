@@ -293,7 +293,14 @@ reads. It goes into the repo as `guidelines/tom.md`.
 - One house easing: `cubic-bezier(.22,1,.36,1)` for reveals, `(.34,1.56,.64,1)` for overshoot pops,
   `(.5,0,.3,1)` for writing. Springs at roughly 170-340 stiffness and 12-20 damping, bouncy only for stickers and
   pops.
-- Hover and press at 160 ms, entrances at 300-450 ms with small rises (8-30 px). Things arrive slow and leave quick:
+- **No default entrance, and never the fade-up rise** (opacity from 0 plus a short slide up). Tom, 2026-12-09: "the
+  AI kind of tends to do this fade-in animation a lot, and I don't like that it automatically goes to that ...
+  Sometimes we don't need animations at all for showcasing, sometimes we want like different animations, whole
+  screen animations", and "the fade-up rise, it's way overused by AI in general. We need to be more creative than
+  that." Each page picks a motion approach (`dice/pools/page-motions.json`: still, a whole-screen opening, a scroll
+  scene, the page as an object, one moment, ambient, section entrances, between views, type in motion, physics),
+  and "still" is a real answer. The past projects' small rises (8-30 px) are retired as a default.
+- Hover and press at 160 ms; entrances, when a page has them, at 300-450 ms. Things arrive slow and leave quick:
   exits take 40-50% of the entrance time.
 - Physical press feedback: squash, lean while dragging, shadow drops on press. A drag that lags behind the pointer
   feels broken, so only the lean eases.
@@ -414,7 +421,7 @@ nothing the AI writes can change a result.
 
 1. **The board.** The script builds the inventory of the UI's decisions from a fixed template in
    `dice/decisions.json`: the global decisions (accent colour, display and body type, type scale, radius, border,
-   shadow, ground or texture, motion tokens, icon style, style influence: a random card from the style atlas, §3.1) plus a fixed set per section and component (layout,
+   shadow, ground or texture, the page's motion approach, motion tokens, icon style, style influence: a random card from the style atlas, §3.1) plus a fixed set per section and component (layout,
    background, image treatment, entrance motion, hover and press behaviour, which element is off-grid and its tilt,
    copy length within the copy skill's limits, and a drawn word to build a detail from, §5.7). The AI's only input is the list of sections and components the page
    has, which is a fact about the page, not a choice of what to expose. Each decision counts once.
@@ -715,7 +722,7 @@ palette or nav shell.
 | `guidelines/styles/` | the style atlas (§3.1): one file per family, a card per style |
 | `guidelines/feeling.md` | the feeling axes, anti-feelings, the lever map and the agent-panel protocol (§3.2) |
 | `guidelines/color.md` | colour theory: harmony, value structure, OKLCH palettes, contrast, colour in context, colour and brand personality, with sources (§3.2) |
-| `guidelines/ai-tells.md` | the default looks to avoid (cream/serif/terracotta, black and acid accent, SaaS card kit, eyebrow and middot chrome, purple gradients, glassmorphism by default) |
+| `guidelines/ai-tells.md` | the default looks to avoid (cream/serif/terracotta, black and acid accent, SaaS card kit, eyebrow and middot chrome, purple gradients, glassmorphism by default, the fade-up rise on every block) |
 | `ledger.md` | every signature Tom has shipped: product, mechanism, look, date |
 | `templates/DESIGN.md` | per-project design record: brief answers, mode per surface, chosen direction, tokens, signature spec, rejected directions |
 | `templates/notes.md` | per-project likes and dislikes log, in Tom's words with dates |
@@ -790,11 +797,12 @@ design step in a project with a `.design/` folder; it prints the current decisio
 AI's only write is `--ai-pick`, and only after the user's latest decision is "you choose".
 
 **Before showing.** `check.mjs` refuses a showroom that breaks the countable rules (3-6 directions from different
-families, one from the drawn shortlist, each on its own game with a die mark on every draw, 3-5 schemes with light and
+families, one from the drawn shortlist, each on its own game with a die mark on every draw, each with its own motion
+approach, 3-5 schemes with light and
 dark sets that pass contrast and keep a drawn hue, shared sections marked). Then `look.mjs` renders every mock-up in
 headless Chrome (motion frames at 0.3 s and 1 s, desktop and phone in the reduced-motion rest state, every scheme in
 light and dark, and the showroom page itself) and flags text hidden at rest, a missing viewport tag, pages wider than
-a phone, script errors and broken images. The designer looks at the images; a clean exit code isn't the look.
+a phone, script errors, broken images and fade-up entrances. The designer looks at the images; a clean exit code isn't the look.
 
 **Mixing.** Token groups (colour, type, shape, motion) preview live, because tokens are CSS variables. Sections from
 different directions are recorded as a recipe and built in the next round.

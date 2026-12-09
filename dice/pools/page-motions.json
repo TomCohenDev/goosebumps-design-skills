@@ -1,0 +1,17 @@
+{
+  "name": "page-motions",
+  "status": "draft for Tom's review (SPEC §10); the AI never edits it during a session",
+  "about": "How the page as a whole moves (SPEC §4 Motion). The part before the colon is the approach's name, which the showroom manifest uses. Every approach has a reduced-motion version that shows the end state. Added 2026-12-09 after Tom: \"the fade-up rise, it's way overused by AI in general. We need to be more creative than that.\"",
+  "entries": [
+    "still: nothing animates on arrival; motion only answers the user (hover, press, state changes)",
+    "whole-screen opening: one full-viewport sequence on load (a curtain, a wipe, an iris, the hero assembling itself), then the page holds still",
+    "scroll scene: the page is one scene the scroll scrubs through (pinned stages, a drawing that builds, a camera move)",
+    "page as an object: the whole page moves as one thing (a sheet that unfolds, pages that turn, a board that slides into place)",
+    "one moment: only the signature moment moves; everything else is still",
+    "ambient: a slow loop behind the content (light, weather, a texture breathing) while the content holds still",
+    "section entrances: sections arrive one by one, each with a different kind of entrance",
+    "between views: motion lives in moving between states and pages (shared elements, view transitions), not in arriving",
+    "type in motion: the words themselves move (set, spaced, rotated, scrambled into place) while shapes and images stay",
+    "physics: things have weight and answer touch (drag, toss, settle, spring) and rest until touched"
+  ]
+}

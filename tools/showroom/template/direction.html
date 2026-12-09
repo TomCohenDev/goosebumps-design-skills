@@ -14,8 +14,13 @@
   4. data-gb-drawn="<decision id> ..." on the element that shows each decision the direction's game drew. Global
      draws (accent, fonts, radius) go where they show best, or on <body>. Every drawn id needs a mark, and nothing
      that wasn't drawn gets one (check.mjs checks both).
-  5. Reduced motion through :root[data-motion="reduce"], never @media (prefers-reduced-motion): the runtime sets the
-     attribute from the user's setting, and the showroom can switch it. At rest, everything must be visible.
+  5. Motion follows the direction's own approach (the manifest's "motion", from dice/pools/page-motions.json: still,
+     a whole-screen opening, a scroll scene, the page as an object, one moment, ambient, section entrances, between
+     views, type in motion, physics). This template has no entrance on purpose. Never the fade-up rise (opacity from
+     0 plus a short slide up): it's the AI's reflex, Tom ruled it out (2026-12-09), and look.mjs flags it. "Still" is
+     a real answer. Reduced motion goes through :root[data-motion="reduce"], never @media (prefers-reduced-motion):
+     the runtime sets the attribute from the user's setting, and the showroom can switch it. At rest, everything
+     must be visible.
   6. JS-driven animation reads time from gb.now(), so the showroom's 25% and 10% speeds slow it too. CSS animations
      and transitions slow down by themselves.
   7. Real content only: no invented testimonials, ratings, customer counts, prices or logos. Unknown facts are
@@ -57,12 +62,7 @@
   .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .card { background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 
-  /* Entrance: plays on load or when scrolled into view; at rest it's simply there. */
-  .rise { animation: rise var(--dur) var(--ease-out) both; }
-  .rise.later { animation-play-state: paused; }
-  .rise.later.in { animation-play-state: running; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-  :root[data-motion="reduce"] .rise { animation: none; }
+  /* The direction's motion approach goes here. Interaction motion (hover, press) is above; reduced motion drops it. */
   :root[data-motion="reduce"] .btn { transition: none; }
 
   /* A JS-driven moment uses gb.now() (see the script below). */
@@ -72,18 +72,18 @@
 <body data-gb-drawn="">
   <section data-gb-id="hero">
     <div class="wrap">
-      <h1 class="rise">A headline in the direction's voice</h1>
-      <p class="muted rise" style="animation-delay: 120ms">One sentence on what this is. Facts you don't have are [bracketed].</p>
+      <h1>A headline in the direction's voice</h1>
+      <p class="muted">One sentence on what this is. Facts you don't have are [bracketed].</p>
       <a class="btn" href="#classes"><span class="pulse" aria-hidden="true"></span>Book a first class</a>
     </div>
   </section>
   <section data-gb-id="classes">
     <div class="wrap">
-      <h2 class="rise later">Classes</h2>
+      <h2>Classes</h2>
       <div class="cards">
-        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
-        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
-        <div class="card rise later"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+        <div class="card"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+        <div class="card"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
+        <div class="card"><h3>[Class name]</h3><p class="muted">[Length] · [level]</p></div>
       </div>
     </div>
   </section>
@@ -91,18 +91,16 @@
     <div class="wrap"><p class="muted">[Studio name] · [address]</p></div>
   </section>
 <script>
-  // Scroll-in entrances: start paused, run when seen. At rest (reduced motion) they're already visible.
-  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.15 });
-  document.querySelectorAll('.rise.later').forEach((el) => io.observe(el));
-
-  // A JS-driven loop on the showroom's clock; still when motion is reduced.
-  const dot = document.querySelector('.pulse');
-  (function tick() {
-    const t = window.gb ? gb.now() : performance.now();
-    const still = window.gb && gb.reduced();
-    dot.style.transform = still ? 'none' : `scale(${1 + 0.25 * Math.sin(t / 400)})`;
-    requestAnimationFrame(tick);
-  })();
+  { // A JS-driven loop on the showroom's clock, inside a block (rule 8); still when motion is reduced.
+    const dot = document.querySelector('.pulse');
+    const tick = () => {
+      const t = window.gb ? gb.now() : performance.now();
+      const still = window.gb && gb.reduced();
+      dot.style.transform = still ? 'none' : `scale(${1 + 0.25 * Math.sin(t / 400)})`;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
 </script>
 <script src="/runtime/gb.js"></script>
 </body>

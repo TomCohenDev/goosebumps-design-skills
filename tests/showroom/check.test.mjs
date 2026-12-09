@@ -204,3 +204,19 @@ test('ids and marks count only on real elements, not in CSS selectors or scripts
   assert.ok(has(r, /d1.*data-gb-id="classes"/));
   assert.ok(!has(r, /x\.y/));
 });
+
+test('each direction names its motion approach, and no two directions share one', () => {
+  const { projectDir, manifest } = makeProject();
+  const m = clone(manifest);
+  delete m.directions[0].motion;
+  writeManifest(projectDir, m);
+  assert.ok(has(checkShowroom({ projectDir }), /d1.*motion/));
+  const same = clone(manifest);
+  same.directions[2].motion = { ...same.directions[1].motion };
+  writeManifest(projectDir, same);
+  assert.ok(has(checkShowroom({ projectDir }), /d3.*same motion approach as d2/));
+  const bad = clone(manifest);
+  bad.directions[0].motion = { approach: 'fade up everything', idea: 'x' };
+  writeManifest(projectDir, bad);
+  assert.ok(has(checkShowroom({ projectDir }), /d1.*fade up everything.*one of/));
+});

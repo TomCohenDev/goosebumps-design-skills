@@ -1,9 +1,8 @@
 {
   "name": "entrances",
   "status": "draft for Tom's review (SPEC §10); the AI never edits it during a session",
-  "about": "The kind of entrance motion. Distance, duration and easing are drawn separately from numeric ranges. Every kind has a reduced-motion version that shows the end state.",
+  "about": "The kind of entrance motion. Distance, duration and easing are drawn separately from numeric ranges. Every kind has a reduced-motion version that shows the end state. \"rise\" (fade plus a short upward move) was removed on 2026-12-09: Tom, \"the fade-up rise, it's way overused by AI in general.\"",
   "entries": [
-    "rise",
     "drop in from above",
     "slide in from the reading start side",
     "slide in from the reading end side",

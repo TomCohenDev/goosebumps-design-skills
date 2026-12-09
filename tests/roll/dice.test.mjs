@@ -81,3 +81,14 @@ test('atlas metadata covers every style card with its surface modes and RTL rati
   assert.ok(card('Liquid Glass (Apple, 2025)').modes.includes('native'));
   assert.ok(card('Aurora and mesh gradients').modes.includes('show'));
 });
+
+test('page motion is a global decision with real alternatives, and the fade-up rise is gone (Tom, 2026-12-09)', () => {
+  const d = loadDice(DICE);
+  const pm = d.template.global.find((x) => x.id === 'page-motion');
+  assert.ok(pm, 'page-motion on the board');
+  assert.equal(pm.space.pool, 'page-motions');
+  const keys = d.pools['page-motions'].entries.map((e) => e.split(':')[0]);
+  assert.ok(keys.length >= 10);
+  for (const k of ['still', 'whole-screen opening', 'scroll scene', 'one moment']) assert.ok(keys.includes(k), k);
+  assert.ok(!d.pools.entrances.entries.some((e) => /^rise\b/i.test(e)), 'no rise in the entrance pool');
+});
